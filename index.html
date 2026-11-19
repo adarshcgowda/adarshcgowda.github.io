@@ -12,12 +12,11 @@
   <meta property="og:image" content="https://adarshcgowda.github.io/assets/portrait.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2A41'/%3E%3Cpath d='M5 22 L11 18 L16 20 L21 13 L27 10' fill='none' stroke='%23BFD7EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%23E0457B'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/portrait-cutout.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261118b">
+  <link rel="stylesheet" href="styles.css?v=20261118a">
   <!-- Interactive layers switch on only when the script can run; without it every section reads as a plain page -->
   <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=20261118b" defer></script>
+  <script src="script.js?v=20261118a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +26,7 @@
       <a class="site-header__name" href="#top">Adarsh Chikkaswamygowda</a>
       <nav aria-label="Sections">
         <ul class="nav">
-          <li><a href="#who">Who</a></li>
+          <li><a href="#top" data-covers="top snapshot who">Who</a></li>
           <li><a href="#what">What I do</a></li>
           <li><a href="#journey">Journey</a></li>
           <li><a href="#cases">Case files</a></li>
@@ -90,11 +89,7 @@
           <div class="hero-globe" data-enter style="--d:1">
             <div class="stage-me">
               <span class="stage-me__ring" aria-hidden="true"></span>
-              <picture>
-                <source srcset="assets/portrait-cutout.avif" type="image/avif">
-                <source srcset="assets/portrait-cutout.webp" type="image/webp">
-                <img src="assets/portrait-cutout.png" width="480" height="922" alt="Adarsh standing in a navy suit, light blue shirt and navy tie, hands in pockets" fetchpriority="high" decoding="async">
-              </picture>
+              <picture><source srcset="assets/portrait-cutout.webp" type="image/webp"><img src="assets/portrait-cutout.png" width="600" height="1152" alt="Adarsh standing in a navy suit, light blue shirt and navy tie, hands in pockets" fetchpriority="high"></picture>
               <span class="stage-chip stage-chip--a">Senior Data Analyst</span>
               <span class="stage-chip stage-chip--b">Uber Eats · Bangalore</span>
               <span class="stage-chip stage-chip--c">Metric trust, since 2019</span>
@@ -301,133 +296,6 @@
             </article>
           </div>
         </div>
-
-        <h3 class="subsection__title">See it in action</h3>
-        <div class="samples">
-          <!-- Dashboard sample, shown under What I do (analytics engineering and visualisation). The dashboard is served from /food-delivery/ in this repo. Only data-repo-url is a placeholder, until the project repo exists on GitHub. -->
-          <article class="sample" id="food-delivery" data-sample
-            data-dashboard-url="food-delivery/explorer.html"
-            data-repo-url="https://github.com/adarshcgowda/food-delivery-intelligence">
-            <a class="sample__shot" href="food-delivery/explorer.html" target="_blank" rel="noopener" data-sample-open aria-label="Food delivery intelligence: open the dashboard or the code">
-              <span class="laptop" aria-hidden="true">
-                <span class="laptop__screen">
-                  <picture>
-                    <source type="image/webp" srcset="assets/food-delivery-preview.webp">
-                    <img src="assets/food-delivery-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-                  </picture>
-                </span>
-                <span class="laptop__base"></span>
-              </span>
-              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
-            </a>
-            <p class="visually-hidden">Preview of the dashboard: a late-rate calendar, a city bubble map, a flow from traffic and load to late orders, a sunburst, a treemap, a decomposition tree and a regression chart of what adds minutes.</p>
-            <div class="sample__copy">
-              <div>
-                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Independent project · public data · 45,584 orders</p>
-                <h3 class="feature__title">Food delivery intelligence</h3>
-                <p class="feature__lede">Messy public delivery data, cleaned with an audit trail, then explored as one story: the daily pulse, where it happens, why orders run late, and whether the data can be trusted. Six interactive views, each linking to the deeper analysis behind it.</p>
-              </div>
-              <p class="project__tools">SQL, Python, SQLite, JavaScript, SVG</p>
-            </div>
-
-            <dialog class="sample__dialog" aria-labelledby="sample-title">
-              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
-              <p class="eyebrow">Food delivery intelligence</p>
-              <h3 class="sample__q" id="sample-title">What would you like to see?</h3>
-              <div class="sample__options">
-                <a class="sample__opt" href="food-delivery/explorer.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
-                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
-                  <span class="sample__opt-text">The interactive Explorer, opened in a new tab. Filter, drill, follow the problem.</span>
-                </a>
-                <a class="sample__opt" href="https://github.com/adarshcgowda/food-delivery-intelligence" target="_blank" rel="noopener" data-sample-repo>
-                  <span class="sample__opt-title">View backend data <span aria-hidden="true">&#8599;</span></span>
-                  <span class="sample__opt-text">The clean project repository on GitHub: data pipeline, SQL, tests and README.</span>
-                </a>
-              </div>
-            </dialog>
-          </article>
-
-          <!-- Dashboard sample. The dashboard is served from /customer-retention/ in this repo. Only data-repo-url is a placeholder, until the project repo exists on GitHub. -->
-          <article class="sample" id="customer-retention" data-sample
-            data-dashboard-url="customer-retention/index.html"
-            data-repo-url="https://github.com/adarshcgowda/customer-retention-ltv">
-            <a class="sample__shot" href="customer-retention/index.html" target="_blank" rel="noopener" data-sample-open aria-label="Customer retention and lifetime value: open the dashboard or the code">
-              <span class="laptop" aria-hidden="true">
-                <span class="laptop__screen">
-                  <picture>
-                    <source type="image/webp" srcset="assets/customer-retention-preview.webp">
-                    <img src="assets/customer-retention-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-                  </picture>
-                </span>
-                <span class="laptop__base"></span>
-              </span>
-              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
-            </a>
-            <p class="visually-hidden">Preview of the dashboard: new and returning customers by month, a cohort retention heatmap, eight customer segments with what they did next, and a lifetime-value chart.</p>
-            <div class="sample__copy">
-              <div>
-                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Independent project · public data · 5,852 customers</p>
-                <h3 class="feature__title">Customer retention and lifetime value</h3>
-                <p class="feature__lede">Two years of real orders from a UK online retailer, cleaned with an audit trail, then explored page by page: who comes back, how groups of customers behave over time, which segments predict what happens next, and what a new customer is likely to be worth. Seven pages, including a builder to test your own customer group.</p>
-              </div>
-              <p class="project__tools">SQL, Python, SQLite, JavaScript, SVG</p>
-            </div>
-
-            <dialog class="sample__dialog" aria-labelledby="sample-title-retention">
-              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
-              <p class="eyebrow">Customer retention and lifetime value</p>
-              <h3 class="sample__q" id="sample-title-retention">What would you like to see?</h3>
-              <div class="sample__options">
-                <a class="sample__opt" href="customer-retention/index.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
-                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
-                  <span class="sample__opt-text">The interactive dashboard, opened in a new tab. Pick a date, filter, and build your own segment.</span>
-                </a>
-                <a class="sample__opt" href="https://github.com/adarshcgowda/customer-retention-ltv" target="_blank" rel="noopener" data-sample-repo>
-                  <span class="sample__opt-title">View backend data <span aria-hidden="true">&#8599;</span></span>
-                  <span class="sample__opt-text">The clean project repository on GitHub: pipeline, SQL, tests and README.</span>
-                </a>
-              </div>
-            </dialog>
-          </article>
-
-          <!-- Placeholder 3: replace the title, text and screen with the real project; copy the food-delivery card above to make it interactive. -->
-          <article class="sample sample--soon">
-            <div class="sample__shot sample__shot--soon" aria-hidden="true">
-              <span class="laptop">
-                <span class="laptop__screen laptop__screen--soon"><span class="skel"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-                <span class="laptop__base"></span>
-              </span>
-              <span class="sample__chip sample__chip--soon"><span class="sample__dot sample__dot--soon"></span>Coming soon</span>
-            </div>
-            <div class="sample__copy">
-              <div>
-                <p class="talk__meta"><span class="talk__badge talk__badge--wip">Placeholder</span> Dashboard 3</p>
-                <h3 class="feature__title">Sample dashboard 3</h3>
-                <p class="feature__lede">A space for the next interactive project: a short line on the question it answers, the data behind it and what to try first.</p>
-              </div>
-              <p class="project__tools">Tools to be added</p>
-            </div>
-          </article>
-
-          <!-- Placeholder 4: replace the title, text and screen with the real project; copy the food-delivery card above to make it interactive. -->
-          <article class="sample sample--soon">
-            <div class="sample__shot sample__shot--soon" aria-hidden="true">
-              <span class="laptop">
-                <span class="laptop__screen laptop__screen--soon"><span class="skel"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-                <span class="laptop__base"></span>
-              </span>
-              <span class="sample__chip sample__chip--soon"><span class="sample__dot sample__dot--soon"></span>Coming soon</span>
-            </div>
-            <div class="sample__copy">
-              <div>
-                <p class="talk__meta"><span class="talk__badge talk__badge--wip">Placeholder</span> Dashboard 4</p>
-                <h3 class="feature__title">Sample dashboard 4</h3>
-                <p class="feature__lede">A space for the next interactive project: a short line on the question it answers, the data behind it and what to try first.</p>
-              </div>
-              <p class="project__tools">Tools to be added</p>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -555,10 +423,7 @@
                 <h3 class="chapter__title">Berlin <span class="chapter__role">Master’s in Technology Management, SRH University</span></h3>
                 <p>I moved to Germany to study AI, data analysis and programming in R and Python, and graduated with a 1.9.</p>
                 <figure class="chapter__photo">
-                  <picture>
-                    <source srcset="assets/srh-graduation.webp" type="image/webp">
-                    <img src="assets/srh-graduation.jpg" width="720" height="698" loading="lazy" decoding="async" alt="A row of SRH University master’s graduates in black gowns and grey stoles, smiling and holding red certificate folders on stage">
-                  </picture>
+                  <img src="assets/srh-graduation.jpg" width="900" height="872" loading="lazy" alt="A row of SRH University master’s graduates in black gowns and grey stoles, smiling and holding red certificate folders on stage">
                   <figcaption>Graduation day, SRH University</figcaption>
                 </figure>
               </div>
@@ -573,10 +438,7 @@
                   <li>Pricing work that helped improve sales</li>
                 </ul>
                 <figure class="chapter__photo chapter__photo--pro">
-                  <picture>
-                    <source srcset="assets/zf-hannover.webp" type="image/webp">
-                    <img src="assets/zf-hannover.jpg" width="640" height="868" loading="lazy" decoding="async" alt="Adarsh outside the ZF Group office in Hannover, with the ZF logo on the roof behind him">
-                  </picture>
+                  <img src="assets/zf-hannover.jpg" width="640" height="868" loading="lazy" alt="Adarsh outside the ZF Group office in Hannover, with the ZF logo on the roof behind him">
                   <figcaption>On site at ZF Group, Hannover</figcaption>
                 </figure>
               </div>
@@ -620,10 +482,7 @@
                   <li><a href="#recognition">Customer Champion award</a></li>
                 </ul>
                 <figure class="chapter__photo chapter__photo--pro">
-                  <picture>
-                    <source srcset="assets/uber-office.webp" type="image/webp">
-                    <img src="assets/uber-office.jpg" width="720" height="882" loading="lazy" decoding="async" alt="Adarsh standing in front of the Uber sign in the office lobby, in a black shirt and grey trousers with an ID lanyard">
-                  </picture>
+                  <img src="assets/uber-office.jpg" width="720" height="882" loading="lazy" alt="Adarsh standing in front of the Uber sign in the office lobby, in a black shirt and grey trousers with an ID lanyard">
                   <figcaption>At the Uber office</figcaption>
                 </figure>
               </div>
@@ -1005,7 +864,96 @@
       <div class="wrap">
         <p class="eyebrow">Chapter 5 · Building on my own time</p>
         <h2 class="section__title" id="projects-title">Independent projects</h2>
-        <p class="section__lede">Work I do on my own time, start to finish. The first one is complete; the rest are in progress, built on public or simulated data as practice rather than as work for any employer, and links go up as each one ships.</p>
+        <p class="section__lede">Work I do on my own time, start to finish. The dashboards and CaneIQ are complete; the rest are in progress, built on public or simulated data as practice rather than as work for any employer, and links go up as each one ships.</p>
+
+        <h3 class="subsection__title">See it in action</h3>
+        <div class="samples">
+          <!-- Dashboard sample, shown under Independent projects. The dashboard is served from /food-delivery/ in this repo. Only data-repo-url is a placeholder, until the project repo exists on GitHub. -->
+          <article class="sample" id="food-delivery" data-sample
+            data-dashboard-url="food-delivery/explorer.html"
+            data-repo-url="https://github.com/adarshcgowda/food-delivery-intelligence">
+            <a class="sample__shot" href="food-delivery/explorer.html" target="_blank" rel="noopener" data-sample-open aria-label="Food delivery intelligence: open the dashboard or the code">
+              <span class="laptop" aria-hidden="true">
+                <span class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="assets/food-delivery-preview.webp">
+                    <img src="assets/food-delivery-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </span>
+                <span class="laptop__base"></span>
+              </span>
+              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
+            </a>
+            <p class="visually-hidden">Preview of the dashboard: a late-rate calendar, a city bubble map, a flow from traffic and load to late orders, a sunburst, a treemap, a decomposition tree and a regression chart of what adds minutes.</p>
+            <div class="sample__copy">
+              <div>
+                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Independent project · public data · 45,584 orders</p>
+                <h3 class="feature__title">Food delivery intelligence</h3>
+                <p class="feature__lede">Messy public delivery data, cleaned with an audit trail, then explored as one story: the daily pulse, where it happens, why orders run late, and whether the data can be trusted. Six interactive views, each linking to the deeper analysis behind it.</p>
+              </div>
+              <p class="project__tools">SQL, Python, SQLite, JavaScript, SVG</p>
+            </div>
+
+            <dialog class="sample__dialog" aria-labelledby="sample-title">
+              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
+              <p class="eyebrow">Food delivery intelligence</p>
+              <h3 class="sample__q" id="sample-title">What would you like to see?</h3>
+              <div class="sample__options">
+                <a class="sample__opt" href="food-delivery/explorer.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
+                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The interactive Explorer, opened in a new tab. Filter, drill, follow the problem.</span>
+                </a>
+                <a class="sample__opt" href="https://github.com/adarshcgowda/food-delivery-intelligence" target="_blank" rel="noopener" data-sample-repo>
+                  <span class="sample__opt-title">View backend data <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The clean project repository on GitHub: data pipeline, SQL, tests and README.</span>
+                </a>
+              </div>
+            </dialog>
+          </article>
+
+          <!-- Dashboard sample. The dashboard is served from /customer-retention/ in this repo. Only data-repo-url is a placeholder, until the project repo exists on GitHub. -->
+          <article class="sample" id="customer-retention" data-sample
+            data-dashboard-url="customer-retention/index.html"
+            data-repo-url="https://github.com/adarshcgowda/customer-retention-ltv">
+            <a class="sample__shot" href="customer-retention/index.html" target="_blank" rel="noopener" data-sample-open aria-label="Customer retention and lifetime value: open the dashboard or the code">
+              <span class="laptop" aria-hidden="true">
+                <span class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="assets/customer-retention-preview.webp">
+                    <img src="assets/customer-retention-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </span>
+                <span class="laptop__base"></span>
+              </span>
+              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
+            </a>
+            <p class="visually-hidden">Preview of the dashboard: new and returning customers by month, a cohort retention heatmap, eight customer segments with what they did next, and a lifetime-value chart.</p>
+            <div class="sample__copy">
+              <div>
+                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Independent project · public data · 5,852 customers</p>
+                <h3 class="feature__title">Customer retention and lifetime value</h3>
+                <p class="feature__lede">Two years of real orders from a UK online retailer, cleaned with an audit trail, then explored page by page: who comes back, how groups of customers behave over time, which segments predict what happens next, and what a new customer is likely to be worth. Seven pages, including a builder to test your own customer group.</p>
+              </div>
+              <p class="project__tools">SQL, Python, SQLite, JavaScript, SVG</p>
+            </div>
+
+            <dialog class="sample__dialog" aria-labelledby="sample-title-retention">
+              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
+              <p class="eyebrow">Customer retention and lifetime value</p>
+              <h3 class="sample__q" id="sample-title-retention">What would you like to see?</h3>
+              <div class="sample__options">
+                <a class="sample__opt" href="customer-retention/index.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
+                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The interactive dashboard, opened in a new tab. Pick a date, filter, and build your own segment.</span>
+                </a>
+                <a class="sample__opt" href="https://github.com/adarshcgowda/customer-retention-ltv" target="_blank" rel="noopener" data-sample-repo>
+                  <span class="sample__opt-title">View backend data <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The clean project repository on GitHub: pipeline, SQL, tests and README.</span>
+                </a>
+              </div>
+            </dialog>
+          </article>
+        </div>
 
         <article class="feature" id="caneiq" data-views>
           <div class="feature__head">

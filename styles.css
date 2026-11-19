@@ -1294,18 +1294,6 @@ button {
 
 .section {
   padding-top: var(--section-space);
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 900px;
-}
-
-.journey,
-.gallery,
-.recognition,
-.speaking,
-.projects,
-.contact {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 900px;
 }
 
 .section__title {
@@ -4287,7 +4275,7 @@ body::before {
 .stage-me::before { content: ""; position: absolute; inset: -6% -10% 4%; z-index: -2; background: radial-gradient(closest-side, rgba(59, 130, 246, 0.42), rgba(25, 227, 193, 0.12) 60%, transparent 72%); }
 .stage-me__ring { position: absolute; left: 50%; bottom: 0.2rem; width: 92%; height: 2.6rem; transform: translateX(-50%); z-index: -1; border-radius: 50%; border: 1.5px solid rgba(25, 227, 193, 0.7); background: radial-gradient(closest-side, rgba(25, 227, 193, 0.28), transparent 75%); box-shadow: 0 0 26px rgba(25, 227, 193, 0.4), inset 0 0 18px rgba(25, 227, 193, 0.25); }
 .stage-me picture { display: contents; }
-.stage-me img { height: 100%; width: auto; max-width: 100%; min-height: 0; aspect-ratio: 480 / 922; object-fit: contain; filter: drop-shadow(0 0 1px rgba(160, 220, 255, 0.85)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55)); }
+.stage-me img { height: 100%; width: auto; max-width: 100%; min-height: 0; aspect-ratio: 600 / 1152; object-fit: contain; filter: drop-shadow(0 0 1px rgba(160, 220, 255, 0.85)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55)); }
 .stage-chip { position: absolute; z-index: 2; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid rgba(120, 170, 255, 0.35); background: rgba(10, 20, 42, 0.78); backdrop-filter: blur(6px); color: #dbe6fb; font-size: 0.72rem; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.8); }
 .stage-chip::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 0.4rem; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
 .stage-chip--a { top: 12%; left: -6%; }
@@ -4484,3 +4472,97 @@ body::before {
 .sample__dot--soon { background: #8a93a6; box-shadow: 0 0 0 4px rgba(138, 147, 166, 0.25); }
 
 @media (max-width: 52rem) { .samples { grid-template-columns: 1fr; } }
+
+/* Hero fit: the whole prologue, down to "Keep scrolling", fits one laptop screen. Blocks scale with window height; the lowest-priority bits drop out on short windows. */
+.hero--fit { --hero-pad: clamp(0.4rem, 1.2vh, 1rem); }
+.hero__fit { gap: clamp(0.35rem, 1.1vh, 0.8rem); }
+.hero--fit .stage-me { height: clamp(10.5rem, 33vh, 20rem); }
+.hero--fit .who-pill { margin-top: 0.3rem; padding-block: 0.3rem; }
+.hero--fit .hero-chart { padding-block: 0.4rem 0.25rem; }
+.hero--fit .game__bar { margin-bottom: 0.3rem; padding-block: 0.3rem; }
+.hero--fit .hero-chart__plot,
+.hero--fit .hero-chart__svg { max-height: clamp(6.5rem, 17vh, 12rem); }
+.js .hero--fit .hero-chart__caption { min-height: 1.4em; margin-top: 0.2rem; }
+.hero--fit .path { padding-block: 0.5rem 0.55rem; }
+.hero--fit .paths__title { font-size: 0.88rem; }
+.hero--fit .path-list { margin-top: 0.35rem; }
+
+@media (max-height: 900px) and (min-width: 52rem) {
+  .hero--fit .path__what { display: none; }
+}
+
+@media (max-height: 720px) and (min-width: 52rem) {
+  .hero--fit .paths { display: none; }
+  .hero--fit .hero__lede { margin-top: 0.4rem; }
+}
+.hero--fit { min-height: calc(100svh - 3.8rem); }
+
+/* Snapshot and Who each fit one screen on wide windows: tighter spacing and type, at least a screen tall, content centred. Phones keep the normal flow. */
+@media (min-width: 62rem) {
+  #snapshot, #who {
+    min-height: calc(100svh - 4.5rem);
+    padding-top: clamp(0.75rem, 2vh, 1.75rem);
+    padding-bottom: clamp(0.5rem, 1.5vh, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #snapshot .section__title, #who .section__title { font-size: var(--step-2); }
+  #snapshot .snap-lede { margin-top: 0.45rem; font-size: clamp(1rem, 0.9rem + 0.45vw, 1.2rem); line-height: 1.4; }
+  #snapshot .pillars { margin-top: clamp(0.55rem, 1.6vh, 1rem); gap: 0.7rem; }
+  #snapshot .pillar { padding: 0.8rem 0.95rem; gap: 0.2rem; }
+  #snapshot .pillar__icon, #snapshot .snap-tile__icon { width: 1.8rem; height: 1.8rem; margin-bottom: 0.1rem; }
+  #snapshot .pillar p { font-size: 0.8rem; line-height: 1.35; }
+  #snapshot .pillar__proof { padding: 0.4rem 0.65rem; }
+  #snapshot .snap-tiles { gap: 0.7rem; margin-top: 0.7rem; }
+  #snapshot .snap-tile:not(.snap-tile--link) { padding: 0.7rem 0.9rem; }
+  #snapshot .snap-tile--link a { padding: 0.7rem 0.9rem; gap: 0.2rem; }
+  #snapshot .snap-tile--now .snap-tile__text { font-size: var(--step-0); }
+  #snapshot .snapshot__actions { margin-top: 0.8rem; }
+
+  #who .who__grid { margin-top: clamp(0.6rem, 2vh, 1.25rem); gap: 2rem; }
+  #who .who__story p { font-size: 0.95rem; line-height: 1.5; }
+  #who .who__story p + p { margin-top: 0.6rem; }
+  #who .who__quote { margin-top: 0.9rem; font-size: var(--step-0); }
+  #who .idcard { padding: 0.15rem 1.1rem; }
+  #who .idcard > div { grid-template-columns: 5.5rem 1fr; gap: 0.8rem; padding: 0.5rem 0; }
+  #who .idcard dt, #who .idcard dd { font-size: 0.86rem; line-height: 1.35; }
+  #who .subsection__title { margin-top: clamp(0.7rem, 2vh, 1.25rem); font-size: 1rem; }
+  #who .traits { margin-top: 0.4rem; gap: 0.5rem 1rem; }
+  #who .traits li { padding: 0.55rem 0.8rem; font-size: 0.88rem; line-height: 1.35; }
+}
+
+/* Snapshot, tighter still: icons sit in the card corner instead of taking their own row. */
+@media (min-width: 62rem) {
+  #snapshot .snap-lede { max-width: 62rem; }
+  #snapshot .pillar, #snapshot .snap-tile { position: relative; }
+  #snapshot .pillar > .pillar__icon,
+  #snapshot .snap-tile:not(.snap-tile--open) > .snap-tile__icon,
+  #snapshot .snap-tile--link a > .snap-tile__icon { position: absolute; top: 0.65rem; right: 0.7rem; width: 1.6rem; height: 1.6rem; margin: 0; }
+  #snapshot .snap-tile--link a { position: static; }
+  #snapshot .snap-tile--link { position: relative; }
+  #snapshot .pillar h3 { padding-right: 1.8rem; }
+}
+
+@media (min-width: 62rem) and (max-height: 800px) {
+  #snapshot .pillar p:not(.pillar__proof) { display: none; }
+  #snapshot .pillars { margin-top: 0.5rem; }
+}
+
+@media (min-width: 62rem) and (max-height: 740px) {
+  #snapshot .pillars { display: none; }
+}
+
+@media (min-width: 62rem) and (max-height: 700px) {
+  #snapshot .snap-lede { font-size: 0.95rem; }
+  #snapshot .snapshot__actions { margin-top: 0.5rem; }
+  #who .who__quote { display: none; }
+  #who .idcard > div { padding-block: 0.32rem; }
+  #who .who__story p { font-size: 0.9rem; line-height: 1.42; }
+  #who .traits li { padding-block: 0.4rem; }
+}
+
+@media (min-width: 62rem) and (max-height: 650px) {
+  #who .subsection__title, #who .traits { display: none; }
+}

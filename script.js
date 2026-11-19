@@ -28,17 +28,23 @@
 
   function initNav() {
     const links = $$(".nav a");
-    const sections = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+    // A link can cover several sections: "Who" runs from the very top through the snapshot to the Who section.
+    const owner = new Map();
+    links.forEach((a) => {
+      const ids = (a.dataset.covers || a.getAttribute("href").slice(1)).split(" ");
+      ids.forEach((id) => { const el = document.getElementById(id); if (el) owner.set(el, a); });
+    });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        const active = owner.get(entry.target);
         links.forEach((a) => {
-          if (a.getAttribute("href") === `#${entry.target.id}`) a.setAttribute("aria-current", "true");
+          if (a === active) a.setAttribute("aria-current", "true");
           else a.removeAttribute("aria-current");
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach((s) => observer.observe(s));
+    owner.forEach((_, el) => observer.observe(el));
   }
 
   // Prologue: magnetic words + traveler on the lead chart (replaces the mini trend)
