@@ -4,185 +4,121 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adarsh Chikkaswamygowda, Senior Data Analyst</title>
-  <meta name="description" content="Senior Data Analyst at Uber Eats. I build the analytical systems that turn complex marketplace data into intelligence leaders can trust: checks, alerts, dashboards and governed AI.">
+  <meta name="description" content="Senior Data Analyst at Uber Eats. Decisions run on numbers; I make the numbers hold up. Metric layers, anomaly detection and self-serve dashboards across 24 markets, with AI in the build loop.">
   <meta property="og:title" content="Adarsh Chikkaswamygowda, Senior Data Analyst">
-  <meta property="og:description" content="One of these numbers is wrong. Can you find it?">
+  <meta property="og:description" content="Decisions run on numbers. I make the numbers hold up.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adarshcgowda.github.io/">
   <meta property="og:image" content="https://adarshcgowda.github.io/assets/portrait.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2A41'/%3E%3Cpath d='M5 22 L11 18 L16 20 L21 13 L27 10' fill='none' stroke='%23BFD7EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%23E0457B'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261120d">
+  <link rel="stylesheet" href="styles.css?v=20261129f">
+  <link rel="stylesheet" href="redesign.css?v=20261129ad">
   <!-- Interactive layers switch on only when the script can run; without it every section reads as a plain page -->
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="script.js?v=20261118a" defer></script>
+  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},16000)}})(document.documentElement);</script>
+  <script src="script.js?v=20261129r" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="site-header__name" href="#top">Adarsh Chikkaswamygowda</a>
-      <nav aria-label="Sections">
-        <ul class="nav">
-          <li><a href="#top" data-covers="top">Who</a></li>
-          <li><a href="#what">What I do</a></li>
-          <li><a href="#journey">Journey</a></li>
-          <li><a href="#cases">Case files</a></li>
-          <li><a href="#method">How I think</a></li>
-          <li><a href="#speaking">Beyond work</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a class="nav__contact" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="site-header site-header--float">
+    <button class="menu-toggle" type="button" aria-controls="side-menu" aria-expanded="false" aria-label="Open menu" data-menu-toggle>
+      <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
     <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
   </header>
 
+
+  <!-- Side menu: a glass panel that slides in from the right. Needs script; without it the header nav still works. -->
+  <div class="side-scrim" data-menu-scrim hidden></div>
+  <aside class="side-menu" id="side-menu" aria-label="Site menu" aria-hidden="true" inert data-menu>
+    <div class="side-menu__glow" aria-hidden="true"></div>
+    <div class="side-menu__top">
+      <p class="side-menu__brand"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M4 21 L10 17 L16 19 L22 12 L28 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="25" r="3" fill="var(--signal)"/></svg>Adarsh C.</p>
+      <button class="side-menu__close" type="button" aria-label="Close menu" data-menu-close><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    </div>
+    <nav class="side-menu__nav" aria-label="Site menu sections">
+      <span class="side-menu__pill" aria-hidden="true"></span>
+      <ul>
+          <li style="--i:0"><a href="#top" data-menu-link><span class="side-menu__num" aria-hidden="true">01</span><span class="side-menu__text"><strong>Who</strong><small>The short version</small></span></a></li>
+          <li style="--i:1"><a href="#what" data-menu-link><span class="side-menu__num" aria-hidden="true">02</span><span class="side-menu__text"><strong>What I do</strong><small>Warehouse to decision</small></span></a></li>
+          <li style="--i:2"><a href="#method" data-menu-link><span class="side-menu__num" aria-hidden="true">03</span><span class="side-menu__text"><strong>How I think</strong><small>The five steps</small></span></a></li>
+          <li style="--i:3"><a href="#journey" data-menu-link><span class="side-menu__num" aria-hidden="true">04</span><span class="side-menu__text"><strong>Journey</strong><small>One question, six places</small></span></a></li>
+          <li style="--i:4"><a href="#speaking" data-menu-link><span class="side-menu__num" aria-hidden="true">05</span><span class="side-menu__text"><strong>Beyond work</strong><small>Talks and learning</small></span></a></li>
+          <li style="--i:5"><a href="#projects" data-menu-link><span class="side-menu__num" aria-hidden="true">06</span><span class="side-menu__text"><strong>Projects</strong><small>Independent work</small></span></a></li>
+          <li style="--i:6"><a href="#off-the-clock" data-menu-link><span class="side-menu__num" aria-hidden="true">07</span><span class="side-menu__text"><strong>Off the clock</strong><small>Travel and adventure</small></span></a></li>
+      </ul>
+    </nav>
+    <div class="side-menu__foot">
+      <a class="side-menu__cta" href="#contact" data-menu-link><span class="side-menu__cta-dot" aria-hidden="true"></span>Open for Senior Analyst Role<span aria-hidden="true">&rarr;</span></a>
+      <ul class="side-menu__links">
+        <li><a href="mailto:adarshworkon@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/adarshcgowda/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/adarshcgowda" rel="noopener">GitHub</a></li>
+        <li><a href="assets/Adarsh_Chikkaswamygowda_Resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </aside>
+
   <main id="main">
 
-    <!-- Prologue: screen one is title, photo, summary and who I am; screen two is the chart and the paths -->
-    <section class="hero hero--fit" id="top" aria-labelledby="hero-title" data-hero>
-      <div class="hero__atmosphere" aria-hidden="true">
-        <span class="hero__orb hero__orb--a"></span>
-        <span class="hero__orb hero__orb--b"></span>
-      </div>
+    <!-- Landing poster: roles, giant word behind a cut-out portrait, script name, glass summary, skill list -->
+    <section class="hero poster" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="poster__bg" aria-hidden="true"></div>
+      <button class="poster__skip" type="button" hidden>Skip intro</button>
+      <div class="poster__stage">
+        <p class="poster__roles"><span>Senior Data Analyst</span><i aria-hidden="true">&amp;</i><span>Analytics Builder</span></p>
+        <p class="poster__word" aria-hidden="true"><span style="--k:0">P</span><span style="--k:1">O</span><span style="--k:2">R</span><span style="--k:3">T</span><span style="--k:4">F</span><span style="--k:5">O</span><span style="--k:6">L</span><span style="--k:7">I</span><span style="--k:8">O</span></p>
+        <div class="poster__drop" aria-hidden="true"><i></i><i></i><i></i></div>
+        <svg class="poster__fx" width="0" height="0" aria-hidden="true" focusable="false"><filter id="px-ripple" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" values="0.006 0.02;0.014 0.04;0.008 0.025;0.006 0.02" dur="1.1s" begin="indefinite" fill="freeze"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"><animate attributeName="scale" values="0;46;24;10;0" dur="1.1s" begin="indefinite" fill="freeze"/></feDisplacementMap><feGaussianBlur in="d" stdDeviation="0"><animate attributeName="stdDeviation" values="0;6;3;1;0" dur="1.1s" begin="indefinite" fill="freeze"/></feGaussianBlur></filter></svg>
 
-      <div class="wrap hero__fit hero__fit--first">
-        <div class="hero__top">
-          <div class="hero__copy">
-            <p class="eyebrow" data-enter style="--d:0">Prologue · Senior Data Analyst at Uber Eats, Bangalore</p>
-            <h1 class="hero__title" id="hero-title">
-              <span class="hero__w" style="--i:0;--x:-2.2rem;--y:-1.4rem;--r:-6deg">I</span>
-              <span class="hero__w" style="--i:1;--x:1.6rem;--y:-1.8rem;--r:5deg">find</span>
-              <span class="hero__w" style="--i:2;--x:-1.8rem;--y:1rem;--r:4deg">the</span>
-              <span class="hero__w hero__w--flag" style="--i:3;--x:1rem;--y:-2rem;--r:7deg">number that’s wrong</span>
-              <span class="hero__w" style="--i:4;--x:-1.2rem;--y:1.4rem;--r:-3deg">before</span>
-              <span class="hero__w" style="--i:5;--x:1.8rem;--y:1.1rem;--r:4deg">anyone</span>
-              <span class="hero__w" style="--i:6;--x:-2rem;--y:-0.8rem;--r:-4deg">makes</span>
-              <span class="hero__w" style="--i:7;--x:1.2rem;--y:0.7rem;--r:2deg">a</span>
-              <span class="hero__w" style="--i:8;--x:-1rem;--y:1.5rem;--r:-3deg">decision</span>
-              <span class="hero__w" style="--i:9;--x:1.5rem;--y:-1rem;--r:3deg">on it.</span>
-            </h1>
-            <p class="hero__lede" data-enter style="--d:1">Senior data analyst at Uber Eats (via Indium). I build the checks, alerts and dashboards that make data trustworthy enough to act on. Since 2019, across automotive, manufacturing and food delivery.</p>
-            <div class="hero__cta" data-enter style="--d:2">
-              <a class="button button--solid" href="#cases">See case files</a>
-              <a class="button" href="assets/Adarsh_Chikkaswamygowda_Resume.pdf" download>Download resume (PDF)</a>
-            </div>
-            <ul class="hero__proof" aria-label="At a glance" data-enter style="--d:3">
-              <li><b data-count>213</b><span>tables under observation</span></li>
-              <li><b data-count>24</b><span>countries kept consistent</span></li>
-              <li><b data-count>20+</b><span>delivery apps covered</span></li>
-              <li><b>2019</b><span>working with data since</span></li>
-            </ul>
-          </div>
-
-          <div class="hero-globe" data-enter style="--d:1">
-            <div class="stage-me">
-              <span class="stage-me__ring" aria-hidden="true"></span>
-              <picture><source srcset="assets/portrait-cutout.webp" type="image/webp"><img src="assets/portrait-cutout.png" width="600" height="1152" alt="Adarsh standing in a navy suit, light blue shirt and navy tie, hands in pockets" fetchpriority="high"></picture>
-              <span class="stage-chip stage-chip--a">Senior Data Analyst</span>
-              <span class="stage-chip stage-chip--b">Uber Eats · Bangalore</span>
-              <span class="stage-chip stage-chip--c">Metric trust, since 2019</span>
-            </div>
-            <div class="who-pill">
-              <div><span>Open to senior analyst roles</span><small>India and Europe, including relocation</small></div>
-            </div>
-          </div>
+        <div class="poster__me">
+          <picture><source srcset="assets/portrait-presenter.webp?v=2" type="image/webp"><img src="assets/portrait-presenter.png?v=2" width="431" height="1271" alt="Adarsh in a navy suit, hands open in front of him as if explaining an idea to the viewer" fetchpriority="high"></picture>
         </div>
 
-        <div class="hero__who" id="who-block" aria-labelledby="who-title">
-          <div class="hero__who-story">
-            <h2 class="hero__who-title" id="who-title"><span>Who I am</span> I treat metric trust as the product</h2>
-            <p>I own competitive merchandise intelligence analytics with Global Strategy Planning. I define the metrics operations use for positioning, prove them with checks and alerts, and ship the Flask systems that make the story self-serve, working daily with AI coding agents under specs, decision logs and tests. Across automotive, manufacturing and food delivery it has been one question: can this number survive a decision?</p>
-            <blockquote class="who__quote">Data is only valuable when it is reliable, understandable and actionable.</blockquote>
+        <p class="poster__badge"><b>5+<small>years</small></b><span>Experience</span></p>
+
+        <div class="poster__left">
+        <p class="poster__hi"><span>Hi I am</span><strong>Adarsh <br>Chikkaswamygowda</strong></p>
+
+        <section class="poster__card" aria-labelledby="summary-title">
+          <h2 id="summary-title">Professional Summary</h2>
+          <div class="poster__paper">
+            <p>I own competitive-intelligence analytics for Uber Eats across 24 markets. I define the metrics operations use, prove them with checks and alerts, and ship the apps that make them self-serve, building daily with AI coding agents under specs and tests. Before that: an automotive OEM, a Tier-1 supplier and gigafactory operations.</p>
           </div>
-          <dl class="idcard">
-            <div><dt>Arc</dt><dd>Automotive OEM, Tier-1 supplier, gigafactory operations, then multi-country food-delivery intelligence</dd></div>
-            <div><dt>Education</dt><dd>Master’s in Technology Management, SRH Berlin (1.9); Bachelor’s in Automobile Engineering</dd></div>
-            <div><dt>Languages</dt><dd>English (full professional), Kannada, Hindi, German A2</dd></div>
-          </dl>
-          <ul class="traits">
-          <li><strong>Metric owner</strong> I define what counts before I write the SQL.</li>
-          <li><strong>Trust engineer</strong> Flags come with reasons, and a break points to one stage.</li>
-          <li><strong>Product-minded analyst</strong> Journeys from scan to diagnosis to drill-down, not orphaned charts.</li>
-          <li><strong>Systems builder</strong> Flask apps, monitors, alerts and tests, with about 20k lines of AI-assisted production code.</li>
-          <li><strong>Stakeholder translator</strong> Plain-English root-cause notes and sign-off workflows.</li>
-          <li><strong>Evidence over narrative</strong> I separate a data artefact from a real market change.</li>
+        </section>
+        </div>
+
+        <ul class="poster__skills" aria-label="What I work on">
+          <li><i style="--c:#f3f23c" aria-hidden="true"></i>Root-cause analysis</li>
+          <li><i style="--c:#38e1ff" aria-hidden="true"></i>AI-assisted analytics</li>
+          <li><i style="--c:#4b7bff" aria-hidden="true"></i>Metric design</li>
+          <li><i style="--c:#b45cff" aria-hidden="true"></i>Data quality</li>
+          <li><i style="--c:#ff4d5e" aria-hidden="true"></i>Self-serve BI</li>
         </ul>
-        </div>
-      </div>
 
-      <div class="wrap hero__fit hero__fit--second" id="try">
-
-        <figure class="hero-chart hero-chart--lead" data-game>
-          <div class="game__bar">
-            <p class="game__prompt"><strong>Try it.</strong> One of these 25 months is wrong. Click the one you’d check first.</p>
-            <div class="game__actions" role="group" aria-label="Chart view">
-              <button class="chip-button is-selected" type="button" aria-pressed="true" data-view="eye">By eye</button>
-              <button class="chip-button" type="button" aria-pressed="false" data-view="sys" data-baseline-nudge>With a baseline</button>
-            </div>
-          </div>
-          <div class="hero-chart__plot">
-            <svg class="hero-chart__svg" viewBox="0 60 1000 190" role="img" aria-labelledby="hero-chart-title hero-chart-desc">
-              <title id="hero-chart-title">A growing metric with one value outside its expected range</title>
-              <desc id="hero-chart-desc">A monthly line rises steadily inside a shaded band showing its rolling baseline. Month 19 drops well below the band and is flagged.</desc>
-              <path class="hero-chart__band" d="M20,174 L60,170 L100,166 L140,161 L180,157 L220,153 L260,149 L300,145 L340,140 L380,136 L420,132 L460,128 L500,124 L540,119 L580,115 L620,111 L660,107 L700,103 L740,98 L780,94 L820,90 L860,86 L900,82 L940,77 L980,73 L980,125 L940,129 L900,134 L860,138 L820,142 L780,146 L740,150 L700,155 L660,159 L620,163 L580,167 L540,171 L500,176 L460,180 L420,184 L380,188 L340,192 L300,197 L260,201 L220,205 L180,209 L140,213 L100,218 L60,222 L20,226 Z"/>
-              <path class="hero-chart__mean" d="M20,200 L980,99"/>
-              <path class="hero-chart__line" data-trend-line pathLength="1000" d="M20,203 L60,190 L100,197 L140,185 L180,191 L220,175 L260,177 L300,162 L340,172 L380,163 L420,153 L460,161 L500,147 L540,149 L580,134 L620,142 L660,131 L700,135 L740,186 L780,116 L820,124 L860,106 L900,111 L940,102 L980,104"/>
-              <rect class="hero-chart__wipe" x="0" y="0" width="1000" height="250"/>
-              <g class="hero-chart__flag">
-                <circle cx="740" cy="186" r="13" class="hero-chart__halo"/>
-                <circle cx="740" cy="186" r="6" class="hero-chart__dot"/>
-                <path d="M740,200 L740,232 L720,232" class="hero-chart__leader"/>
-                <text x="712" y="237" text-anchor="end" class="hero-chart__note">Outside its 6-month baseline. Worth a look.</text>
-              </g>
-              <circle class="hero-chart__traveler" data-trend-dot r="6" cx="20" cy="203"></circle>
-            </svg>
-          </div>
-          <figcaption class="hero-chart__caption" aria-live="polite" data-game-status>Illustrative series. By eye, one dip is easy to explain away.</figcaption>
-        </figure>
-
-        <div class="paths" aria-labelledby="paths-title">
-          <h2 class="paths__title" id="paths-title">Pick your path</h2>
-          <ul class="path-list">
-            <li>
-              <a class="path" href="#contact">
-                <span class="path__time">30 seconds</span>
-                <span class="path__who">I’m hiring and short on time</span>
-                <span class="path__what">Resume, email and LinkedIn.</span>
-              </a>
-            </li>
-            <li>
-              <a class="path" href="#cases">
-                <span class="path__time">3 minutes</span>
-                <span class="path__who">Show me the work</span>
-                <span class="path__what">Five case files, written up like incidents.</span>
-              </a>
-            </li>
-            <li>
-              <a class="path" href="#journey">
-                <span class="path__time">5 minutes</span>
-                <span class="path__who">Tell me the story</span>
-                <span class="path__what">From a catalogue in India to 24 countries.</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <p class="hero__cue" data-enter style="--d:4">
-          <a href="#what">Keep scrolling <span class="hero__cue-arrow" aria-hidden="true">↓</span></a>
-          <a href="#off-the-clock">Off the clock: bungee, scuba, whale sharks <span aria-hidden="true">→</span></a>
-        </p>
+        <h1 class="hero__title poster__title" id="hero-title">
+          <span class="hero__w" style="--i:0;--x:-2.2rem;--y:-1.4rem;--r:-6deg">Decisions</span>
+          <span class="hero__w" style="--i:1;--x:1.6rem;--y:-1.8rem;--r:5deg">run</span>
+          <span class="hero__w" style="--i:2;--x:-1.8rem;--y:1rem;--r:4deg">on</span>
+          <span class="hero__w" style="--i:3;--x:1rem;--y:-2rem;--r:7deg">numbers.</span>
+          <span class="hero__w" style="--i:4;--x:-1.2rem;--y:1.4rem;--r:-3deg">I</span>
+          <span class="hero__w" style="--i:5;--x:1.8rem;--y:1.1rem;--r:4deg">make</span>
+          <span class="hero__w" style="--i:6;--x:-2rem;--y:-0.8rem;--r:-4deg">the</span>
+          <span class="hero__w" style="--i:7;--x:1.2rem;--y:0.7rem;--r:2deg">numbers</span>
+          <span class="hero__w hero__w--flag" style="--i:8;--x:-1rem;--y:1.5rem;--r:-3deg">hold up.</span>
+        </h1>
       </div>
     </section>
+
     <!-- What I do: six capabilities, each tied to evidence on this page -->
     <section class="section what" id="what" aria-labelledby="what-title" data-pillars>
       <div class="wrap">
         <p class="eyebrow">What I do</p>
-        <h2 class="section__title" id="what-title">The layer between the warehouse and the decision</h2>
-        <p class="section__lede">I build the validation, alerts and Tableau-to-Flask rebuild behind competitive intelligence, then design the scorecard journeys and root-cause packs that take a strategy lead from “something moved” to “here’s why”, without waiting on ad-hoc SQL.</p>
+        <h2 class="section__title" id="what-title">From warehouse to decision, with every number defended</h2>
+        <p class="section__lede">Five steps take a metric from raw data to a decision: track it, validate it, alert on it, diagnose it, sign it off. Each step has a small demo, and the whole method runs as one working dashboard.</p>
 
         <ol class="triad">
           <li><strong>Trust the number</strong> Validation, alerts and observability.</li>
@@ -190,9 +126,40 @@
           <li><strong>Act the same week</strong> Not month-end discovery.</li>
         </ol>
 
+        <div class="what__solved">
+          <h3 class="subsection__title" id="solve-title">What gets solved</h3>
+          <ol class="rx-fixes rx-fixes--hero" aria-labelledby="solve-title">
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>A metric drifts and nobody can say whether it is real.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Statistical validation that routes each series to the right test and writes the reason in plain English.</p>
+            <p class="rx-fix__proof">ADF test <i>&rarr;</i> z-score, MAD or % change</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>Data breaks are found at month-end, after they have distorted reports.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Same-day alerts against a rolling six-month baseline, each with trend context and a root-cause link.</p>
+            <p class="rx-fix__proof">15+ ingestion tables</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>When a number moves, nobody knows which pipeline stage caused it.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Observability that follows store counts through every stage and pinpoints the hop where it broke.</p>
+            <p class="rx-fix__proof">213 tables <i>&middot;</i> 27 unit tests</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>Dashboards are slow, hard to extend and have no place for sign-off.</p>
+            <p class="rx-fix__solution"><span>Fix</span>A tested pandas metrics layer behind a Flask app, with an analyst sign-off workflow built in.</p>
+            <p class="rx-fix__proof">~65% faster <i>&middot;</i> 9 dashboards, 55 fields</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>A root-cause question costs an analyst a day of ad-hoc SQL.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Parameterised drill-downs, built with AI coding agents under specs, a decision log and unit tests.</p>
+            <p class="rx-fix__proof">~20,000 lines <i>&middot;</i> one analyst</p>
+          </li>
+        </ol>
+        </div>
+
         <div class="flow" id="metric-flow" data-flow>
           <h3 class="subsection__title">One metric, one month</h3>
-          <p class="flow__lede">How a competitive-intelligence metric gets from the warehouse to a decision, in five steps. Each step has a small demo you can play with.</p>
+          <p class="flow__lede">A competitive-intelligence metric, from the warehouse to a decision. Each step has a demo you can play with.</p>
           <div class="flow__tabs" role="tablist" aria-label="Steps from warehouse to decision">
             <button class="flow__tab" role="tab" type="button" id="fl-tab-0" aria-controls="fl-0" aria-selected="true"><span class="flow__num">1</span>Track the stores</button>
             <button class="flow__tab" role="tab" type="button" id="fl-tab-1" aria-controls="fl-1" aria-selected="false"><span class="flow__num">2</span>Validate</button>
@@ -341,7 +308,7 @@
             </article>
             <article class="case pillar" id="pl-4" role="tabpanel" aria-labelledby="pl-tab-4">
               <h3 class="case__title">AI and intelligent automation</h3>
-              <p class="case__outcome">AI as an accelerator, not a replacement for thinking.</p>
+              <p class="case__outcome">AI speeds the work up. It does not do the thinking.</p>
               <ul class="labels">
                 <li><span class="talk__badge talk__badge--done">Production</span>Cursor and Claude draft SQL and pandas from a written spec and speed up root-cause work. Specs, a decision log and unit tests govern what ships, across about 20k lines.</li>
                 <li><span class="talk__badge talk__badge--quiet">Independent</span>CaneIQ: a five-agent NotebookLM decision system for a business go/no-go.</li>
@@ -363,9 +330,9 @@
     <!-- Chapter 1: the journey. A sticky route map draws in as the chapters scroll past. -->
     <section class="section journey" id="journey" aria-labelledby="journey-title" data-journey>
       <div class="wrap">
-        <p class="eyebrow">Chapter 1 · The journey</p>
-        <h2 class="section__title" id="journey-title">One habit, six places</h2>
-        <p class="section__lede">Every role has come back to the same question: can we trust this number? Scroll the route from my first job to now.</p>
+        <p class="eyebrow">The journey</p>
+        <h2 class="section__title" id="journey-title">One question, six places</h2>
+        <p class="section__lede">From a product catalogue in India to 24 countries of competitive intelligence, every role came back to one question: can this number survive a decision? Scroll the route from my first job to now.</p>
 
         <div class="journey__layout">
           <aside class="journey__panel" aria-hidden="true">
@@ -553,7 +520,7 @@
               <p class="chapter__when">Next</p>
               <div class="chapter__body">
                 <h3 class="chapter__title">Your team? <span class="chapter__role">Senior analyst, India or Europe</span></h3>
-                <p>I’m looking for a team where the numbers drive real decisions, and where making them trustworthy is part of the job, not an afterthought.</p>
+                <p>I’m looking for a team where the numbers drive real decisions, and where making them trustworthy is part of the job.</p>
                 <a class="button button--light" href="#contact">Start that chapter</a>
               </div>
             </li>
@@ -562,251 +529,11 @@
       </div>
     </section>
 
-    <!-- Chapter 2: case files. Each case is a sequence: signal, investigation, fix, impact. -->
-    <section class="section cases" id="cases" aria-labelledby="cases-title" data-cases>
-      <div class="wrap">
-        <p class="eyebrow">Chapter 2 · The work</p>
-        <h2 class="section__title" id="cases-title">Case files</h2>
-        <p class="section__lede">Four systems I built at Uber, plus one decision-support journey, written up the way I’d write up an incident. Pick a case, then follow the number from the first signal to the impact. Internal data stays private; the method doesn’t need it.</p>
-
-        <div class="cases__layout">
-          <div class="case-tabs" role="tablist" aria-label="Case files">
-            <button class="case-tab" role="tab" type="button" id="tab-flags" aria-controls="case-flags" aria-selected="true">
-              <svg class="case-tab__glyph" viewBox="0 0 64 40" aria-hidden="true">
-                <path d="M4,30 L16,26 L28,27 L40,18 L52,15 L60,12 L60,22 L52,25 L40,28 L28,36 L16,36 L4,38 Z" class="glyph-band"/>
-                <path d="M4,34 L16,31 L28,32 L40,23 L52,20 L60,17" class="glyph-line"/>
-                <circle cx="46" cy="8" r="3.5" class="glyph-flag"/>
-              </svg>
-              <span>Every flag comes with a reason</span>
-            </button>
-            <button class="case-tab" role="tab" type="button" id="tab-alerts" aria-controls="case-alerts" aria-selected="false">
-              <svg class="case-tab__glyph" viewBox="0 0 64 40" aria-hidden="true">
-                <rect x="6" y="8" width="10" height="28" rx="1" class="glyph-bar"/>
-                <rect x="22" y="12" width="10" height="24" rx="1" class="glyph-bar"/>
-                <rect x="38" y="10" width="10" height="26" rx="1" class="glyph-bar"/>
-                <rect x="54" y="30" width="6" height="6" rx="1" class="glyph-flag"/>
-              </svg>
-              <span>Same-day alerts</span>
-            </button>
-            <button class="case-tab" role="tab" type="button" id="tab-rebuild" aria-controls="case-rebuild" aria-selected="false">
-              <svg class="case-tab__glyph" viewBox="0 0 64 40" aria-hidden="true">
-                <rect x="8" y="6" width="18" height="30" rx="1" class="glyph-bar glyph-bar--muted"/>
-                <rect x="36" y="25" width="18" height="11" rx="1" class="glyph-bar"/>
-              </svg>
-              <span>Tableau to Flask rebuild</span>
-            </button>
-            <button class="case-tab" role="tab" type="button" id="tab-lineage" aria-controls="case-lineage" aria-selected="false">
-              <svg class="case-tab__glyph" viewBox="0 0 64 40" aria-hidden="true">
-                <circle cx="8" cy="20" r="4" class="glyph-node"/>
-                <circle cx="24" cy="20" r="4" class="glyph-node"/>
-                <circle cx="40" cy="20" r="4" class="glyph-flag"/>
-                <circle cx="56" cy="20" r="4" class="glyph-node"/>
-                <path d="M12,20 L20,20 M28,20 L36,20 M44,20 L52,20" class="glyph-line"/>
-              </svg>
-              <span>Which stage broke the number</span>
-            </button>
-            <button class="case-tab" role="tab" type="button" id="tab-journey" aria-controls="case-journey" aria-selected="false">
-              <svg class="case-tab__glyph" viewBox="0 0 64 40" aria-hidden="true">
-                <path d="M6,32 C20,32 20,10 34,10 C46,10 46,26 58,26" class="glyph-line"/>
-                <circle cx="6" cy="32" r="3.5" class="glyph-node"/>
-                <circle cx="34" cy="10" r="3.5" class="glyph-node"/>
-                <circle cx="58" cy="26" r="3.5" class="glyph-flag"/>
-              </svg>
-              <span>From “the market looks off” to a brief</span>
-            </button>
-          </div>
-
-          <div class="case-panels">
-            <article class="case" id="case-flags" role="tabpanel" aria-labelledby="tab-flags">
-              <h3 class="case__title">Every flag comes with a reason</h3>
-              <p class="case__outcome">Replaced manual monthly metric reviews with statistically routed, explainable anomaly flags.</p>
-              <div class="track" aria-hidden="true">
-                <span class="track__runner"><span class="track__dot"></span></span>
-              </div>
-              <ol class="track__steps">
-                <li><button class="track__step" type="button">Signal</button></li>
-                <li><button class="track__step" type="button">Investigation</button></li>
-                <li><button class="track__step" type="button">Fix</button></li>
-                <li><button class="track__step" type="button">Impact</button></li>
-              </ol>
-              <div class="stages">
-                <section class="stage"><h4 class="stage__title">Signal</h4><p>Monthly metric checks relied on people inspecting dashboards and on fixed thresholds, which stop working in a market that keeps growing.</p></section>
-                <section class="stage"><h4 class="stage__title">Investigation</h4><p>A steady series and a trending series need different tests. One rule for both either misses real breaks or cries wolf.</p></section>
-                <section class="stage"><h4 class="stage__title">Fix</h4><p>An Augmented Dickey-Fuller test sorts each series first, then routes it to z-score, median-absolute-deviation or percentage-change rules. Each result is one flag with a plain-English reason.</p></section>
-                <section class="stage"><h4 class="stage__title">Impact</h4><p>Validation is repeatable and auditable, and results publish straight to the people who use them.</p></section>
-              </div>
-              <div class="case__foot">
-                <p class="case__tools">Python, pandas, statsmodels, Presto, Google Sheets API</p>
-                <div class="case__nav">
-                  <button class="chip-button chip-button--quiet" type="button" data-prev>Back</button>
-                  <button class="chip-button" type="button" data-next>Next</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-alerts" role="tabpanel" aria-labelledby="tab-alerts">
-              <h3 class="case__title">Same-day alerts instead of month-end surprises</h3>
-              <p class="case__outcome">Data issues now reach the team on the day data lands, not after reports are wrong.</p>
-              <div class="track" aria-hidden="true">
-                <span class="track__runner"><span class="track__dot"></span></span>
-              </div>
-              <ol class="track__steps">
-                <li><button class="track__step" type="button">Signal</button></li>
-                <li><button class="track__step" type="button">Investigation</button></li>
-                <li><button class="track__step" type="button">Fix</button></li>
-                <li><button class="track__step" type="button">Impact</button></li>
-              </ol>
-              <div class="stages">
-                <section class="stage"><h4 class="stage__title">Signal</h4><p>When ingestion broke, nobody knew until month-end reporting already looked wrong.</p></section>
-                <section class="stage"><h4 class="stage__title">Investigation</h4><p>Breaks showed up as sudden drops in counts against each source’s own history, so a per-source baseline was the right yardstick.</p></section>
-                <section class="stage"><h4 class="stage__title">Fix</h4><p>Anomaly SQL across 15+ ingestion tables compares counts with a 6-month rolling mean and standard deviation, sorts drops by severity, suppresses repeats and posts Slack alerts with trend context and root-cause links.</p></section>
-                <section class="stage"><h4 class="stage__title">Impact</h4><p>Detection moved from month-end to the day of ingestion.</p></section>
-              </div>
-              <div class="case__foot">
-                <p class="case__tools">SQL (Presto), pandas, Slack API, Hive</p>
-                <div class="case__nav">
-                  <button class="chip-button chip-button--quiet" type="button" data-prev>Back</button>
-                  <button class="chip-button" type="button" data-next>Next</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-rebuild" role="tabpanel" aria-labelledby="tab-rebuild">
-              <h3 class="case__title">Rebuilding a dashboard estate from Tableau to Flask</h3>
-              <p class="case__outcome">Heaviest pages load about 65% faster, with data-quality checks and sign-off the old workbook couldn’t support.</p>
-              <div class="track" aria-hidden="true">
-                <span class="track__runner"><span class="track__dot"></span></span>
-              </div>
-              <ol class="track__steps">
-                <li><button class="track__step" type="button">Signal</button></li>
-                <li><button class="track__step" type="button">Investigation</button></li>
-                <li><button class="track__step" type="button">Fix</button></li>
-                <li><button class="track__step" type="button">Impact</button></li>
-              </ol>
-              <div class="stages">
-                <section class="stage"><h4 class="stage__title">Signal</h4><p>A nine-dashboard Tableau workbook was slow, hard to extend, and had no place for the validation workflow analysts needed.</p></section>
-                <section class="stage"><h4 class="stage__title">Investigation</h4><p>Most of the slowness came from live warehouse queries on every page view, and the business logic was locked inside 55 calculated fields.</p></section>
-                <section class="stage"><h4 class="stage__title">Fix</h4><p>I rebuilt every calculation as a tested pandas metrics layer behind Flask, fed by 13 scheduled Presto extracts with caching. I then added a 14-check data-quality monitor and an 8-state analyst sign-off workflow.</p></section>
-                <section class="stage"><h4 class="stage__title">Impact</h4><p>About 65% faster on the heaviest pages, no live warehouse queries when someone opens a page, and sign-off that used to live in loose spreadsheets.</p></section>
-              </div>
-              <div class="case__foot">
-                <p class="case__tools">Flask, pandas, Plotly, Presto, SQLite</p>
-                <div class="case__nav">
-                  <button class="chip-button chip-button--quiet" type="button" data-prev>Back</button>
-                  <button class="chip-button" type="button" data-next>Next</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-lineage" role="tabpanel" aria-labelledby="tab-lineage">
-              <h3 class="case__title">Finding which pipeline stage broke the number</h3>
-              <p class="case__outcome">Counts traced through every stage across 213 warehouse tables, so a break points to one stage.</p>
-              <div class="track" aria-hidden="true">
-                <span class="track__runner"><span class="track__dot"></span></span>
-              </div>
-              <ol class="track__steps">
-                <li><button class="track__step" type="button">Signal</button></li>
-                <li><button class="track__step" type="button">Investigation</button></li>
-                <li><button class="track__step" type="button">Fix</button></li>
-                <li><button class="track__step" type="button">Impact</button></li>
-              </ol>
-              <div class="stages">
-                <section class="stage"><h4 class="stage__title">Signal</h4><p>When a number moved, nobody could say which stage of the pipeline caused it.</p></section>
-                <section class="stage"><h4 class="stage__title">Investigation</h4><p>Distinct counts should be conserved, or change predictably, from one stage to the next. Wherever that stops being true is where the break is.</p></section>
-                <section class="stage"><h4 class="stage__title">Fix</h4><p>A dashboard follows counts through ingestion, deduplication, matching, classification and fact tables, with stage-to-stage checks and banded thresholds.</p></section>
-                <section class="stage"><h4 class="stage__title">Impact</h4><p>Breaks are localised to a single stage, backed by 27 unit tests.</p></section>
-              </div>
-              <div class="case__foot">
-                <p class="case__tools">Flask, pandas, Plotly, custom SVG, Presto, pytest</p>
-                <div class="case__nav">
-                  <button class="chip-button chip-button--quiet" type="button" data-prev>Back</button>
-                  <button class="chip-button" type="button" data-next>Next</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-journey" role="tabpanel" aria-labelledby="tab-journey">
-              <h3 class="case__title">From “the market looks off” to a brief</h3>
-              <p class="case__outcome">Scorecard journeys and root-cause packs that take a strategy lead from a moving number to a cause. Method only, with no confidential figures.</p>
-              <div class="track" aria-hidden="true">
-                <span class="track__runner"><span class="track__dot"></span></span>
-              </div>
-              <ol class="track__steps">
-                <li><button class="track__step" type="button">Signal</button></li>
-                <li><button class="track__step" type="button">Investigation</button></li>
-                <li><button class="track__step" type="button">Fix</button></li>
-                <li><button class="track__step" type="button">Impact</button></li>
-              </ol>
-              <div class="stages">
-                <section class="stage"><h4 class="stage__title">Signal</h4><p>A market looks off on the scorecard. Before anyone reacts, the first question is whether the movement is real.</p></section>
-                <section class="stage"><h4 class="stage__title">Investigation</h4><p>Split the movement into coverage (are we seeing the stores?) and conversion or mix (are orders really shifting?). Rule out a data artefact before blaming the market.</p></section>
-                <section class="stage"><h4 class="stage__title">Fix</h4><p>Scorecards that go from market scan to diagnosis to drill-down without ad-hoc SQL, and deep-dive packs that open with a verdict, then the evidence, then the next step. Recurring investigations became one-click drill-downs.</p></section>
-                <section class="stage"><h4 class="stage__title">Impact</h4><p>The conversation moves from “is the number right?” to “what do we do about it?”, and validated issues reach stakeholders in plain language.</p></section>
-              </div>
-              <div class="case__foot">
-                <p class="case__tools">SQL (Presto), Python, Flask, Plotly</p>
-                <div class="case__nav">
-                  <button class="chip-button chip-button--quiet" type="button" data-prev>Back</button>
-                  <button class="chip-button" type="button" data-next>Next</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Recognition for this work. Colleagues appear by first name only; surnames are hidden in the screenshots. -->
-        <div class="recognition" id="recognition">
-          <h3 class="subsection__title">Recognition for this work</h3>
-          <div class="recognition__grid">
-            <figure class="award">
-              <picture>
-                <source srcset="assets/indium-customer-champion.webp" type="image/webp">
-                <img src="assets/indium-customer-champion.jpg" width="960" height="540" loading="lazy" alt="Indium certificate of recognition, Monthly Awards: Customer Champion, presented to Adarsh Chikkaswamygowda for best performance and commitment in his current assignment">
-              </picture>
-              <figcaption>
-                <span class="talk__badge">Customer Champion</span>
-                <strong>Customer Champion monthly award</strong>
-                For best performance and commitment on the Uber Eats work.
-              </figcaption>
-            </figure>
-            <div class="notes">
-              <figure class="note note--left">
-                <a href="assets/recognition-shining-star.jpg" aria-label="Open the Shining Star Award recognition full size">
-                  <picture>
-                    <source srcset="assets/recognition-shining-star.webp" type="image/webp">
-                    <img src="assets/recognition-shining-star.jpg" width="900" height="1282" loading="lazy" alt="Shining Star Award recognition from Potla N. at Uber Eats, praising Adarsh for leading the migration of CMI dashboards from Tableau to Flask and setting up the DQ Monitor dashboard">
-                  </picture>
-                </a>
-                <figcaption>
-                  <strong>Shining Star Award</strong>
-                  “You led the migration of CMI dashboards from Tableau to Flask with remarkable care.”
-                  <span>Potla N., Uber Eats · September 2026</span>
-                </figcaption>
-              </figure>
-              <figure class="note note--right">
-                <a href="assets/recognition-appreciation.jpg" aria-label="Open the appreciation badge recognition full size">
-                  <picture>
-                    <source srcset="assets/recognition-appreciation.webp" type="image/webp">
-                    <img src="assets/recognition-appreciation.jpg" width="900" height="1060" loading="lazy" alt="Appreciation badge from Aswath A. at Uber Eats, praising Adarsh's problem-solving skills and proactive help">
-                  </picture>
-                </a>
-                <figcaption>
-                  <strong>Appreciation badge</strong>
-                  “Exceptional problem-solving skills and a proactive approach.”
-                  <span>Aswath A., Uber Eats · October 2025</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Chapter 3: method. Pick a question and the five steps fill in for it. -->
     <section class="section method" id="method" aria-labelledby="method-title" data-method>
       <div class="wrap">
-        <p class="eyebrow">Chapter 3 · How I think</p>
-        <h2 class="section__title" id="method-title">Five steps, any question</h2>
+        <p class="eyebrow">Approach</p>
+        <h2 class="section__title" id="method-title">How I solve a problem</h2>
         <p class="section__lede">The same five steps whether it’s a one-off question or a production system. Pick a question to see them applied.</p>
 
         <div class="method__questions" role="group" aria-label="Example questions">
@@ -867,7 +594,7 @@
     <!-- Chapter 4: beyond the day job. Talks, certifications and community work outside my roles. -->
     <section class="section speaking" id="speaking" aria-labelledby="speaking-title">
       <div class="wrap">
-        <p class="eyebrow">Chapter 4 · Beyond the day job</p>
+        <p class="eyebrow">Beyond the day job</p>
         <h2 class="section__title" id="speaking-title">Speaking and learning</h2>
         <p class="section__lede">Where I share what I’ve learned about data, and keep learning, outside my day job.</p>
 
@@ -923,7 +650,7 @@
     <!-- Chapter 5: projects in progress. Add a link and drop the "In progress" tag as each one ships. -->
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
-        <p class="eyebrow">Chapter 5 · Building on my own time</p>
+        <p class="eyebrow">Independent work</p>
         <h2 class="section__title" id="projects-title">Independent projects</h2>
         <p class="section__lede">Work I do on my own time, start to finish. The dashboards and CaneIQ are complete; the rest are in progress, built on public or simulated data as practice rather than as work for any employer, and links go up as each one ships.</p>
 
@@ -1212,26 +939,11 @@
       </div>
     </section>
 
-    <section class="section skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <h2 class="section__title" id="skills-title">Tools I use</h2>
-        <dl class="skill-groups">
-          <div><dt>Query and process <em>production</em></dt><dd>Advanced SQL (Presto, Trino, Hive, SQL Server, SQLite), Python, pandas, NumPy</dd></div>
-          <div><dt>Statistics and ML <em>production</em></dt><dd>statsmodels, ADF, z-score, MAD, Tukey IQR, rolling baselines, correlation, scikit-learn for segmentation</dd></div>
-          <div><dt>Show <em>production</em></dt><dd>Tableau (LOD, parameters, drill-downs), Power BI, Plotly, Matplotlib and Seaborn, Excel macros and VBA, Google Sheets</dd></div>
-          <div><dt>Apps and engineering <em>production</em></dt><dd>Flask, Jinja, REST and JSON, Slack API, Google Sheets and Drive APIs, SSIS, pytest, Git, scheduled extracts, caching</dd></div>
-          <div><dt>Work with people</dt><dd>Metric definitions, root-cause analysis, self-serve analytics, analyst sign-off workflows</dd></div>
-          <div><dt>AI <em>workflow</em></dt><dd>Cursor and Claude as governed coding agents, NotebookLM (CaneIQ), Prompt Engineering certification</dd></div>
-          <div><dt>Practising <em>side projects</em></dt><dd>dbt, DuckDB and experiment design on public or simulated data. Practice, not claimed as production.</dd></div>
-        </dl>
-      </div>
-    </section>
-
     <!-- Chapter 6: off the clock. Travel and adventure photos, all square so the grid reads as a gallery.
          Each tile links to the full photo, so it works without script; script.js opens it in a lightbox. -->
     <section class="section offclock" id="off-the-clock" aria-labelledby="offclock-title">
       <div class="wrap">
-        <p class="eyebrow">Chapter 6 · Off the clock</p>
+        <p class="eyebrow">Off the clock</p>
         <h2 class="section__title" id="offclock-title">Outside work</h2>
         <p class="section__lede">Not a bookworm. Away from the screen I’m usually travelling, in the water or covered in mud, and that is how I keep the balance.</p>
 
@@ -1313,26 +1025,33 @@
       </div>
     </section>
 
-    <!-- Epilogue: the next chapter -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact__inner">
-        <p class="eyebrow">Epilogue · The next chapter</p>
-        <h2 class="section__title" id="contact-title">Let’s write the next chapter</h2>
-        <p class="contact__lede">I’m open to senior analyst roles in India and across Europe, including relocation. I speak English, Kannada and Hindi, and German at A2.</p>
-        <ul class="contact__links">
-          <li><a class="button button--light" href="mailto:adarshworkon@gmail.com">Email me</a></li>
-          <li><a class="button button--ghost" href="https://www.linkedin.com/in/adarshcgowda/" rel="noopener">LinkedIn</a></li>
-          <li><a class="button button--ghost" href="https://github.com/adarshcgowda" rel="noopener">GitHub</a></li>
-          <li><a class="button button--ghost" href="https://www.hackerrank.com/profile/gowdaadarshc" rel="noopener">HackerRank</a></li>
-          <li><a class="button button--ghost" href="assets/Adarsh_Chikkaswamygowda_Resume.pdf" download>Download resume (PDF)</a></li>
+    <!-- Close: one clear call to action -->
+    <section class="rx-contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap rx-contact__inner">
+        <p class="rx-eyebrow">Next</p>
+        <h2 class="rx-contact__title" id="contact-title">Open for Senior Analyst Role</h2>
+        <p class="rx-contact__lede">If your decisions depend on numbers that have to hold up, let&rsquo;s talk. I&rsquo;m open to senior analyst roles in India and across Europe, including relocation.</p>
+        <ul class="rx-contact__links">
+          <li><a class="rx-btn rx-btn--solid" href="mailto:adarshworkon@gmail.com">Email me</a></li>
+          <li><a class="rx-btn" href="https://www.linkedin.com/in/adarshcgowda/" rel="noopener">LinkedIn</a></li>
+          <li><a class="rx-btn" href="https://github.com/adarshcgowda" rel="noopener">GitHub</a></li>
+          <li><a class="rx-btn" href="https://www.hackerrank.com/profile/gowdaadarshc" rel="noopener">HackerRank</a></li>
+          <li><a class="rx-btn" href="assets/Adarsh_Chikkaswamygowda_Resume.pdf" download>Resume (PDF)</a></li>
         </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Hand-built with plain HTML, CSS and a little JavaScript, with help from AI coding agents. No trackers, no frameworks.</p>
+  <footer class="rx-footer">
+    <div class="wrap rx-footer__inner">
+      <p class="rx-footer__brand">Adarsh Chikkaswamygowda <span>Senior Data Analyst &middot; Bangalore</span></p>
+      <ul class="rx-footer__nav">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#off-the-clock">Beyond work</a></li>
+        <li><a href="#top">Back to top &uarr;</a></li>
+      </ul>
+      <p class="rx-footer__note">Hand-built with plain HTML, CSS and a little JavaScript, with help from AI coding agents. No trackers, no frameworks.</p>
     </div>
   </footer>
 </body>

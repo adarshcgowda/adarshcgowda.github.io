@@ -67,8 +67,9 @@
       return;
     }
 
-    // Wait one frame so the scattered/hidden state paints first
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    // Wait one frame so the scattered/hidden state paints first.
+    // During the landing intro this waits for the headline step.
+    const begin = () => requestAnimationFrame(() => requestAnimationFrame(() => {
       stage();
       if (!line || !dot || typeof line.getTotalLength !== "function") {
         setTimeout(() => hero.classList.add("is-flagged"), 1600);
@@ -116,6 +117,12 @@
       };
       requestAnimationFrame(tick);
     }));
+
+    if (document.documentElement.classList.contains("intro")) {
+      window.addEventListener("intro:title", begin, { once: true });
+      // failsafe: never leave the headline unstaged
+      setTimeout(() => { if (!hero.classList.contains("is-staged")) begin(); }, 15000);
+    } else begin();
   }
 
   // Prologue: the same line, by eye and against its own baseline
@@ -523,6 +530,35 @@
     area.addEventListener("pointerup", (e) => { if (e.pointerType === "touch") reset(); });
   }
 
+  // KPI cards: a soft glow follows the pointer and the card leans slightly toward it (motion-primitives style).
+
+  function initSpotlight() {
+    const cards = $$(".hero__who .traits li");
+    if (!cards.length || reduceMotion) return;
+    cards.forEach((card) => {
+      let frame = 0;
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty("--sx", `${x}px`);
+          card.style.setProperty("--sy", `${y}px`);
+          card.style.setProperty("--tx", `${(((y / r.height) - 0.5) * -6).toFixed(2)}deg`);
+          card.style.setProperty("--ty", `${(((x / r.width) - 0.5) * 6).toFixed(2)}deg`);
+          card.classList.add("is-lit");
+        });
+      });
+      card.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(frame);
+        card.classList.remove("is-lit");
+        card.style.setProperty("--tx", "0deg");
+        card.style.setProperty("--ty", "0deg");
+      });
+    });
+  }
+
   // Hero: click the photo to swap between the professional and graduation portraits
 
   function initPortraitSwap() {
@@ -789,8 +825,182 @@
     });
   }
 
+
+  // Side menu: a glass drawer that slides in. Focus is trapped while open, Esc and the scrim close it,
+  // a pill glides to the hovered or current link, and the current section is tracked as you scroll.
+  function initSideMenu() {
+    const menu = $("[data-menu]");
+    const toggle = $("[data-menu-toggle]");
+    const scrim = $("[data-menu-scrim]");
+    if (!menu || !toggle || !scrim) return null;
+    const closeBtn = $("[data-menu-close]", menu);
+    const pill = $(".side-menu__pill", menu);
+    const list = $(".side-menu__nav ul", menu);
+    const links = $$("[data-menu-link]", menu);
+    const navLinks = links.filter((a) => a.closest(".side-menu__nav"));
+    const focusables = () => $$("a[href], button:not([disabled])", menu).filter((el) => el.offsetParent !== null);
+    let isOpen = false;
+    let restore = null;
+    let current = navLinks[0];
+
+    const movePill = (a) => {
+      if (!a || !pill) return;
+      const box = a.closest("li");
+      pill.style.setProperty("--y", `${box.offsetTop}px`);
+      pill.style.setProperty("--h", `${box.offsetHeight}px`);
+      pill.classList.add("is-on");
+    };
+
+    const setCurrent = (a) => {
+      current = a;
+      navLinks.forEach((l) => (l === a ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current")));
+      if (isOpen) movePill(a);
+    };
+
+    const open = (auto = false) => {
+      if (isOpen) return;
+      isOpen = true;
+      restore = document.activeElement;
+      scrim.hidden = false;
+      menu.removeAttribute("inert");
+      menu.setAttribute("aria-hidden", "false");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close menu");
+      document.documentElement.classList.add("menu-open");
+      // force a style flush so the closed position is committed first and the slide animates
+      void menu.offsetWidth;
+      menu.classList.add("is-open");
+      scrim.classList.add("is-open");
+      movePill(current);
+      if (!auto) (closeBtn || menu).focus({ preventScroll: true });
+    };
+
+    const close = (returnFocus = true) => {
+      if (!isOpen) return;
+      isOpen = false;
+      menu.classList.remove("is-open");
+      scrim.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+      menu.setAttribute("aria-hidden", "true");
+      menu.setAttribute("inert", "");
+      document.documentElement.classList.remove("menu-open");
+      const done = () => { if (!isOpen) scrim.hidden = true; };
+      if (reduceMotion) done(); else setTimeout(done, 460);
+      if (returnFocus && restore && restore.focus) restore.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent("menu:closed"));
+    };
+
+    toggle.addEventListener("click", () => (isOpen ? close() : open()));
+    closeBtn.addEventListener("click", () => close());
+    scrim.addEventListener("click", () => close());
+    // choosing a link closes the drawer; the browser then scrolls to the section
+    links.forEach((a) => a.addEventListener("click", () => close(false)));
+
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // a pill that glides to whatever you point at, and back to the current section when you leave
+    navLinks.forEach((a) => {
+      a.addEventListener("pointerenter", () => movePill(a));
+      a.addEventListener("focus", () => movePill(a));
+    });
+    list.addEventListener("pointerleave", () => movePill(current));
+    list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) movePill(current); });
+    addEventListener("resize", () => { if (isOpen) movePill(current); }, { passive: true });
+
+    // track the current section while scrolling
+    const owner = new Map();
+    navLinks.forEach((a) => {
+      const el = document.getElementById(a.getAttribute("href").slice(1));
+      if (el) owner.set(el, a);
+    });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) setCurrent(owner.get(entry.target)); });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      owner.forEach((_, el) => io.observe(el));
+    }
+    setCurrent(current);
+    return { open: () => open(true), close: () => close(false) };
+  }
+
+  // Poster intro (12s). Pieces and timings live in redesign.css (.poster.is-go);
+  // this starts the clock, fires the water ripple, and lets visitors skip.
+  function initPosterIntro() {
+    const root = document.documentElement;
+    const poster = $(".poster");
+    if (!poster || !root.classList.contains("intro")) return;
+    const word = $(".poster__word", poster);
+    const skip = $(".poster__skip", poster);
+    const img = $(".poster__me img", poster);
+    const timers = [];
+    let started = false;
+    let ended = false;
+
+    const finish = () => {
+      if (ended) return;
+      ended = true;
+      timers.forEach(clearTimeout);
+      poster.classList.remove("is-go");
+      root.classList.remove("intro");
+      if (word) word.classList.remove("is-ripple");
+      if (skip) skip.hidden = true;
+      window.dispatchEvent(new Event("intro:title")); // no-op if it already fired
+      ["wheel", "touchmove", "keydown"].forEach((t) => removeEventListener(t, onUser));
+    };
+    const onUser = (e) => {
+      if (e.type === "keydown" && !["Escape", " ", "ArrowDown", "PageDown", "End", "Enter"].includes(e.key)) return;
+      finish();
+    };
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      poster.classList.add("is-go");
+      if (skip) { skip.hidden = false; skip.addEventListener("click", finish); }
+      ["wheel", "touchmove", "keydown"].forEach((t) => addEventListener(t, onUser, { passive: true }));
+      // water-ripple effect on the word from 3s (no literal drop): distortion for about a second
+      at(3050, () => {
+        if (!word) return;
+        word.classList.add("is-ripple");
+        $$("#px-ripple animate").forEach((a) => {
+          if (a.beginElement) { try { a.beginElement(); } catch (e) { /* rings still play */ } }
+        });
+      });
+      at(4300, () => word && word.classList.remove("is-ripple"));
+      // phones have no camera: the page scrolls to each scene as it appears, then back to the top
+      if (matchMedia("(max-width: 52rem)").matches) {
+        const follow = (sel) => {
+          const el = $(sel, poster);
+          if (!el) return;
+          scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.22), behavior: "smooth" });
+        };
+        at(5100, () => follow(".poster__hi"));
+        at(7100, () => follow(".poster__badge"));
+        at(9100, () => follow(".poster__skills"));
+        at(10100, () => scrollTo({ top: 0, behavior: "smooth" }));
+      }
+      at(10000, () => window.dispatchEvent(new Event("intro:title"))); // tagline words start with the zoom-out
+      at(12500, finish);
+    };
+
+    const ready = [document.fonts && document.fonts.ready, img && img.decode && img.decode().catch(() => {})];
+    Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 1500))]).then(start);
+  }
+
   initProgress();
   initNav();
+  initSideMenu();
   initHeroStage();
   initGame();
   initCounters();
@@ -800,9 +1010,11 @@
   initFlips();
   initViews();
   initTilt();
+  initSpotlight();
   initPortraitSwap();
   initPillars();
   initFlow();
   initGallery();
   initSamples();
+  initPosterIntro();
 })();
