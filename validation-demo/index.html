@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metric validation workbench · synthetic data</title>
+<meta name="description" content="A working model of how competitive-intelligence metrics are validated: competitor stores and orders, order coverage, sign-off hub, store journey, detector, alerts and root cause. All data is invented.">
+<link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/demo.css"></head>
+<body><div class="wrap xl">
+<header class="top">
+  <span class="brand">Metric validation workbench<small>Competitive intelligence</small></span>
+  <span class="badge" title="Every number on these pages is invented. Markets and competitors are placeholders.">Synthetic data</span>
+  <button type="button" id="back" hidden>&larr; Back</button>
+  <a class="out" href="../#what">&larr; Portfolio</a>
+</header>
+<nav class="tabs" id="tabs" aria-label="Workbench sections"></nav>
+<div id="ctx" class="ctx" hidden></div>
+<main id="view" tabindex="-1"></main>
+<footer class="small">Illustrative project. The data is generated in the browser from a fixed seed, with a few anomalies planted so each tab has something to find. The rules (z-score, percent change, MAD) are the real ones; the series classification here is a trend test standing in for the stationarity test used in the original pipeline.</footer>
+</div>
+<script src="assets/fdviz.js"></script><script src="assets/data.js"></script><script src="assets/demo.js"></script>
+</body></html>

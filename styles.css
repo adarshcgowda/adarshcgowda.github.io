@@ -4566,3 +4566,174 @@ body::before {
 @media (min-width: 62rem) and (max-height: 650px) {
   #who .subsection__title, #who .traits { display: none; }
 }
+
+
+/* What I do fits one screen on wide windows: compact type and spacing, content centred. Shorter windows drop the lede, then the three-step strip. Phones keep the normal flow. */
+@media (min-width: 62rem) {
+  #what {
+    min-height: calc(100svh - 4.5rem);
+    padding-top: clamp(0.75rem, 2vh, 1.75rem);
+    padding-bottom: clamp(0.5rem, 1.5vh, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #what .section__title { font-size: var(--step-2); }
+  #what .section__lede { margin-top: 0.45rem; max-width: 62rem; font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.1rem); line-height: 1.4; }
+  #what .triad { margin-top: clamp(0.6rem, 1.8vh, 1.1rem); gap: 0.7rem; }
+  #what .triad li { padding: 0.5rem 0.8rem; font-size: 0.88rem; line-height: 1.3; }
+  #what .triad li::before { width: 1.3rem; height: 1.3rem; font-size: 0.75rem; }
+  #what .cases__layout { grid-template-columns: 15rem 1fr; gap: 1rem; margin-top: clamp(0.7rem, 2vh, 1.25rem); }
+  #what .case-tabs { gap: 0.35rem; }
+  #what .case-tab { padding: 0.55rem 0.8rem; font-size: 0.9rem; line-height: 1.25; }
+  #what .case { padding: 0.9rem 1.2rem; }
+  #what .case__title { font-size: var(--step-1); }
+  #what .case__outcome { margin-top: 0.3rem; font-size: 0.92rem; }
+  #what .pillar__areas { margin-top: 0.65rem; gap: 0.3rem; }
+  #what .pillar__areas li { padding: 0.12rem 0.55rem; font-size: 0.8rem; }
+  #what .pillar__line { margin-top: 0.6rem; font-size: 0.88rem; line-height: 1.35; }
+  #what .pillar__line span { font-size: 0.7rem; }
+  #what .case__tools { margin-top: 0.6rem; font-size: 0.82rem; }
+}
+
+@media (min-width: 62rem) and (max-height: 820px) {
+  #what .triad { display: none; }
+}
+
+@media (min-width: 62rem) and (max-height: 700px) {
+  #what .section__lede { display: none; }
+  #what .pillar__line:last-of-type { display: none; }
+}
+
+/* What I do, "One metric, one month": five steps, each with a small demo on invented data. Without JavaScript the steps read as plain text. */
+.flow { margin-top: 2.25rem; }
+.flow__lede { max-width: 46rem; margin-top: 0.4rem; color: var(--ink-soft); }
+.flow__tabs { display: none; }
+.js .flow__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.flow__tab { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border: 1px solid var(--grid); border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease); }
+.flow__tab:hover { color: var(--ink); border-color: var(--teal); }
+.flow__tab[aria-selected="true"] { color: var(--ink); border-color: var(--teal); background: rgba(25, 227, 193, 0.1); }
+.flow__num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--band); color: var(--ink); font-size: 0.8rem; }
+.flow__tab[aria-selected="true"] .flow__num { background: var(--teal); color: #04231d; }
+.flow__panel { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.5rem 2rem; margin-top: 0.8rem; padding: 1.25rem 1.4rem; border: 1px solid var(--grid); border-radius: 12px; background: var(--paper-raised); }
+.flow__panel[hidden] { display: none; }
+.flow__panel:has(.flow__viz:empty) { grid-template-columns: 1fr; }
+.flow__viz:empty { display: none; }
+.flow__step { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; }
+.flow__copy p { margin-top: 0.6rem; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.5; }
+.flow__line span { display: block; margin-bottom: 0.1rem; color: var(--teal); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.flow__note { margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.8rem; }
+
+.fz-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.8rem; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 999px; overflow: hidden; }
+.seg__btn { padding: 0.28rem 0.8rem; border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.seg__btn[aria-pressed="true"] { background: var(--teal); color: #04231d; }
+.seg__btn:not([aria-pressed="true"]):hover { color: var(--ink); }
+
+.fz-row { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) 2.8rem; gap: 0.1rem 0.6rem; align-items: center; margin-top: 0.45rem; }
+.fz-lab { font-size: 0.84rem; font-weight: 600; }
+.fz-track { height: 0.7rem; border-radius: 99px; background: #0f1a2e; overflow: hidden; }
+.fz-track i { display: block; height: 100%; border-radius: 99px; background: var(--teal); transition: width 0.4s var(--ease); }
+.fz-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.84rem; }
+.fz-chk { grid-column: 2 / -1; color: var(--ink-soft); font-size: 0.74rem; }
+.fz-row.is-bad .fz-track i { background: var(--signal); }
+.fz-row.is-bad .fz-chk { color: var(--amber); }
+.fz-verdict { margin-top: 0.8rem; padding: 0.55rem 0.8rem; border-left: 3px solid var(--signal); border-radius: 4px; background: rgba(255, 92, 122, 0.1); font-size: 0.88rem; }
+.fz-verdict.is-ok { border-left-color: var(--teal); background: rgba(25, 227, 193, 0.08); }
+.fz-aside { margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.8rem; }
+.fz-aside.is-wrong { color: var(--amber); }
+
+.fz-chart { display: block; width: 100%; height: auto; max-height: 11rem; }
+.fz-line { fill: none; stroke: #7aa2e6; stroke-width: 2; stroke-linejoin: round; }
+.fz-line--last { stroke: var(--teal); stroke-dasharray: 4 3; }
+.fz-line--last.is-bad { stroke: var(--signal); }
+.fz-dot { fill: var(--teal); }
+.fz-dot.is-bad { fill: var(--signal); }
+.fz-route { margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.82rem; }
+.fz-route b { color: var(--ink); }
+.fz-rules { display: grid; gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.fz-rules li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0.6rem; padding: 0.3rem 0.6rem; border-left: 3px solid transparent; border-radius: 4px; color: var(--ink-soft); font-size: 0.78rem; opacity: 0.6; }
+.fz-rules li.is-routed { border-left-color: var(--teal); background: rgba(25, 227, 193, 0.06); opacity: 1; }
+.fz-rules li.is-hit span { color: var(--amber); }
+.fz-rules b { color: var(--ink); }
+
+.fz-slide { display: block; font-size: 0.86rem; font-weight: 600; }
+.fz-slide output { float: right; color: var(--teal); font-variant-numeric: tabular-nums; }
+.fz-slide input { display: block; width: 100%; margin-top: 0.4rem; accent-color: var(--teal); }
+.fz-check { display: block; margin-top: 0.6rem; color: var(--ink-soft); font-size: 0.82rem; }
+.fz-check input { accent-color: var(--teal); margin-right: 0.35rem; }
+.fz-msg { margin-top: 0.8rem; padding: 0.8rem 1rem; border: 1px solid var(--grid); border-left: 4px solid var(--grid); border-radius: 6px; background: #0a1427; font-size: 0.84rem; }
+.fz-msg.is-live { border-left-color: var(--signal); }
+.fz-msg p + p { margin-top: 0.3rem; }
+.fz-msg__title { font-weight: 700; }
+.fz-msg__title i { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.45rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 8px var(--signal); }
+.fz-msg__title.is-quiet { color: var(--teal); }
+.fz-msg table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; font-size: 0.78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.fz-msg td { padding: 0.15rem 0; border-top: 1px solid var(--grid); }
+.fz-msg td:last-child { text-align: right; }
+.fz-msg tr.is-now td { color: var(--signal-bright); font-weight: 700; }
+.fz-msg__link { color: var(--blue); font-size: 0.78rem; }
+
+.fz-step { margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.84rem; }
+.fz-opts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.fz-opt { padding: 0.32rem 0.75rem; border: 1px solid var(--grid); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.fz-opt:hover { border-color: var(--teal); }
+.fz-opt[aria-pressed="true"] { border-color: var(--teal); background: rgba(25, 227, 193, 0.14); }
+.fz-end { margin-top: 0.7rem; padding: 0.55rem 0.8rem; border-left: 3px solid var(--teal); border-radius: 4px; background: rgba(25, 227, 193, 0.07); color: var(--ink); font-size: 0.84rem; line-height: 1.45; }
+.fz-end span { display: block; color: var(--teal); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.fz-grid { width: 100%; border-collapse: separate; border-spacing: 0.25rem; font-size: 0.78rem; }
+.fz-grid th { color: var(--ink-soft); font-weight: 600; text-align: left; }
+.fz-grid thead th { text-align: center; }
+.fz-st { width: 100%; padding: 0.25rem 0.3rem; border: 1px solid transparent; border-radius: 6px; font: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+.fz-st--0 { background: #14203a; color: var(--ink-soft); }
+.fz-st--1 { background: rgba(59, 130, 246, 0.22); color: #a9c8ff; }
+.fz-st--2 { background: rgba(255, 181, 71, 0.2); color: var(--amber); }
+.fz-st--3 { background: rgba(25, 227, 193, 0.18); color: var(--teal); }
+.fz-st:hover { border-color: var(--ink-soft); }
+.fz-prog { height: 0.45rem; margin-top: 0.5rem; border-radius: 99px; background: #0f1a2e; overflow: hidden; }
+.fz-prog span { display: block; height: 100%; background: var(--teal); transition: width 0.3s var(--ease); }
+
+@media (max-width: 52rem) {
+  .flow__panel { grid-template-columns: 1fr; }
+  .fz-row { grid-template-columns: 5.2rem minmax(0, 1fr) 2.6rem; }
+  .fz-rules li { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-track i, .fz-prog span, .flow__tab { transition: none; }
+}
+
+/* Prologue is two screens: the first holds the title, photo and Who I am; the second holds the chart and the paths. */
+.hero--fit { min-height: 0; }
+.hero__fit--first { flex: none; justify-content: flex-start; }
+.hero__fit--second { flex: none; margin-top: clamp(2rem, 6vh, 4rem); min-height: calc(100svh - 7rem); }
+
+.hero__who { display: grid; gap: 0.7rem 1.5rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; padding-top: clamp(0.5rem, 1.4vh, 0.9rem); border-top: 1px solid var(--grid); }
+.hero__who-title { font-size: var(--step-0); font-weight: 650; line-height: 1.25; }
+.hero__who-title span { display: block; margin-bottom: 0.1rem; color: var(--teal); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.hero__who-story p { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
+.hero__who .who__quote { margin-top: 0.5rem; font-size: 0.9rem; }
+.hero__who .idcard { padding: 0.1rem 1rem; }
+.hero__who .idcard > div { grid-template-columns: 5.5rem 1fr; gap: 0.8rem; padding: 0.4rem 0; }
+.hero__who .idcard dt, .hero__who .idcard dd { font-size: 0.82rem; line-height: 1.3; }
+.hero__who .traits { grid-column: 1 / -1; margin: 0.1rem 0 0; gap: 0.35rem 1rem; }
+.hero__who .traits li { padding: 0.4rem 0.7rem; font-size: 0.82rem; line-height: 1.3; }
+
+@media (max-height: 880px) and (min-width: 52rem) { .hero__who .who__quote { display: none; } }
+@media (max-height: 800px) and (min-width: 52rem) { .hero__who .traits li { padding: 0.3rem 0.6rem; font-size: 0.78rem; } }
+@media (max-width: 52rem) { .hero__who { grid-template-columns: 1fr; } .hero__fit--second { min-height: 0; } }
+
+/* Screen one fills the window so nothing from screen two peeks in; screen two is centred with a larger chart. */
+@media (min-width: 52rem) {
+  .hero__fit--first { min-height: calc(100svh - 3.8rem - 2 * var(--hero-pad)); justify-content: space-between; }
+  .hero__fit--second { justify-content: center; gap: clamp(1rem, 3vh, 2rem); margin-top: 0; padding-top: clamp(1.5rem, 4vh, 3rem); }
+  .hero--fit .hero__fit--second .hero-chart__plot,
+  .hero--fit .hero__fit--second .hero-chart__svg { max-height: 17rem; }
+  .hero--fit .hero__fit--second .path__what { display: block; }
+}
+
+.flow__copy .flow__open { margin-top: 0.8rem; }
+.flow__open a { color: var(--teal); font-size: 0.86rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; }
+.flow__open a:hover { border-bottom-color: var(--teal); }

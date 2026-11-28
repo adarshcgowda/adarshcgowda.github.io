@@ -28,7 +28,7 @@
 
   function initNav() {
     const links = $$(".nav a");
-    // A link can cover several sections: "Who" runs from the very top through the snapshot to the Who section.
+    // A link can cover several sections: "Who" runs from the very top through to the Who section.
     const owner = new Map();
     links.forEach((a) => {
       const ids = (a.dataset.covers || a.getAttribute("href").slice(1)).split(" ");
@@ -189,7 +189,7 @@
     svg.append(picks);
   }
 
-  // Snapshot: numbers count up once, when they first come into view
+  // Numbers marked data-count count up once, when they first come into view
 
   function initCounters() {
     const els = $$("[data-count]");
@@ -566,6 +566,159 @@
     select(0);
   }
 
+  // What I do, "One metric, one month": five small demos on invented data (Markets 1 to 6, Competitors A to D)
+
+  function initFlow() {
+    const root = $("[data-flow]");
+    if (!root) return;
+    const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+    const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+    const median = (a) => { const s = [...a].sort((x, y) => x - y), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
+    const seg = (label, opts, on) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([k, t]) => `<button type="button" class="seg__btn" data-k="${k}" aria-pressed="${k === on}">${t}</button>`).join("")}</div>`;
+    const demo = (name, build) => { const box = $(`[data-demo=${name}]`, root); if (box) build(box); };
+
+    // 1. Track the stores: counts should fall only where they should, so a break points at one hop
+    demo("track", (box) => {
+      const stages = [["Collected", 1000], ["Ingested", 940], ["Deduplicated", 850], ["Matched", 700], ["In reporting", 700]];
+      const usual = [1, 0.94, 0.904, 0.82, 1];
+      let broken = false;
+      const draw = () => {
+        const n = stages.map(([, v], i) => (broken && i >= 3 ? Math.round(v * 0.74) : v));
+        const bad = n.map((v, i) => i > 0 && Math.abs(v / n[i - 1] - usual[i]) > 0.04);
+        const first = bad.indexOf(true);
+        box.innerHTML = `<div class="fz-bar">${seg("Scenario", [["ok", "Normal month"], ["break", "Simulate a break"]], broken ? "break" : "ok")}</div>` +
+          stages.map(([name], i) => `<div class="fz-row${bad[i] ? " is-bad" : ""}"><span class="fz-lab">${name}</span><span class="fz-track"><i style="width:${n[i] / 10}%"></i></span><span class="fz-num">${n[i]}</span>` +
+            `<span class="fz-chk">${i === 0 ? "" : bad[i] ? `Expected about ${Math.round(usual[i] * 100)}% of the stage before, got ${Math.round(100 * n[i] / n[i - 1])}%` : `${Math.round(100 * n[i] / n[i - 1])}% of the stage before, as usual`}</span></div>`).join("") +
+          `<p class="fz-verdict${first < 0 ? " is-ok" : ""}">${first < 0 ? "Every hop is inside its usual range. Counts fall only where they should." : `Break localised to <b>${stages[first - 1][0]} to ${stages[first][0]}</b>. Nothing upstream needs checking.`}</p>`;
+      };
+      box.addEventListener("click", (e) => { const b = e.target.closest(".seg__btn"); if (!b) return; broken = b.dataset.k === "break"; draw(); });
+      draw();
+    });
+
+    // 2. Validate: the same rule is right for a steady series and wrong for a growing one
+    demo("validate", (box) => {
+      const S = {
+        steady: { hist: [100, 103, 98, 101, 99, 102, 100, 97, 103, 101, 99], latest: { ok: 101, broken: 82 }, route: "Steady series: z-score" },
+        growing: { hist: [100, 106, 111, 118, 122, 129, 135, 140, 148, 153, 161], latest: { ok: 170, broken: 139 }, route: "Growing series: % change and MAD" },
+      };
+      let kind = "growing", month = "broken";
+      const draw = () => {
+        const { hist, latest, route } = S[kind], last = hist[hist.length - 1], v = latest[month], all = [...hist, v];
+        const z = (v - mean(hist)) / sd(hist), pc = (100 * (v - last)) / last;
+        const d = hist.slice(1).map((x, i) => x - hist[i]), md = median(d), mad = median(d.map((x) => Math.abs(x - md))) || 1;
+        const rz = (0.6745 * (v - last - md)) / mad;
+        const rules = [["z", "Z-score", Math.abs(z) > 2, `${z.toFixed(1)} standard deviations from the mean`], ["pc", "% change", Math.abs(pc) > 10, `${pc >= 0 ? "+" : ""}${pc.toFixed(1)}% on last month`], ["mad", "MAD on changes", Math.abs(rz) > 3.5, `${rz.toFixed(1)} robust scores from the typical change`]];
+        const routed = kind === "steady" ? ["z"] : ["pc", "mad"], flagged = rules.filter((r) => routed.includes(r[0]) && r[2]);
+        const truth = month === "broken", zOnly = rules[0][2];
+        const lo = Math.min(...all) - 6, hi = Math.max(...all) + 6, X = (i) => 14 + i * (332 / (all.length - 1)), Y = (x) => 138 - ((x - lo) / (hi - lo)) * 124;
+        const line = all.slice(0, -1).map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join("");
+        const li = all.length - 1;
+        box.innerHTML = `<div class="fz-bar">${seg("Series", [["steady", "Steady metric"], ["growing", "Growing metric"]], kind)}${seg("Latest month", [["ok", "Normal"], ["broken", "Broken"]], month)}</div>` +
+          `<svg class="fz-chart" viewBox="0 0 360 150" role="img" aria-label="Twelve monthly values; the last one is ${truth ? "far from the pattern" : "in line with the pattern"}"><path d="${line}" class="fz-line"/>` +
+          `<path d="M${X(li - 1).toFixed(1)},${Y(last).toFixed(1)}L${X(li).toFixed(1)},${Y(v).toFixed(1)}" class="fz-line fz-line--last${flagged.length ? " is-bad" : ""}"/><circle cx="${X(li).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="5" class="fz-dot${flagged.length ? " is-bad" : ""}"/></svg>` +
+          `<p class="fz-route">Classified by the stationarity test, then routed: <b>${route}</b></p>` +
+          `<ul class="fz-rules">${rules.map(([k, name, hit, why]) => `<li class="${routed.includes(k) ? "is-routed" : ""}${hit ? " is-hit" : ""}"><b>${name}</b><span>${hit ? "Flags" : "Passes"}: ${why}</span></li>`).join("")}</ul>` +
+          `<p class="fz-verdict${flagged.length ? "" : " is-ok"}">${flagged.length ? `Flagged: ${flagged[0][3]}.` : "No flag: the latest month is in line with the pattern."}</p>` +
+          `<p class="fz-aside${zOnly !== truth ? " is-wrong" : ""}">Z-score alone would have ${zOnly ? "flagged" : "passed"} this month${zOnly !== truth ? ", which is wrong" : ", which is right here"}.</p>`;
+      };
+      box.addEventListener("click", (e) => {
+        const b = e.target.closest(".seg__btn"); if (!b) return;
+        const g = b.parentElement.getAttribute("aria-label");
+        if (g === "Series") kind = b.dataset.k; else month = b.dataset.k;
+        draw();
+      });
+      draw();
+    });
+
+    // 3. Alert: compare this month with a rolling baseline, and never send the same alert twice
+    demo("alert", (box) => {
+      const base = [38, 44, 41, 52, 47, 43], thr = Math.round(mean(base) + sd(base));
+      let n = 78, sent = false;
+      const draw = () => {
+        const fire = n > thr && !sent;
+        const rows = base.map((x, i) => `<tr><td>Month −${6 - i}</td><td>${x}</td></tr>`).join("") + `<tr class="is-now"><td>This month</td><td>${n}</td></tr>`;
+        box.innerHTML = `<label class="fz-slide">Stores with a review drop this month <output>${n}</output><input type="range" min="0" max="140" value="${n}" aria-label="Stores with a review drop this month"></label>` +
+          `<label class="fz-check"><input type="checkbox"${sent ? " checked" : ""}> Already alerted for this market this month</label>` +
+          `<div class="fz-msg${fire ? " is-live" : ""}">${fire ?
+            `<p class="fz-msg__title"><i></i>Review count discrepancy detected</p><p>Market 3 · Competitor B</p><p>Current: <b>${n} stores</b> · Threshold: <b>${thr} stores</b> · Above threshold by <b>${Math.round((100 * (n - thr)) / thr)}%</b></p><table>${rows}</table><p class="fz-msg__link">Root-cause view ›</p>` :
+            `<p class="fz-msg__title is-quiet">${sent && n > thr ? "Suppressed: this alert was already sent" : "No alert: inside the normal range"}</p><p>The threshold is the six-month average plus one standard deviation, here <b>${thr} stores</b>.</p>`}</div>`;
+      };
+      box.addEventListener("input", (e) => { if (e.target.type === "range") { n = +e.target.value; draw(); const r = $("input[type=range]", box); if (r) r.focus(); } });
+      box.addEventListener("change", (e) => { if (e.target.type === "checkbox") { sent = e.target.checked; draw(); } });
+      draw();
+    });
+
+    // 4. Diagnose: a fixed path from "this moved" to a store list or a handoff
+    demo("diagnose", (box) => {
+      const tree = [
+        ["Shared-store orders", [["Shared store count changed", "Store list of the stores gained or lost, with their orders. Ranked by geography, segment, vertical and brand."], ["Orders per shared store changed", "The same stores with month-on-month orders each, so the movement can be ranked."], ["A shared store went inactive on our side", "Store list with orders, handed to our operations team."]]],
+        ["Our own orders", [["Stores joined or left", "Store list with the orders they carried."], ["Orders per store changed", "Stores ranked by their change in orders."]]],
+        ["Competitor-only orders", [["Stores joined or left", "Store list with the orders they carried, ranked by geography and segment."], ["Matching missed new stores", "Store list handed to the matching team."]]],
+      ];
+      let shift = -0.6, comp = -1, q = -1;
+      const draw = () => {
+        const go = Math.abs(shift) >= 0.1;
+        let end = "";
+        if (!go) end = "Stop. A move this small is noise, so no deep dive is needed.";
+        else if (comp >= 0 && q >= 0) end = tree[comp][1][q][1];
+        box.innerHTML = `<label class="fz-slide">Order coverage vs last month <output>${shift > 0 ? "+" : ""}${shift.toFixed(1)} pp</output><input type="range" min="-1" max="1" step="0.1" value="${shift}" aria-label="Metric change in percentage points"></label>` +
+          `<p class="fz-step">${go ? "Moved by at least 0.1 pp. Which component caused it?" : "Under 0.1 pp: below the gate."}</p>` +
+          (go ? `<div class="fz-opts">${tree.map(([t], i) => `<button type="button" class="fz-opt" data-c="${i}" aria-pressed="${i === comp}">${t}</button>`).join("")}</div>` : "") +
+          (go && comp >= 0 ? `<p class="fz-step">What changed inside it?</p><div class="fz-opts">${tree[comp][1].map(([t], i) => `<button type="button" class="fz-opt" data-q="${i}" aria-pressed="${i === q}">${t}</button>`).join("")}</div>` : "") +
+          (end ? `<p class="fz-end"><span>End result</span>${end}</p>` : "");
+      };
+      box.addEventListener("input", (e) => { if (e.target.type === "range") { shift = Math.round(+e.target.value * 10) / 10; comp = q = -1; draw(); const r = $("input[type=range]", box); if (r) r.focus(); } });
+      box.addEventListener("click", (e) => {
+        const b = e.target.closest(".fz-opt"); if (!b) return;
+        if (b.dataset.c !== undefined) { comp = +b.dataset.c; q = -1; } else q = +b.dataset.q;
+        draw();
+      });
+      draw();
+    });
+
+    // 5. Sign off: each market, competitor and metric moves from open to signed off, and the callout writes itself
+    demo("signoff", (box) => {
+      const states = ["Open", "In review", "Flagged", "Signed off"], metrics = ["Stores", "Orders", "Coverage"];
+      const rows = [["Market 1", "Competitor A"], ["Market 1", "Competitor B"], ["Market 1", "Competitor C"], ["Market 2", "Competitor A"], ["Market 2", "Competitor B"], ["Market 2", "Competitor C"], ["Market 3", "Competitor A"], ["Market 3", "Competitor B"], ["Market 3", "Competitor C"]];
+      const grid = [[3, 3, 3], [3, 2, 1], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [1, 0, 0], [3, 3, 3], [3, 3, 2]];
+      const note = { "1,1": "Orders fell in one ingestion batch. Checking whether it is an artefact.", "8,2": "Coverage dropped after a matching change. Confirmed, explained in the callout." };
+      const name = (i) => `${rows[i][0]} · ${rows[i][1]}`;
+      let last = "1,1";
+      const draw = () => {
+        const done = grid.flat().filter((s) => s === 3).length, total = grid.length * 3, flagged = grid.flatMap((r, i) => r.map((s, j) => (s === 2 ? `${name(i)} ${metrics[j].toLowerCase()}` : null))).filter(Boolean);
+        box.innerHTML = `<table class="fz-grid"><thead><tr><th>Market</th><th>Competitor</th>${metrics.map((m) => `<th>${m}</th>`).join("")}</tr></thead><tbody>` +
+          grid.map((r, i) => `<tr>${i % 3 === 0 ? `<th rowspan="3">${rows[i][0]}</th>` : ""}<th>${rows[i][1]}</th>${r.map((s, j) => `<td><button type="button" class="fz-st fz-st--${s}" data-r="${i}" data-c="${j}" aria-label="${name(i)} ${metrics[j]}: ${states[s]}. Click to change.">${states[s]}</button></td>`).join("")}</tr>`).join("") + `</tbody></table>` +
+          `<p class="fz-prog"><span style="width:${(100 * done) / total}%"></span></p><p class="fz-step"><b>${done} of ${total}</b> signed off. Click a cell to move it along.</p>` +
+          `<p class="fz-end"><span>Comment on ${last.split(",").map((x, k) => (k ? metrics[+x].toLowerCase() : name(+x))).join(" ")}</span>${note[last] || "No comment yet. Comments sit on the row they explain."}</p>` +
+          `<p class="fz-end"><span>Draft callout</span>${flagged.length ? `${done} of ${total} checks are signed off. Still flagged: ${flagged.join(", ")}.` : "Every flagged item has been cleared. The month is ready to publish."}</p>`;
+      };
+      box.addEventListener("click", (e) => {
+        const b = e.target.closest(".fz-st"); if (!b) return;
+        const r = +b.dataset.r, c = +b.dataset.c; grid[r][c] = (grid[r][c] + 1) % 4; last = `${r},${c}`; draw();
+        const nb = $(`.fz-st[data-r="${r}"][data-c="${c}"]`, box); if (nb) nb.focus();
+      });
+      draw();
+    });
+
+    // Steps: arrow keys move between them, like the capability tabs below
+    const tabs = $$("[role=tab]", root), panels = $$("[role=tabpanel]", root);
+    const select = (i, focus = false) => {
+      tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        select((i + step + tabs.length) % tabs.length, true);
+      });
+    });
+    select(0);
+  }
+
   // Off the clock: tiles link to the full photo; with script they open in a lightbox instead
 
   function initGallery() {
@@ -649,6 +802,7 @@
   initTilt();
   initPortraitSwap();
   initPillars();
+  initFlow();
   initGallery();
   initSamples();
 })();

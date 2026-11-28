@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2A41'/%3E%3Cpath d='M5 22 L11 18 L16 20 L21 13 L27 10' fill='none' stroke='%23BFD7EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%23E0457B'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261118a">
+  <link rel="stylesheet" href="styles.css?v=20261120d">
   <!-- Interactive layers switch on only when the script can run; without it every section reads as a plain page -->
   <script>document.documentElement.classList.add("js");</script>
   <script src="script.js?v=20261118a" defer></script>
@@ -26,7 +26,7 @@
       <a class="site-header__name" href="#top">Adarsh Chikkaswamygowda</a>
       <nav aria-label="Sections">
         <ul class="nav">
-          <li><a href="#top" data-covers="top snapshot who">Who</a></li>
+          <li><a href="#top" data-covers="top">Who</a></li>
           <li><a href="#what">What I do</a></li>
           <li><a href="#journey">Journey</a></li>
           <li><a href="#cases">Case files</a></li>
@@ -42,14 +42,14 @@
 
   <main id="main">
 
-    <!-- Prologue: one-viewport pack — title, photo, summary, chart, pick your path -->
+    <!-- Prologue: screen one is title, photo, summary and who I am; screen two is the chart and the paths -->
     <section class="hero hero--fit" id="top" aria-labelledby="hero-title" data-hero>
       <div class="hero__atmosphere" aria-hidden="true">
         <span class="hero__orb hero__orb--a"></span>
         <span class="hero__orb hero__orb--b"></span>
       </div>
 
-      <div class="wrap hero__fit">
+      <div class="wrap hero__fit hero__fit--first">
         <div class="hero__top">
           <div class="hero__copy">
             <p class="eyebrow" data-enter style="--d:0">Prologue · Senior Data Analyst at Uber Eats, Bangalore</p>
@@ -70,14 +70,6 @@
               <a class="button button--solid" href="#cases">See case files</a>
               <a class="button" href="assets/Adarsh_Chikkaswamygowda_Resume.pdf" download>Download resume (PDF)</a>
             </div>
-            <ul class="hero__tags" aria-label="Focus areas">
-              <li style="--i:0">Business intelligence</li>
-              <li style="--i:1">Analytics engineering</li>
-              <li style="--i:2">Data quality &amp; reliability</li>
-              <li style="--i:3">Statistical analytics</li>
-              <li style="--i:4">Data automation</li>
-              <li style="--i:5">AI-assisted analytics</li>
-            </ul>
             <ul class="hero__proof" aria-label="At a glance" data-enter style="--d:3">
               <li><b data-count>213</b><span>tables under observation</span></li>
               <li><b data-count>24</b><span>countries kept consistent</span></li>
@@ -99,6 +91,30 @@
             </div>
           </div>
         </div>
+
+        <div class="hero__who" id="who-block" aria-labelledby="who-title">
+          <div class="hero__who-story">
+            <h2 class="hero__who-title" id="who-title"><span>Who I am</span> I treat metric trust as the product</h2>
+            <p>I own competitive merchandise intelligence analytics with Global Strategy Planning. I define the metrics operations use for positioning, prove them with checks and alerts, and ship the Flask systems that make the story self-serve, working daily with AI coding agents under specs, decision logs and tests. Across automotive, manufacturing and food delivery it has been one question: can this number survive a decision?</p>
+            <blockquote class="who__quote">Data is only valuable when it is reliable, understandable and actionable.</blockquote>
+          </div>
+          <dl class="idcard">
+            <div><dt>Arc</dt><dd>Automotive OEM, Tier-1 supplier, gigafactory operations, then multi-country food-delivery intelligence</dd></div>
+            <div><dt>Education</dt><dd>Master’s in Technology Management, SRH Berlin (1.9); Bachelor’s in Automobile Engineering</dd></div>
+            <div><dt>Languages</dt><dd>English (full professional), Kannada, Hindi, German A2</dd></div>
+          </dl>
+          <ul class="traits">
+          <li><strong>Metric owner</strong> I define what counts before I write the SQL.</li>
+          <li><strong>Trust engineer</strong> Flags come with reasons, and a break points to one stage.</li>
+          <li><strong>Product-minded analyst</strong> Journeys from scan to diagnosis to drill-down, not orphaned charts.</li>
+          <li><strong>Systems builder</strong> Flask apps, monitors, alerts and tests, with about 20k lines of AI-assisted production code.</li>
+          <li><strong>Stakeholder translator</strong> Plain-English root-cause notes and sign-off workflows.</li>
+          <li><strong>Evidence over narrative</strong> I separate a data artefact from a real market change.</li>
+        </ul>
+        </div>
+      </div>
+
+      <div class="wrap hero__fit hero__fit--second" id="try">
 
         <figure class="hero-chart hero-chart--lead" data-game>
           <div class="game__bar">
@@ -132,10 +148,10 @@
           <h2 class="paths__title" id="paths-title">Pick your path</h2>
           <ul class="path-list">
             <li>
-              <a class="path" href="#snapshot">
+              <a class="path" href="#contact">
                 <span class="path__time">30 seconds</span>
                 <span class="path__who">I’m hiring and short on time</span>
-                <span class="path__what">The snapshot: role, numbers, resume.</span>
+                <span class="path__what">Resume, email and LinkedIn.</span>
               </a>
             </li>
             <li>
@@ -156,75 +172,11 @@
         </div>
 
         <p class="hero__cue" data-enter style="--d:4">
-          <a href="#snapshot">Keep scrolling <span class="hero__cue-arrow" aria-hidden="true">↓</span></a>
+          <a href="#what">Keep scrolling <span class="hero__cue-arrow" aria-hidden="true">↓</span></a>
           <a href="#off-the-clock">Off the clock: bungee, scuba, whale sharks <span aria-hidden="true">→</span></a>
         </p>
       </div>
     </section>
-
-    <!-- Snapshot: the 30-second version -->
-    <section class="section snapshot" id="snapshot" aria-labelledby="snapshot-title">
-      <div class="wrap">
-        <p class="eyebrow">The 30-second version</p>
-        <h2 class="section__title" id="snapshot-title">Snapshot</h2>
-        <p class="snap-lede">I’m a senior data analyst who makes numbers <strong>safe to decide on</strong>. At Uber Eats I keep competitive pricing and merchandise data correct across 24 countries and 20+ delivery apps, with automatic checks that catch a wrong number before anyone acts on it.</p>
-        <ul class="pillars" aria-label="Why you can trust my numbers">
-          <li class="pillar"><span class="pillar__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span><h3>I think analytically</h3><p>I ask whether a number can survive a decision, and test it against its own history.</p><p class="pillar__proof"><b data-count>213</b> tables under observation</p></li>
-          <li class="pillar"><span class="pillar__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>I’m reliable</h3><p>Checks and alerts run without me, so a broken feed is found fast.</p><p class="pillar__proof"><b data-count>24</b> countries kept consistent</p></li>
-          <li class="pillar"><span class="pillar__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>I explain clearly</h3><p>I turn findings into plain language that commercial teams can use.</p><p class="pillar__proof">Pricing work that helped improve sales</p></li>
-          <li class="pillar"><span class="pillar__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3>I ship, with guardrails</h3><p>I build with AI coding agents, under specs, decision logs and tests.</p><p class="pillar__proof"><b data-count>~20k</b> lines of production analytics code</p></li>
-        </ul>
-        <ul class="snap-tiles">
-          <li class="snap-tile snap-tile--now"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="snap-tile__label">Now <i class="live-dot" aria-hidden="true"></i></span><span class="snap-tile__text">Senior data analyst at Uber Eats, Bangalore</span></li>
-          <li class="snap-tile"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span class="snap-tile__label">Before</span><span class="snap-tile__text snap-tile__chips"><b>Tesla</b><b>ZF Group</b><b>Tata Motors</b></span></li>
-          <li class="snap-tile"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="snap-tile__label">Lived and worked</span><span class="snap-tile__text snap-tile__chips"><b>India</b><b>Germany</b></span></li>
-          <li class="snap-tile snap-tile--link"><a href="#speaking"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="snap-tile__label">Speaking</span><span class="snap-tile__text">Invited keynote, Future of Data Visualization Summit 2024</span><span class="snap-tile__go" aria-hidden="true">→</span></a></li>
-          <li class="snap-tile snap-tile--link"><a href="#caneiq"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.3 3.8L17 18.5 12 15.6 7 18.5l1.3-5.7L4 9l5.8-.7z"/></svg></span><span class="snap-tile__label">Side project</span><span class="snap-tile__text">CaneIQ, an AI co-founder for a business decision</span><span class="snap-tile__go" aria-hidden="true">→</span></a></li>
-          <li class="snap-tile snap-tile--link"><a href="#recognition"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg></span><span class="snap-tile__label">Recognised</span><span class="snap-tile__text">Customer Champion award and a Shining Star Award</span><span class="snap-tile__go" aria-hidden="true">→</span></a></li>
-          <li class="snap-tile snap-tile--link"><a href="#certifications"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l3 3 5-5"/></svg></span><span class="snap-tile__label">Certified</span><span class="snap-tile__text">Prompt Engineering, SWAYAM (86.5%)</span><span class="snap-tile__go" aria-hidden="true">→</span></a></li>
-          <li class="snap-tile snap-tile--open"><span class="snap-tile__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="snap-tile__label">Open to</span><span class="snap-tile__text">Senior analyst roles in India and Europe, including relocation</span></li>
-        </ul>
-        <div class="snapshot__actions">
-          <a class="button button--solid" href="assets/Adarsh_Chikkaswamygowda_Resume.pdf" download>Download resume (PDF)</a>
-          <a class="button" href="#contact">Get in touch</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who I am: the operating identity behind the title -->
-    <section class="section who" id="who" aria-labelledby="who-title">
-      <div class="wrap">
-        <p class="eyebrow">Who I am</p>
-        <h2 class="section__title" id="who-title">I treat metric trust as the product</h2>
-
-        <div class="who__grid">
-          <div class="who__story">
-            <p>I’m a senior data analyst who treats metric trust as the product. Since 2019 I’ve worked on one problem across automotive, manufacturing and food delivery: can this number survive a decision?</p>
-            <p>At Uber Eats I own competitive merchandise intelligence analytics across 24 countries and 20+ platforms, with Global Strategy Planning. I define the metrics operations use for positioning, prove them with checks and alerts, and ship the Flask systems that make the story self-serve. I work daily with AI coding agents, under specs, decision logs and tests.</p>
-            <blockquote class="who__quote">Data is only valuable when it is reliable, understandable and actionable.</blockquote>
-          </div>
-          <dl class="idcard">
-            <div><dt>Title</dt><dd>Senior Data Analyst · Analytics Engineering · Business Intelligence</dd></div>
-            <div><dt>Now</dt><dd>Uber Eats, Bangalore · Global Strategy Planning</dd></div>
-            <div><dt>Scope</dt><dd>24 countries, 20+ competitor delivery platforms</dd></div>
-            <div><dt>Arc</dt><dd>Automotive OEM, Tier-1 supplier, gigafactory operations, then multi-country food-delivery intelligence</dd></div>
-            <div><dt>Education</dt><dd>Master’s in Technology Management, SRH Berlin (1.9); Bachelor’s in Automobile Engineering</dd></div>
-            <div><dt>Languages</dt><dd>English (full professional), Kannada, Hindi, German A2</dd></div>
-          </dl>
-        </div>
-
-        <h3 class="subsection__title">How I show up</h3>
-        <ul class="traits">
-          <li><strong>Metric owner</strong> I define what counts before I write the SQL.</li>
-          <li><strong>Trust engineer</strong> Flags come with reasons, and a break points to one stage.</li>
-          <li><strong>Product-minded analyst</strong> Journeys from scan to diagnosis to drill-down, not orphaned charts.</li>
-          <li><strong>Systems builder</strong> Flask apps, monitors, alerts and tests, with about 20k lines of AI-assisted production code.</li>
-          <li><strong>Stakeholder translator</strong> Plain-English root-cause notes and sign-off workflows.</li>
-          <li><strong>Evidence over narrative</strong> I separate a data artefact from a real market change.</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- What I do: six capabilities, each tied to evidence on this page -->
     <section class="section what" id="what" aria-labelledby="what-title" data-pillars>
       <div class="wrap">
@@ -237,6 +189,115 @@
           <li><strong>See why it moved</strong> Root-cause packs and stage localisation.</li>
           <li><strong>Act the same week</strong> Not month-end discovery.</li>
         </ol>
+
+        <div class="flow" id="metric-flow" data-flow>
+          <h3 class="subsection__title">One metric, one month</h3>
+          <p class="flow__lede">How a competitive-intelligence metric gets from the warehouse to a decision, in five steps. Each step has a small demo you can play with.</p>
+          <div class="flow__tabs" role="tablist" aria-label="Steps from warehouse to decision">
+            <button class="flow__tab" role="tab" type="button" id="fl-tab-0" aria-controls="fl-0" aria-selected="true"><span class="flow__num">1</span>Track the stores</button>
+            <button class="flow__tab" role="tab" type="button" id="fl-tab-1" aria-controls="fl-1" aria-selected="false"><span class="flow__num">2</span>Validate</button>
+            <button class="flow__tab" role="tab" type="button" id="fl-tab-2" aria-controls="fl-2" aria-selected="false"><span class="flow__num">3</span>Alert</button>
+            <button class="flow__tab" role="tab" type="button" id="fl-tab-3" aria-controls="fl-3" aria-selected="false"><span class="flow__num">4</span>Diagnose</button>
+            <button class="flow__tab" role="tab" type="button" id="fl-tab-4" aria-controls="fl-4" aria-selected="false"><span class="flow__num">5</span>Sign off</button>
+          </div>
+          <div class="flow__panels">
+            <article class="flow__panel" id="fl-0" role="tabpanel" aria-labelledby="fl-tab-0">
+              <div class="flow__copy">
+                <h4 class="flow__step">1. Track the stores</h4>
+                <p>Every competitor store is followed from ingestion, through matching against our own stores, to the final reporting table. Distinct counts should be conserved, or change predictably, from one stage to the next; where that stops being true is the break.</p>
+                <p class="flow__line"><span>Outcome</span>Breaks are localised to a single stage.</p>
+                <p class="case__tools">SQL, Presto, Python, Flask</p>
+                <p class="flow__open"><a href="validation-demo/index.html#/journey" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
+              </div>
+              <div class="flow__viz" data-demo="track" aria-live="polite"></div>
+            </article>
+            <article class="flow__panel" id="fl-1" role="tabpanel" aria-labelledby="fl-tab-1">
+              <div class="flow__copy">
+                <h4 class="flow__step">2. Validate</h4>
+                <p>Each country and competitor series is classified as steady or trending, then routed to the rule that suits it. One flag per series, with a reason in plain English.</p>
+                <p class="flow__line"><span>Outcome</span>Validation is repeatable and auditable instead of eyeballed.</p>
+                <p class="case__tools">Python, pandas, statsmodels, Google Sheets</p>
+                <p class="flow__open"><a href="validation-demo/index.html#/detector" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
+              </div>
+              <div class="flow__viz" data-demo="validate" aria-live="polite"></div>
+            </article>
+            <article class="flow__panel" id="fl-2" role="tabpanel" aria-labelledby="fl-tab-2">
+              <div class="flow__copy">
+                <h4 class="flow__step">3. Alert</h4>
+                <p>Ingestion counts are compared with a rolling six-month baseline plus one standard deviation. Repeats are suppressed, and each alert carries its trend and a link to the root-cause view.</p>
+                <p class="flow__line"><span>Outcome</span>Detection moves from month-end to the day of ingestion.</p>
+                <p class="case__tools">SQL, Python, Slack API</p>
+                <p class="flow__open"><a href="validation-demo/index.html#/alerts" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
+              </div>
+              <div class="flow__viz" data-demo="alert" aria-live="polite"></div>
+            </article>
+            <article class="flow__panel" id="fl-3" role="tabpanel" aria-labelledby="fl-tab-3">
+              <div class="flow__copy">
+                <h4 class="flow__step">4. Diagnose</h4>
+                <p>A repeatable path from “this moved” to a store list with orders, ranked by geography, segment, vertical and brand, or a clear handoff to the team that can fix it.</p>
+                <p class="flow__line"><span>Outcome</span>Recurring investigations become a few clicks, with no ad-hoc SQL.</p>
+                <p class="case__tools">SQL, pandas, Flask</p>
+                <p class="flow__open"><a href="validation-demo/index.html#/rootcause" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
+              </div>
+              <div class="flow__viz" data-demo="diagnose" aria-live="polite"></div>
+            </article>
+            <article class="flow__panel" id="fl-4" role="tabpanel" aria-labelledby="fl-tab-4">
+              <div class="flow__copy">
+                <h4 class="flow__step">5. Sign off</h4>
+                <p>Analysts review each market, comment on the cells that need it and sign off. A monthly callout explains the movement in plain language.</p>
+                <p class="flow__line"><span>Outcome</span>Sign-off lives in one place instead of loose spreadsheets.</p>
+                <p class="case__tools">Flask, SQLite, Google Sheets</p>
+                <p class="flow__open"><a href="validation-demo/index.html#/hub" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
+              </div>
+              <div class="flow__viz" data-demo="signoff" aria-live="polite"></div>
+            </article>
+          </div>
+          <p class="flow__note">Illustrative only: invented data, with Markets 1 to 6 and Competitors A to D. It shows the method, not company numbers.</p>
+        </div>
+
+        <h3 class="subsection__title">The same method as a dashboard</h3>
+        <!-- Illustrative dashboard on synthetic data, served from /validation-demo/. The second option points at the method flow above, because the original work is internal. -->
+        <article class="sample" id="validation-demo" data-sample
+            data-dashboard-url="validation-demo/index.html"
+            data-repo-url="#metric-flow">
+            <a class="sample__shot" href="validation-demo/index.html" target="_blank" rel="noopener" data-sample-open aria-label="Metric validation workbench: open the dashboard or read the method">
+              <span class="laptop" aria-hidden="true">
+                <span class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="assets/validation-demo-preview.webp">
+                    <img src="assets/validation-demo-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </span>
+                <span class="laptop__base"></span>
+              </span>
+              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
+            </a>
+            <p class="visually-hidden">Preview of the dashboard: a sign-off grid, a store-journey flow diagram, a detector that routes each series to the right rule, and an alert monitor with a message preview.</p>
+            <div class="sample__copy">
+              <div>
+                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Illustrative project · synthetic data · modelled on my day job</p>
+                <h3 class="feature__title">Metric validation workbench</h3>
+                <p class="feature__lede">The five steps above as one working competitive-intelligence dashboard: a sign-off hub, a store journey that localises breaks, a detector that picks the right rule for each series, an alert monitor and a root-cause path. Every number is invented; the method is real.</p>
+              </div>
+              <p class="project__tools">JavaScript, SVG · modelled on Python, SQL and Flask tooling</p>
+            </div>
+
+            <dialog class="sample__dialog" aria-labelledby="sample-title-validation">
+              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
+              <p class="eyebrow">Metric validation workbench</p>
+              <h3 class="sample__q" id="sample-title-validation">What would you like to see?</h3>
+              <div class="sample__options">
+                <a class="sample__opt" href="validation-demo/index.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
+                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The interactive workbench, opened in a new tab. Sign off a market, run the detector, follow an alert to its cause.</span>
+                </a>
+                <a class="sample__opt" href="#metric-flow" data-sample-repo>
+                  <span class="sample__opt-title">See the method <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The five-step flow above, with a small demo for each step. The real work is internal, so this shows the method.</span>
+                </a>
+              </div>
+            </dialog>
+          </article>
 
         <div class="cases__layout pillars">
           <div class="case-tabs" role="tablist" aria-label="Capabilities">
