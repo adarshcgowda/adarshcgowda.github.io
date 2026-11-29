@@ -1930,23 +1930,8 @@ svg > .hero__cape { fill: #e0243c; stroke: #9c1226; stroke-width: 0.8; stroke-li
 /* the flight only needs a hint of speed: soft lines, no glow, no lightning */
 .th-bolt { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.6; filter: none; }
 
-/* the little guide: a mini version of the hero portrait (navy suit, light-blue shirt and tie, dark hair and beard) */
-.walker [data-w=legF], .walker [data-w=legB], .guide__man .g-legf, .guide__man .g-legb { stroke: #1f2e5f; stroke-width: 4.6; stroke-linecap: round; }
-.walker [data-w=legB], .guide__man .g-legb { stroke: #16224a; }
-.walker [data-w=body], .guide__man .g-body { stroke: #263a74; stroke-width: 9.5; stroke-linecap: round; }
-.walker [data-w=armF], .walker [data-w=armB], .guide__man .g-armf, .guide__man .g-armb { stroke: #263a74; stroke-width: 3.8; stroke-linecap: round; }
-.walker [data-w=armB], .guide__man .g-armb { stroke: #1b2b5c; }
-.walker [data-w=head] { fill: #e3b894; }
-.mini-shoe { fill: #0c0e17; stroke: none; }
-.mini-hand { fill: #e3b894; stroke: none; }
-.mini-fhead { fill: #e3b894; }
-.mini-flimb { stroke: #263a74; stroke-width: 3.6; stroke-linecap: round; }
-.mini-flimb--body { stroke-width: 8; }
-.guide__man { stroke: none; }
-.guide__man line { fill: none; }
 
-/* the miniature is the real photo: a faint light rim keeps the dark suit readable on the road */
-.walker [data-walker-flip] { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.6)); }
 
-/* the walking-pose photo the hero portrait turns into (hands in pockets), sized by height so its feet sit on the same spot */
-.guide__mini { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; }
+
+.guide__man path { fill: none; }
+.walker__limb { stroke-linejoin: round; }

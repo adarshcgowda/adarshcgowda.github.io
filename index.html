@@ -14,10 +14,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2A41'/%3E%3Cpath d='M5 22 L11 18 L16 20 L21 13 L27 10' fill='none' stroke='%23BFD7EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%23E0457B'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261129f">
-  <link rel="stylesheet" href="redesign.css?v=20261129by">
+  <link rel="stylesheet" href="redesign.css?v=20261129cb">
   <!-- Interactive layers switch on only when the script can run; without it every section reads as a plain page -->
   <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},16000)}})(document.documentElement);</script>
-  <script src="script.js?v=20261129bh" defer></script>
+  <script src="script.js?v=20261129bl" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -201,19 +201,16 @@
               <path class="road__centre" data-road-centre/>
               <g class="walker" data-walker>
                 <ellipse class="walker__shadow" rx="13" ry="3"/>
-                <g class="walker__placard" data-placard opacity="0" transform="translate(0,-80) scale(.85)"><line class="walker__pole" x1="0" y1="22" x2="0" y2="-12"/><g data-placard-items transform="translate(0,-26)"></g></g>
+                <g class="walker__placard" data-placard opacity="0" transform="translate(0,-62) scale(.85)"><line class="walker__pole" x1="0" y1="22" x2="0" y2="-2"/><g data-placard-items transform="translate(0,-14)"></g></g>
                 <g data-walker-flip>
-                  <defs>
-                    <clipPath id="mini-top"><rect x="-20" y="-62" width="40" height="36.4"/></clipPath>
-                    <clipPath id="mini-thl"><rect x="-20" y="-28" width="20" height="13.9"/></clipPath>
-                    <clipPath id="mini-thr"><rect x="0" y="-28" width="20" height="13.9"/></clipPath>
-                    <clipPath id="mini-shl"><rect x="-20" y="-14.3" width="20.6" height="20"/></clipPath>
-                    <clipPath id="mini-shr"><rect x="0.6" y="-14.3" width="20" height="20"/></clipPath>
-                  </defs>
-                  <g data-w="mThL"><g clip-path="url(#mini-thl)"><image href="assets/portrait-cutout.webp" x="-15.46" y="-58" width="30.92" height="59.4" preserveAspectRatio="none"/></g><g data-w="mShL"><g clip-path="url(#mini-shl)"><image href="assets/portrait-cutout.webp" x="-15.46" y="-58" width="30.92" height="59.4" preserveAspectRatio="none"/></g></g></g>
-                  <g data-w="mThR"><g clip-path="url(#mini-thr)"><image href="assets/portrait-cutout.webp" x="-15.46" y="-58" width="30.92" height="59.4" preserveAspectRatio="none"/></g><g data-w="mShR"><g clip-path="url(#mini-shr)"><image href="assets/portrait-cutout.webp" x="-15.46" y="-58" width="30.92" height="59.4" preserveAspectRatio="none"/></g></g></g>
-                  <g data-w="mTorso"><g clip-path="url(#mini-top)"><image href="assets/portrait-cutout.webp" x="-15.46" y="-58" width="30.92" height="59.4" preserveAspectRatio="none"/></g></g>
+                  <path class="walker__limb walker__limb--back" data-w="legB" fill="none"/>
+                  <path class="walker__limb walker__limb--back" data-w="armB" fill="none"/>
+                  <path class="walker__limb" data-w="legF" fill="none"/>
+                  <line class="walker__limb" data-w="body"/>
+                  <circle class="walker__head" r="6" data-w="head"/>
+                  <path class="walker__limb" data-w="armF" fill="none"/>
                   <g class="walker__gear" data-w="cap" opacity="0"><path d="M-5,-1 v4 q5,3 10,0 v-4z" fill="#14233f"/><polygon points="-11,-2 0,-7 11,-2 0,3" fill="#0b1426" stroke="#2a3f66" stroke-width=".6"/><circle cx="0" cy="-2.2" r="1" fill="#f3d36b"/><path d="M0,-2.2 L9,-1.2 V5" fill="none" stroke="#f3d36b" stroke-width="1"/><rect x="7.8" y="4.6" width="2.4" height="3" rx=".8" fill="#f3d36b"/></g>
+                  <g class="walker__gear" data-w="tie" opacity="0"><path d="M-3.4,-1 L0,2 L3.4,-1 L0,-3z" fill="#e8f0ff"/><path d="M0,1 L-1.7,3 L0,10 L1.7,3z" fill="#19e3c1"/></g>
                   <g class="walker__gear" data-w="case" opacity="0"><path d="M-2.5,0 v-3 h5 v3" fill="none" stroke="#c9a15c" stroke-width="1"/><rect x="-6" y="0" width="12" height="9" rx="1.5" fill="#6b4423" stroke="#c9a15c" stroke-width=".6"/><rect x="-1" y="3.5" width="2" height="2" fill="#f3d36b"/></g>
                 </g>
               </g>

@@ -286,24 +286,38 @@
 
     // Stick figure with its feet at (0,0); `ph` is the walk phase in radians.
     const pose = (ph) => {
-      // A real miniature: the hero photo cut into torso, two arms, and two legs (thigh + shin). Walking towards the viewer,
-      // the stepping leg lifts and its shin foreshortens, the planted leg takes the weight, hands stay in the pockets, and the body rises, sways and leans over the planted foot.
-      const s = Math.sin(ph), c = Math.cos(ph);
+      // Front-facing walk with jointed limbs: the stepping leg lifts at the knee and its foot comes up and forward
+      // (so it looks shorter), the planted leg takes the weight, hips and shoulders counter-rotate, the arms swing
+      // with a bent elbow against the legs, and the body rises and falls with each step.
+      const hip = -18, shoulder = -33, s = Math.sin(ph), c = Math.cos(ph);
       const liftA = Math.max(0, s), liftB = Math.max(0, -s);
-      const bob = Math.abs(c) * 0.9, sway = s * 1.1;
-      const mt = (cx, cy, r, sy, dx, dy) => `translate(${dx.toFixed(2)},${dy.toFixed(2)}) translate(${cx},${cy}) rotate(${r.toFixed(2)}) scale(1,${sy.toFixed(3)}) translate(${-cx},${-cy})`;
-      part("mThL").setAttribute("transform", mt(-2.5, -26, -liftA * 2, 1 - 0.07 * liftA, sway * 0.5, -liftA * 1.4 + bob * 0.3));
-      part("mShL").setAttribute("transform", mt(-3.5, -14.3, liftA * 5, 1 - 0.32 * liftA, 0, 0));
-      part("mThR").setAttribute("transform", mt(2.5, -26, liftB * 2, 1 - 0.07 * liftB, sway * 0.5, -liftB * 1.4 + bob * 0.3));
-      part("mShR").setAttribute("transform", mt(3.5, -14.3, -liftB * 5, 1 - 0.32 * liftB, 0, 0));
-      part("mTorso").setAttribute("transform", `translate(${sway.toFixed(2)},${(-bob).toFixed(2)}) rotate(${(sway * 1.1).toFixed(2)} 0 0)`);
-      // graduation cap on the head, briefcase in the hand
-      part("cap").setAttribute("transform", `translate(${(sway - 0.4).toFixed(2)},${(-57.5 - bob).toFixed(2)}) rotate(${(sway * 1.1).toFixed(2)}) scale(.6)`);
-      // briefcase swings from the left hand; the placard is held up in the right hand and sways with the stride
-      const lx = sway - 8.5 - s * 2.1, rx = sway + 8.5 + s * 2.1, hy = -37 - bob;
-      part("case").setAttribute("transform", `translate(${lx.toFixed(2)},${(hy + 2.4).toFixed(2)}) rotate(${(s * 9).toFixed(2)}) scale(.8)`);
-      const pl = $("[data-placard]", root);
-      if (pl) pl.setAttribute("transform", `translate(${rx.toFixed(2)},${hy.toFixed(2)}) rotate(${(-s * 5 + 2).toFixed(2)}) scale(.85) translate(0,-22)`);
+      const bob = (1 - Math.abs(c)) * 1.5;                       // highest mid-stride, lowest as the foot lands
+      const sway = s * 1.3;                                       // weight shifts over the planted foot
+      const hx = sway, hy = hip - bob, sx = -sway * 0.8, sy = shoulder - bob;   // shoulders swing against the hips
+      const leg = (name, side, lift) => {
+        const x0 = hx + side * 2, y0 = hy;
+        const foot = [side * (4.3 + lift * 0.8) + sway * 0.4, -lift * 6.5];
+        const knee = [side * (3.4 + lift * 2.3) + sway * 0.5, -9.5 - lift * 5 - bob * 0.3];
+        part(name).setAttribute("d", `M${x0.toFixed(2)},${y0.toFixed(2)} L${knee[0].toFixed(2)},${knee[1].toFixed(2)} L${foot[0].toFixed(2)},${foot[1].toFixed(2)}`);
+      };
+      leg("legF", -1, liftA);
+      leg("legB", 1, liftB);
+      setLine("body", hx, hy, sx, sy);
+      const arm = (name, side, swing) => {
+        const x0 = sx + side * 2, y0 = sy + 2;
+        const hand = [sx + side * (6.5 + Math.abs(swing) * 0.5), sy + 14 + swing * 4.5];
+        const elbow = [sx + side * (6.2 + swing * 0.4), sy + 7.5 + swing * 1.6];
+        part(name).setAttribute("d", `M${x0.toFixed(2)},${y0.toFixed(2)} L${elbow[0].toFixed(2)},${elbow[1].toFixed(2)} L${hand[0].toFixed(2)},${hand[1].toFixed(2)}`);
+      };
+      arm("armF", -1, s);       // swings against the opposite leg
+      arm("armB", 1, -s);
+      const hdx = sx + sway * 0.4;
+      part("head").setAttribute("cx", hdx.toFixed(2));
+      part("head").setAttribute("cy", (sy - 7).toFixed(2));
+      // graduation cap on the head, tie on the chest, briefcase in the front hand
+      part("cap").setAttribute("transform", `translate(${hdx.toFixed(2)},${(sy - 11.5).toFixed(2)})`);
+      part("tie").setAttribute("transform", `translate(${sx.toFixed(2)},${(sy + 1.5).toFixed(2)})`);
+      part("case").setAttribute("transform", `translate(${(sx - 7 - Math.abs(s) * 0.5).toFixed(2)},${(sy + 14 + s * 4.5).toFixed(2)})`);
     };
 
     const activate = (i) => {
@@ -315,6 +329,7 @@
       });
       // outfit: graduation cap during the master's chapter, then a tie and briefcase from ZF onwards
       part("cap").setAttribute("opacity", i === 1 ? 1 : 0);
+      part("tie").setAttribute("opacity", i >= 2 ? 1 : 0);
       part("case").setAttribute("opacity", i >= 2 ? 1 : 0);
       place.textContent = chapters[i].dataset.place;
       question.textContent = `\u201c${chapters[i].dataset.question}\u201d`;
@@ -341,11 +356,16 @@
     flier.setAttribute("opacity", "0");
     flier.innerHTML =
       // just a hint of speed: three soft lines behind him
-      '<line class="th-bolt" x1="-44" y1="-9" x2="-78" y2="-9"/>' +
-      '<line class="th-bolt" x1="-46" y1="1" x2="-96" y2="1"/>' +
-      '<line class="th-bolt" x1="-44" y1="10" x2="-72" y2="10"/>' +
-      '<path d="M16,-5 Q-8,-17 -42,-10 Q-18,-1 16,6 Z" fill="#e0243c" stroke="#9c1226" stroke-width=".8"/>' +
-      '<g transform="translate(-24,0) rotate(90) scale(.86)"><image href="assets/portrait-cutout.webp" x="-15.46" y="-58" width="30.92" height="59.4" preserveAspectRatio="none"/></g>';
+      '<line class="th-bolt" x1="-40" y1="-9" x2="-74" y2="-9"/>' +
+      '<line class="th-bolt" x1="-42" y1="1" x2="-92" y2="1"/>' +
+      '<line class="th-bolt" x1="-40" y1="10" x2="-68" y2="10"/>' +
+      '<path d="M10,-1 Q-12,-13 -36,-7 Q-18,0 10,3 Z" fill="#ff5c7a"/>' +
+      '<line class="walker__limb walker__limb--back" x1="-12" y1="2" x2="-30" y2="8"/>' +
+      '<line class="walker__limb" x1="-12" y1="0" x2="-31" y2="1"/>' +
+      '<line class="walker__limb" x1="-12" y1="0" x2="14" y2="0"/>' +
+      '<line class="walker__limb" x1="10" y1="-1" x2="29" y2="-3"/>' +
+      '<circle cx="4" cy="0" r="4.8" fill="#e0243c" stroke="#ffd84a" stroke-width="1"/><text x="4" y="2.8" text-anchor="middle" font-size="7" font-weight="800" fill="#ffd84a" font-family="sans-serif">A</text>' +
+      '<circle class="walker__head" cx="20" cy="2" r="6"/>';
     walker.append(flier);
     const bolts = $$(".th-bolt", flier);
     const flicker = (now) => {
@@ -422,7 +442,7 @@
       if (flown) return; // in the air, or gone: leave the road alone
 
       walker.setAttribute("transform", `translate(${pos.x.toFixed(2)},${pos.y.toFixed(2)})`);
-      flip.setAttribute("transform", "scale(1.2)");
+      flip.setAttribute("transform", "scale(1.15)");
       pose(L / 7);
 
       let i = 0;
@@ -2120,22 +2140,12 @@
     man.setAttribute("viewBox", "-20 -50 40 50");
     man.setAttribute("class", "guide__man");
     man.innerHTML =
-      '<line class="g-legb" x1="2" y1="-18" x2="4.5" y2="0"/><ellipse class="mini-shoe" cx="5.1" cy="0.5" rx="3.7" ry="1.8"/>' +
-      '<line class="g-armb" x1="2" y1="-31" x2="7" y2="-19"/><circle class="mini-hand" cx="7" cy="-18.5" r="1.9"/>' +
-      '<line class="g-legf" x1="-2" y1="-18" x2="-4.5" y2="0"/><ellipse class="mini-shoe" cx="-5.1" cy="0.5" rx="3.7" ry="1.8"/>' +
-      '<line class="g-body" x1="0" y1="-18" x2="0" y2="-33"/>' +
-      '<g transform="translate(0,-32.5)"><path d="M-3,0 L0,8.5 L3,0z" fill="#a9cdf2"/><path d="M-2.7,0 L0,2.2 L2.7,0 L0,-1.2z" fill="#dcebfb"/><path d="M0,1.8 L-1.4,3.4 L0,12 L1.4,3.4z" fill="#1c2c63"/></g>' +
-      '<circle cx="0" cy="-40" r="6" fill="#e3b894"/>' +
-      '<g transform="translate(0,-40)"><path d="M-6.3,0.6 A6.3 6.3 0 0 1 6.3,0.6 Q2.5,-3.8 -6.3,0.6z" fill="#17151d"/><path d="M-4.6,2 Q0,7.6 4.6,2 Q0,3.8 -4.6,2z" fill="#4a3a38" opacity=".75"/><circle cx="-2.2" cy="0.4" r=".8" fill="#14121a"/><circle cx="2.2" cy="0.4" r=".8" fill="#14121a"/></g>' +
-      '<line class="g-armf" x1="-2" y1="-31" x2="-7" y2="-19"/><circle class="mini-hand" cx="-7" cy="-18.5" r="1.9"/>';
-    const mini = new Image();
-    mini.alt = "";
-    mini.className = "guide__mini";
-    mini.src = "assets/portrait-cutout.webp";
-    holder.append(photo, mini, man);
+      '<path d="M2,-18 L3.4,-9.5 L4.3,0"/><path d="M-2,-18 L-3.4,-9.5 L-4.3,0"/><line x1="0" y1="-18" x2="0" y2="-33"/>' +
+      '<path d="M2,-31 L6.2,-25.5 L6.5,-19"/><path d="M-2,-31 L-6.2,-25.5 L-6.5,-19"/><circle cx="0" cy="-40" r="6" fill="#fff" stroke="none"/>';
+    holder.append(photo, man);
     document.body.appendChild(holder);
 
-    const WALKER_H = 69.6, ease = (u) => u * u * (3 - 2 * u), sm = (u) => ease(Math.min(1, Math.max(0, u)));
+    const WALKER_H = 57.5, ease = (u) => u * u * (3 - 2 * u), sm = (u) => ease(Math.min(1, Math.max(0, u)));
     let queued = false, shown = false;
     const apply = () => {
       queued = false;
@@ -2153,13 +2163,13 @@
       const e = ease(p), D = J.startScreen();
       const fx = R.left + R.width / 2, fy = R.bottom;
       const ax = fx + (D.x - fx) * e, ay = fy + (D.y - fy) * e;
-      const sFinal = WALKER_H / (R.height * 0.976), s = 1 + (sFinal - 1) * Math.pow(e, 0.85);
+      const sFinal = WALKER_H / R.height, s = 1 + (sFinal - 1) * Math.pow(e, 0.85);
       holder.style.display = "block";
       holder.style.width = R.width + "px"; holder.style.height = R.height + "px";
       holder.style.left = (ax - R.width / 2) + "px"; holder.style.top = (ay - R.height) + "px";
       holder.style.transform = `scale(${s.toFixed(4)})`;
-      photo.style.opacity = (1 - sm((p - 0.45) / 0.35)).toFixed(3);
-      mini.style.opacity = sm((p - 0.45) / 0.35).toFixed(3);
+      photo.style.opacity = (1 - sm((p - 0.4) / 0.35)).toFixed(3);
+      man.style.opacity = sm((p - 0.62) / 0.3).toFixed(3);
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(apply); } };
     addEventListener("scroll", onScroll, { passive: true });
