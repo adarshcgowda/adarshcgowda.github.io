@@ -1,13 +1,12 @@
 # Portfolio — Adarsh Chikkaswamygowda
 
-Single-page portfolio told as a story: a prologue game, a scroll-driven career journey,
-step-through case files and an interactive method. Plain HTML, CSS and a little
-JavaScript, no build step, no frameworks, no trackers.
+Single-page portfolio told as a story: a hero with who I am and what I fix, a scroll-driven career journey
+and an interactive method. Plain HTML, CSS and a little JavaScript, no build step, no frameworks, no trackers.
 
 ```
 index.html                         all content (complete and readable without JavaScript)
 styles.css                         all styling and animation
-script.js                          interactive layer: game, journey, case stepper, method picker
+script.js                          interactive layer: journey, method picker, project samples
 assets/fonts/instrument-sans-latin.woff2   only font (Instrument Sans, SIL OFL)
 ```
 
@@ -15,15 +14,19 @@ Total weight is about 90 KB plus the resume PDF (budget: under 300 KB).
 
 Project history, decisions and open to-dos: [docs/SESSION_LOG.md](docs/SESSION_LOG.md).
 
-## Preview
+## Staging and production
 
-Open `index.html` in a browser, or run `python3 -m http.server 8000` in this folder
-and visit http://localhost:8000.
+- **Production:** GitHub `adarshcgowda/adarshcgowda.github.io`, branch `main`, live at https://adarshcgowda.github.io.
+- **Staging:** this folder, served locally at http://localhost:8766 with caching off.
+
+Workflow: edit here, check http://localhost:8766 (start it with `python3 serve.py` from this folder,
+Ctrl+C to stop), commit, then `git push origin main` once it looks right. Pages redeploys in a minute or two.
+`serve.py` serves everything in the folder, including untracked pages (labs, `remote-copy/`), so check
+`git status` before committing: only what is committed reaches production.
 
 ## Before sharing (pre-launch checklist)
 
 - [ ] **Food delivery intelligence sample (`#food-delivery`)**: the dashboard is a built copy in `food-delivery/` (source and tests live in the separate `food-delivery-intelligence` project; re-copy its `docs/` folder after changes). Once the project repo is on GitHub, set `data-repo-url` on the `data-sample` article in `index.html` (it is a placeholder until then).
-- [x] Projects in `#projects` are tagged "In progress"; add a link and remove the tag as each one ships
 - [x] Add the resume PDF at `assets/Adarsh_Chikkaswamygowda_Resume.pdf`
 - [x] Remove the `<meta name="robots" content="noindex, nofollow">` line in `index.html`
 - [ ] Lighthouse (Chrome DevTools > Lighthouse > Mobile): aim for 95+ in every category

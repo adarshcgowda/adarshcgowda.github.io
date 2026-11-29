@@ -63,3 +63,20 @@ tr.go{cursor:pointer}tr.go:hover td{background:#15233c}tr.sel td{background:#152
 .mini.bad{border-color:var(--red);background:rgba(248,113,113,.06)}
 .mini__head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
 @media(max-width:520px){.minis{grid-template-columns:1fr}}
+
+/* Sankey: gradient ribbons, reveal wipe, moving flow dots, path highlight on hover */
+svg.sk .sk-link{fill-opacity:.6;cursor:pointer;transition:opacity .25s,fill-opacity .25s}
+svg.sk .sk-link:hover,svg.sk .sk-link.on{fill-opacity:.9}
+svg.sk.has-focus .sk-link:not(.on){opacity:.1}
+svg.sk .sk-node{transition:opacity .25s}
+svg.sk.has-focus .sk-node:not(.on){opacity:.3}
+svg.sk.has-focus .sk-flow{opacity:.25}
+svg.sk .sk-node.bad rect{filter:drop-shadow(0 0 6px rgba(248,113,113,.85))}
+svg.sk .sk-pill.bad rect{filter:drop-shadow(0 0 5px rgba(248,113,113,.6))}
+svg.sk .sk-flow{stroke:#fff;stroke-opacity:.55;stroke-linecap:round;stroke-dasharray:1 16;pointer-events:none;animation:skflow 2.4s linear infinite}
+@keyframes skflow{to{stroke-dashoffset:-34}}
+svg.sk .sk-reveal{transform-box:fill-box;transform-origin:left center;animation:skreveal 1.3s cubic-bezier(.3,.7,.2,1) both}
+@keyframes skreveal{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){svg.sk .sk-flow,svg.sk .sk-reveal{animation:none}}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:0}
+th small{font-weight:500;opacity:.8}

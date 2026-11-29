@@ -57,17 +57,61 @@
     },
 
     journey(q) {
-      const m = q.m != null ? +q.m : 2, j = V.journey(m), bad = j.hops.find((h) => h.bad);
+      const m = q.m != null ? +q.m : 2, j = V.journey(m), bad = j.hops.find((h) => h.bad), BY = ["all", "competitor", "segment", "vertical"], by = BY.includes(q.by) ? q.by : "competitor";
+      const BYN = ["All stores together", "Competitor", "Segment", "Vertical"], CC = ["#38bdf8", "#a78bfa", "#f472b6", "#4ade80"], coh = by === "all" ? null : V.journeyCohorts(m, by).cohorts;
       const meta = { inc: ["Collected listings", j.inc], ing: ["Ingested", j.ing], rej: ["Rejected", j.rejected], ded: ["Deduplicated", j.ded], dup: ["Duplicates", j.dupes], mat: ["Matched to ours", j.mat], unm: ["Competitor-only", j.unmatched] };
-      const nm = (id) => ({ ing: 0, ded: 1, mat: 2 }[id]);
-      const L = Z.sankeyLayout([[{ id: "inc", value: j.inc }], [{ id: "ing", value: j.ing }, { id: "rej", value: j.rejected }], [{ id: "ded", value: j.ded }, { id: "dup", value: j.dupes }], [{ id: "mat", value: j.mat }, { id: "unm", value: j.unmatched }]],
-        [{ s: "inc", t: "ing", value: j.ing }, { s: "inc", t: "rej", value: j.rejected }, { s: "ing", t: "ded", value: j.ded }, { s: "ing", t: "dup", value: j.dupes }, { s: "ded", t: "mat", value: j.mat }, { s: "ded", t: "unm", value: j.unmatched }], 720, 300, { pad: 14, left: 150, right: 130 });
-      const isBad = (id) => nm(id) != null && j.hops[nm(id)].bad;
-      const sk = Z.sankey(L, 720, 300, { label: "Store journey", nodeColor: (n) => (isBad(n.id) || (n.id === "unm" && j.hops[2].bad) ? "#f87171" : ["rej", "dup", "unm"].includes(n.id) ? "#fbbf24" : "#2dd4bf"), linkColor: (l) => (isBad(l.t.id) || (l.t.id === "unm" && j.hops[2].bad) ? "#f87171" : "#60a5fa"), nodeLabel: (n) => `${meta[n.id][0]} · ${fmt(meta[n.id][1])}`, nodeAttrs: () => "", linkTip: (l) => `${meta[l.s.id][0]} to ${meta[l.t.id][0]}: ${fmt(l.value)}`, nodeTip: (n) => meta[n.id][0] });
-      return `<h1>Store journey</h1><p class="lede">Every competitor store is followed from collection, through matching against our own stores, to the reporting table. Distinct counts should fall only by the usual amount at each hop. Where one hop is off, the break is there and nowhere upstream.</p>` +
-        `<div class="controls"><label>Market<select data-act="m">${opts(V.MARKETS, m)}</select></label></div>` +
-        `<div class="card wide"><h3>Competitor stores by stage · ${V.MARKETS[m]}</h3><p>Red marks a hop outside its usual range.</p>${sk}</div>` +
-        `<div class="card wide"><h3>Hop checks</h3><div class="tablewrap"><table><thead><tr><th>Hop</th><th>Usual share kept</th><th>This month</th><th class="l">Check</th></tr></thead><tbody>` +
+      const nm = (id) => ({ ing: 0, ded: 1, mat: 2 }[id]), pct = (v) => `${((100 * v) / j.inc).toFixed(1)}%`;
+      const isBad = (id) => nm(id) != null && j.hops[nm(id)].bad, unmBad = j.hops[2].bad;
+      const cid = (l) => (l.c == null ? null : +String(l.c).slice(1)), cbad = (l) => { const c = coh[cid(l)], h = nm(l.t.id); return h != null && c.hops[h].bad || (l.t.id === "unm" && c.hops[2].bad); };
+      let cols, links;
+      if (!coh) {
+        cols = [[{ id: "inc", value: j.inc }], [{ id: "ing", value: j.ing }, { id: "rej", value: j.rejected }], [{ id: "ded", value: j.ded }, { id: "dup", value: j.dupes }], [{ id: "mat", value: j.mat }, { id: "unm", value: j.unmatched }]];
+        links = [{ s: "inc", t: "ing", value: j.ing }, { s: "inc", t: "rej", value: j.rejected }, { s: "ing", t: "ded", value: j.ded }, { s: "ing", t: "dup", value: j.dupes }, { s: "ded", t: "mat", value: j.mat }, { s: "ded", t: "unm", value: j.unmatched }];
+      } else {
+        cols = [coh.map((c) => ({ id: `c${c.id}`, value: c.inc })), cols1(), [{ id: "ded", value: j.ded }, { id: "dup", value: j.dupes }], [{ id: "mat", value: j.mat }, { id: "unm", value: j.unmatched }]];
+        links = [];
+        const add = (s, t, key, c) => links.push({ s, t, value: c[key], c: `c${c.id}` });
+        coh.forEach((c) => { add(`c${c.id}`, "ing", "ing", c); add(`c${c.id}`, "rej", "rej", c); });
+        coh.forEach((c) => add("ing", "ded", "ded", c));
+        coh.forEach((c) => add("ing", "dup", "dup", c));
+        coh.forEach((c) => add("ded", "mat", "mat", c));
+        coh.forEach((c) => add("ded", "unm", "unm", c));
+      }
+      function cols1() { return [{ id: "ing", value: j.ing }, { id: "rej", value: j.rejected }]; }
+      const L = Z.sankeyLayout(cols, links, 860, 320, { pad: 14, left: 140, right: 150 });
+      const stage = (n) => (isBad(n.id) || (n.id === "unm" && unmBad) ? "#f87171" : ["rej", "dup", "unm"].includes(n.id) ? "#fbbf24" : "#2dd4bf");
+      const sk = Z.sankey(L, 860, 320, {
+        label: "Store journey",
+        nodeColor: (n) => (coh && n.col === 0 ? CC[+n.id.slice(1)] : coh && ["ing", "ded", "mat"].includes(n.id) && !isBad(n.id) ? "#94a3b8" : stage(n)),
+        linkColor: (l) => (coh ? (cbad(l) ? "#f87171" : ["rej", "dup", "unm"].includes(l.t.id) ? "#fbbf24" : CC[cid(l)]) : isBad(l.t.id) || (l.t.id === "unm" && unmBad) ? "#f87171" : "#60a5fa"),
+        linkFrom: coh ? (l) => CC[cid(l)] : null,
+        nodeAttrs: (n) => (coh && n.col === 0 ? `data-c="${n.id}"` : ""),
+        nodeLabel: (n) => (coh && n.col === 0 ? coh[+n.id.slice(1)].name : `${meta[n.id][0]} · ${fmt(meta[n.id][1])}`),
+        nodeLines: (n) => { if (coh && n.col === 0) { const c = coh[+n.id.slice(1)]; return [c.name, `${fmt(c.inc)} · ${pct(c.inc)}`]; } return [meta[n.id][0], `${fmt(meta[n.id][1])} · ${n.id === "inc" ? "all stores" : pct(meta[n.id][1])}`]; },
+        linkLabel: (l) => {
+          if (coh) { if (!cbad(l) || nm(l.t.id) == null) return null; const c = coh[cid(l)], h = c.hops[nm(l.t.id)]; return { t: `${c.name} · ${(h.got * 100).toFixed(1)}% kept`, bad: true }; }
+          const h = nm(l.t.id) != null && j.hops[nm(l.t.id)]; return h ? { t: `${(h.got * 100).toFixed(1)}% kept${h.bad ? ` · usual ${Math.round(h.usual * 100)}%` : ""}`, bad: h.bad } : null;
+        },
+        linkTip: (l) => (coh ? `${coh[cid(l)].name}: ${meta[l.s.id] ? meta[l.s.id][0] : "Collected"} to ${meta[l.t.id][0]}: ${fmt(l.value)}` : `${meta[l.s.id][0]} to ${meta[l.t.id][0]}: ${fmt(l.value)}`),
+        nodeTip: (n) => (coh && n.col === 0 ? `${coh[+n.id.slice(1)].name}: follow this cohort` : meta[n.id][0]),
+      });
+      const legend = coh ? coh.map((c) => `<span><i style="background:${CC[c.id]}"></i>${esc(c.name)}</span>`).join("") + `<span><i style="background:#fbbf24"></i>Dropped at this hop</span><span><i style="background:#f87171"></i>Outside the usual range</span>`
+        : `<span><i style="background:#2dd4bf"></i>Stage</span><span><i style="background:#60a5fa"></i>Kept</span><span><i style="background:#fbbf24"></i>Dropped at this hop</span><span><i style="background:#f87171"></i>Outside the usual range</span>`;
+      let cohort = "";
+      if (coh) {
+        const badC = coh.filter((c) => c.hops.some((h) => h.bad)), HN = ["Ingested", "Deduplicated", "Matched"], dn = BYN[BY.indexOf(by)].toLowerCase();
+        const first = badC.length ? badC[0].hops.findIndex((h) => h.bad) : -1;
+        const verdict = !badC.length ? `Every ${dn} is inside its usual range at every hop.`
+          : badC.length === coh.length ? `Every ${dn} is outside the usual range at <b>${HN[first]}</b>, so the break is not specific to one ${dn}. Split by another view to find where it sits.`
+          : `Break localised to <b>${badC.map((c) => esc(c.name)).join(", ")}</b>: ${(badC[0].hops[first].got * 100).toFixed(1)}% kept at ${HN[first]} against a usual ${Math.round(badC[0].hops[first].usual * 100)}%. The other ${dn}s are inside their range.`;
+        cohort = `<div class="card wide"><h3>Each ${dn} through the same hops</h3><p>Share kept at every hop, against the usual share. Hover a ${dn} in the chart to follow its stores all the way through.</p><div class="tablewrap"><table><thead><tr><th class="l">${BYN[BY.indexOf(by)]}</th><th>Collected</th>` + HN.map((h, i) => `<th>${h} <small>(usual ${Math.round(V.journeyCohorts(m, by).cohorts[0].hops[i].usual * 100)}%)</small></th>`).join("") + `<th class="l">Check</th></tr></thead><tbody>` +
+          coh.map((c) => { const b = c.hops.some((h) => h.bad); return `<tr class="${b ? "error" : "pass"}"><td class="l"><i class="dot" style="background:${CC[c.id]}"></i>${esc(c.name)}</td><td>${fmt(c.inc)}</td>${c.hops.map((h) => `<td class="${h.bad ? "hot" : ""}">${(h.got * 100).toFixed(1)}%</td>`).join("")}<td class="l">${b ? `<span class="pill bad">Outside the usual range</span>` : `<span class="pill good">As usual</span>`}</td></tr>`; }).join("") +
+          `</tbody></table></div><div class="verdict${badC.length ? "" : " ok"}">${verdict}</div></div>`;
+      }
+      return `<h1>Store journey</h1><p class="lede">Every competitor store is followed from collection, through matching against our own stores, to the reporting table. Distinct counts should fall only by the usual amount at each hop. Where one hop is off, the break is there and nowhere upstream. Split the flow into cohorts to see who it comes from.</p>` +
+        `<div class="controls"><label>Market<select data-act="m">${opts(V.MARKETS, m)}</select></label><label>Split by<select data-act="by">${opts(BYN, BY.indexOf(by))}</select></label></div>` +
+        `<div class="card wide"><h3>Competitor stores by stage · ${V.MARKETS[m]}${coh ? ` · by ${BYN[BY.indexOf(by)].toLowerCase()}` : ""}</h3><p>Red marks a hop outside its usual range. Hover a stage or a flow to trace it end to end.</p>${sk}<div class="legend">${legend}</div></div>` + cohort +
+        `<div class="card wide"><h3>Hop checks${coh ? " · whole market" : ""}</h3><div class="tablewrap"><table><thead><tr><th>Hop</th><th>Usual share kept</th><th>This month</th><th class="l">Check</th></tr></thead><tbody>` +
         j.hops.map((h) => `<tr class="${h.bad ? "error" : "pass"}"><td class="l">${h.from} to ${h.to}</td><td>${Math.round(h.usual * 100)}%</td><td>${(h.got * 100).toFixed(1)}%</td><td class="l">${h.bad ? `<span class="pill bad">Outside the usual range</span>` : `<span class="pill good">As usual</span>`}</td></tr>`).join("") + `</tbody></table></div>` +
         `<div class="verdict${bad ? "" : " ok"}">${bad ? `Break localised to <b>${bad.from} to ${bad.to}</b>: ${(bad.got * 100).toFixed(1)}% kept against a usual ${Math.round(bad.usual * 100)}%. Nothing upstream needs checking, and the matched-store orders downstream will move with it.` : "Every hop is inside its usual range. Counts fall only where they should."}</div></div>` +
         `<p class="small" style="margin-top:12px">${bad ? xl("rootcause", { m: 3, p: 2 }, "See how a coverage drop is diagnosed", "journey", V.MARKETS[m] + " journey") + " " : ""}${xl("hub", {}, "Back to the hub", "journey", V.MARKETS[m] + " journey")}</p>`;
@@ -139,6 +183,24 @@
     },
   };
 
+  // Sankey: hovering a stage or flow lights up its whole path and dims the rest
+  function skFocus(e) {
+    const t = e.target.closest && e.target.closest(".sk-node, .sk-link"), svg = t && t.closest("svg.sk");
+    document.querySelectorAll("svg.sk.has-focus").forEach((x) => { x.classList.remove("has-focus"); x.querySelectorAll(".on").forEach((y) => y.classList.remove("on")); });
+    if (!svg) return;
+    const links = [...svg.querySelectorAll(".sk-link")], on = new Set(), ids = new Set();
+    const walk = (id, fwd) => links.forEach((l) => { const from = fwd ? l.dataset.s : l.dataset.t, to = fwd ? l.dataset.t : l.dataset.s; if (from === id && !on.has(l)) { on.add(l); ids.add(to); walk(to, fwd); } });
+    const c = t.dataset.c;
+    if (c != null) links.forEach((l) => { if (l.dataset.c === c) { on.add(l); ids.add(l.dataset.s); ids.add(l.dataset.t); } });
+    else if (t.classList.contains("sk-node")) { ids.add(t.dataset.n); walk(t.dataset.n, true); walk(t.dataset.n, false); }
+    else { on.add(t); ids.add(t.dataset.s); ids.add(t.dataset.t); walk(t.dataset.t, true); walk(t.dataset.s, false); }
+    svg.classList.add("has-focus");
+    on.forEach((l) => l.classList.add("on"));
+    svg.querySelectorAll(".sk-node").forEach((n) => n.classList.toggle("on", ids.has(n.dataset.n)));
+  }
+  document.addEventListener("mouseover", skFocus);
+  document.addEventListener("mouseout", (e) => { const r = e.relatedTarget; if (!r || !r.closest || !r.closest(".sk-node, .sk-link")) skFocus({ target: document.body }); });
+
   // ---------- router
   function render() {
     const { tab, q } = parse(), h = location.hash;
@@ -170,7 +232,8 @@
   document.addEventListener("change", (e) => {
     const a = e.target.dataset.act, { tab, q } = parse(); if (!a) return;
     const v = e.target.value, f0 = flagged[0];
-    if (a === "m") replace("journey", { m: v });
+    if (a === "m") replace("journey", q.by ? { m: v, by: q.by } : { m: v });
+    else if (a === "by") replace("journey", { m: q.m != null ? q.m : 2, by: ["all", "competitor", "segment", "vertical"][+v] });
     else if (a === "dm") replace("detector", { m: v, p: q.p != null ? q.p : "all", k: q.k || f0.k });
     else if (a === "dp") replace("detector", { m: q.m != null ? q.m : f0.m, p: v, k: q.k || f0.k });
     else if (a === "dk") replace("detector", { m: q.m != null ? q.m : f0.m, p: q.p != null ? q.p : "all", k: v });

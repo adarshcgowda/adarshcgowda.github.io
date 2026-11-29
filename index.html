@@ -14,10 +14,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2A41'/%3E%3Cpath d='M5 22 L11 18 L16 20 L21 13 L27 10' fill='none' stroke='%23BFD7EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%23E0457B'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261129f">
-  <link rel="stylesheet" href="redesign.css?v=20261129ad">
+  <link rel="stylesheet" href="redesign.css?v=20261129bs">
   <!-- Interactive layers switch on only when the script can run; without it every section reads as a plain page -->
   <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},16000)}})(document.documentElement);</script>
-  <script src="script.js?v=20261129r" defer></script>
+  <script src="script.js?v=20261129az" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,15 +43,15 @@
       <span class="side-menu__pill" aria-hidden="true"></span>
       <ul>
           <li style="--i:0"><a href="#top" data-menu-link><span class="side-menu__num" aria-hidden="true">01</span><span class="side-menu__text"><strong>Who</strong><small>The short version</small></span></a></li>
-          <li style="--i:1"><a href="#what" data-menu-link><span class="side-menu__num" aria-hidden="true">02</span><span class="side-menu__text"><strong>What I do</strong><small>Warehouse to decision</small></span></a></li>
-          <li style="--i:2"><a href="#method" data-menu-link><span class="side-menu__num" aria-hidden="true">03</span><span class="side-menu__text"><strong>How I think</strong><small>The five steps</small></span></a></li>
-          <li style="--i:3"><a href="#journey" data-menu-link><span class="side-menu__num" aria-hidden="true">04</span><span class="side-menu__text"><strong>Journey</strong><small>One question, six places</small></span></a></li>
-          <li style="--i:4"><a href="#speaking" data-menu-link><span class="side-menu__num" aria-hidden="true">05</span><span class="side-menu__text"><strong>Beyond work</strong><small>Talks and learning</small></span></a></li>
-          <li style="--i:5"><a href="#projects" data-menu-link><span class="side-menu__num" aria-hidden="true">06</span><span class="side-menu__text"><strong>Projects</strong><small>Independent work</small></span></a></li>
-          <li style="--i:6"><a href="#off-the-clock" data-menu-link><span class="side-menu__num" aria-hidden="true">07</span><span class="side-menu__text"><strong>Off the clock</strong><small>Travel and adventure</small></span></a></li>
+          <li style="--i:1"><a href="#journey" data-menu-link><span class="side-menu__num" aria-hidden="true">02</span><span class="side-menu__text"><strong>Journey</strong><small>One question, six places</small></span></a></li>
+          <li style="--i:2"><a href="#what" data-menu-link><span class="side-menu__num" aria-hidden="true">03</span><span class="side-menu__text"><strong>What I do</strong><small>Warehouse to decision</small></span></a></li>
+          <li style="--i:3"><a href="#method" data-menu-link><span class="side-menu__num" aria-hidden="true">04</span><span class="side-menu__text"><strong>How I think</strong><small>The five steps</small></span></a></li>
+          <li style="--i:4"><a href="#speaking" data-menu-link><span class="side-menu__num" aria-hidden="true">05</span><span class="side-menu__text"><strong>Beyond work</strong><small>Talks, learning, projects</small></span></a></li>
+          <li style="--i:5"><a href="#off-the-clock" data-menu-link><span class="side-menu__num" aria-hidden="true">06</span><span class="side-menu__text"><strong>Off the clock</strong><small>Travel and adventure</small></span></a></li>
       </ul>
     </nav>
     <div class="side-menu__foot">
+      <button class="side-menu__tour" type="button" data-menu-link data-tour-start><span aria-hidden="true">&#9654;</span> Take a tour</button>
       <a class="side-menu__cta" href="#contact" data-menu-link><span class="side-menu__cta-dot" aria-hidden="true"></span>Open for Senior Analyst Role<span aria-hidden="true">&rarr;</span></a>
       <ul class="side-menu__links">
         <li><a href="mailto:adarshworkon@gmail.com">Email</a></li>
@@ -113,220 +113,6 @@
       </div>
     </section>
 
-    <!-- What I do: six capabilities, each tied to evidence on this page -->
-    <section class="section what" id="what" aria-labelledby="what-title" data-pillars>
-      <div class="wrap">
-        <p class="eyebrow">What I do</p>
-        <h2 class="section__title" id="what-title">From warehouse to decision, with every number defended</h2>
-        <p class="section__lede">Five steps take a metric from raw data to a decision: track it, validate it, alert on it, diagnose it, sign it off. Each step has a small demo, and the whole method runs as one working dashboard.</p>
-
-        <ol class="triad">
-          <li><strong>Trust the number</strong> Validation, alerts and observability.</li>
-          <li><strong>See why it moved</strong> Root-cause packs and stage localisation.</li>
-          <li><strong>Act the same week</strong> Not month-end discovery.</li>
-        </ol>
-
-        <div class="what__solved">
-          <h3 class="subsection__title" id="solve-title">What gets solved</h3>
-          <ol class="rx-fixes rx-fixes--hero" aria-labelledby="solve-title">
-          <li class="rx-fix">
-            <p class="rx-fix__problem"><span>Problem</span>A metric drifts and nobody can say whether it is real.</p>
-            <p class="rx-fix__solution"><span>Fix</span>Statistical validation that routes each series to the right test and writes the reason in plain English.</p>
-            <p class="rx-fix__proof">ADF test <i>&rarr;</i> z-score, MAD or % change</p>
-          </li>
-          <li class="rx-fix">
-            <p class="rx-fix__problem"><span>Problem</span>Data breaks are found at month-end, after they have distorted reports.</p>
-            <p class="rx-fix__solution"><span>Fix</span>Same-day alerts against a rolling six-month baseline, each with trend context and a root-cause link.</p>
-            <p class="rx-fix__proof">15+ ingestion tables</p>
-          </li>
-          <li class="rx-fix">
-            <p class="rx-fix__problem"><span>Problem</span>When a number moves, nobody knows which pipeline stage caused it.</p>
-            <p class="rx-fix__solution"><span>Fix</span>Observability that follows store counts through every stage and pinpoints the hop where it broke.</p>
-            <p class="rx-fix__proof">213 tables <i>&middot;</i> 27 unit tests</p>
-          </li>
-          <li class="rx-fix">
-            <p class="rx-fix__problem"><span>Problem</span>Dashboards are slow, hard to extend and have no place for sign-off.</p>
-            <p class="rx-fix__solution"><span>Fix</span>A tested pandas metrics layer behind a Flask app, with an analyst sign-off workflow built in.</p>
-            <p class="rx-fix__proof">~65% faster <i>&middot;</i> 9 dashboards, 55 fields</p>
-          </li>
-          <li class="rx-fix">
-            <p class="rx-fix__problem"><span>Problem</span>A root-cause question costs an analyst a day of ad-hoc SQL.</p>
-            <p class="rx-fix__solution"><span>Fix</span>Parameterised drill-downs, built with AI coding agents under specs, a decision log and unit tests.</p>
-            <p class="rx-fix__proof">~20,000 lines <i>&middot;</i> one analyst</p>
-          </li>
-        </ol>
-        </div>
-
-        <div class="flow" id="metric-flow" data-flow>
-          <h3 class="subsection__title">One metric, one month</h3>
-          <p class="flow__lede">A competitive-intelligence metric, from the warehouse to a decision. Each step has a demo you can play with.</p>
-          <div class="flow__tabs" role="tablist" aria-label="Steps from warehouse to decision">
-            <button class="flow__tab" role="tab" type="button" id="fl-tab-0" aria-controls="fl-0" aria-selected="true"><span class="flow__num">1</span>Track the stores</button>
-            <button class="flow__tab" role="tab" type="button" id="fl-tab-1" aria-controls="fl-1" aria-selected="false"><span class="flow__num">2</span>Validate</button>
-            <button class="flow__tab" role="tab" type="button" id="fl-tab-2" aria-controls="fl-2" aria-selected="false"><span class="flow__num">3</span>Alert</button>
-            <button class="flow__tab" role="tab" type="button" id="fl-tab-3" aria-controls="fl-3" aria-selected="false"><span class="flow__num">4</span>Diagnose</button>
-            <button class="flow__tab" role="tab" type="button" id="fl-tab-4" aria-controls="fl-4" aria-selected="false"><span class="flow__num">5</span>Sign off</button>
-          </div>
-          <div class="flow__panels">
-            <article class="flow__panel" id="fl-0" role="tabpanel" aria-labelledby="fl-tab-0">
-              <div class="flow__copy">
-                <h4 class="flow__step">1. Track the stores</h4>
-                <p>Every competitor store is followed from ingestion, through matching against our own stores, to the final reporting table. Distinct counts should be conserved, or change predictably, from one stage to the next; where that stops being true is the break.</p>
-                <p class="flow__line"><span>Outcome</span>Breaks are localised to a single stage.</p>
-                <p class="case__tools">SQL, Presto, Python, Flask</p>
-                <p class="flow__open"><a href="validation-demo/index.html#/journey" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
-              </div>
-              <div class="flow__viz" data-demo="track" aria-live="polite"></div>
-            </article>
-            <article class="flow__panel" id="fl-1" role="tabpanel" aria-labelledby="fl-tab-1">
-              <div class="flow__copy">
-                <h4 class="flow__step">2. Validate</h4>
-                <p>Each country and competitor series is classified as steady or trending, then routed to the rule that suits it. One flag per series, with a reason in plain English.</p>
-                <p class="flow__line"><span>Outcome</span>Validation is repeatable and auditable instead of eyeballed.</p>
-                <p class="case__tools">Python, pandas, statsmodels, Google Sheets</p>
-                <p class="flow__open"><a href="validation-demo/index.html#/detector" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
-              </div>
-              <div class="flow__viz" data-demo="validate" aria-live="polite"></div>
-            </article>
-            <article class="flow__panel" id="fl-2" role="tabpanel" aria-labelledby="fl-tab-2">
-              <div class="flow__copy">
-                <h4 class="flow__step">3. Alert</h4>
-                <p>Ingestion counts are compared with a rolling six-month baseline plus one standard deviation. Repeats are suppressed, and each alert carries its trend and a link to the root-cause view.</p>
-                <p class="flow__line"><span>Outcome</span>Detection moves from month-end to the day of ingestion.</p>
-                <p class="case__tools">SQL, Python, Slack API</p>
-                <p class="flow__open"><a href="validation-demo/index.html#/alerts" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
-              </div>
-              <div class="flow__viz" data-demo="alert" aria-live="polite"></div>
-            </article>
-            <article class="flow__panel" id="fl-3" role="tabpanel" aria-labelledby="fl-tab-3">
-              <div class="flow__copy">
-                <h4 class="flow__step">4. Diagnose</h4>
-                <p>A repeatable path from “this moved” to a store list with orders, ranked by geography, segment, vertical and brand, or a clear handoff to the team that can fix it.</p>
-                <p class="flow__line"><span>Outcome</span>Recurring investigations become a few clicks, with no ad-hoc SQL.</p>
-                <p class="case__tools">SQL, pandas, Flask</p>
-                <p class="flow__open"><a href="validation-demo/index.html#/rootcause" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
-              </div>
-              <div class="flow__viz" data-demo="diagnose" aria-live="polite"></div>
-            </article>
-            <article class="flow__panel" id="fl-4" role="tabpanel" aria-labelledby="fl-tab-4">
-              <div class="flow__copy">
-                <h4 class="flow__step">5. Sign off</h4>
-                <p>Analysts review each market, comment on the cells that need it and sign off. A monthly callout explains the movement in plain language.</p>
-                <p class="flow__line"><span>Outcome</span>Sign-off lives in one place instead of loose spreadsheets.</p>
-                <p class="case__tools">Flask, SQLite, Google Sheets</p>
-                <p class="flow__open"><a href="validation-demo/index.html#/hub" target="_blank" rel="noopener">See this step in the sample dashboard <span aria-hidden="true">&#8599;</span></a></p>
-              </div>
-              <div class="flow__viz" data-demo="signoff" aria-live="polite"></div>
-            </article>
-          </div>
-          <p class="flow__note">Illustrative only: invented data, with Markets 1 to 6 and Competitors A to D. It shows the method, not company numbers.</p>
-        </div>
-
-        <h3 class="subsection__title">The same method as a dashboard</h3>
-        <!-- Illustrative dashboard on synthetic data, served from /validation-demo/. The second option points at the method flow above, because the original work is internal. -->
-        <article class="sample" id="validation-demo" data-sample
-            data-dashboard-url="validation-demo/index.html"
-            data-repo-url="#metric-flow">
-            <a class="sample__shot" href="validation-demo/index.html" target="_blank" rel="noopener" data-sample-open aria-label="Metric validation workbench: open the dashboard or read the method">
-              <span class="laptop" aria-hidden="true">
-                <span class="laptop__screen">
-                  <picture>
-                    <source type="image/webp" srcset="assets/validation-demo-preview.webp">
-                    <img src="assets/validation-demo-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-                  </picture>
-                </span>
-                <span class="laptop__base"></span>
-              </span>
-              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
-            </a>
-            <p class="visually-hidden">Preview of the dashboard: a sign-off grid, a store-journey flow diagram, a detector that routes each series to the right rule, and an alert monitor with a message preview.</p>
-            <div class="sample__copy">
-              <div>
-                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Illustrative project · synthetic data · modelled on my day job</p>
-                <h3 class="feature__title">Metric validation workbench</h3>
-                <p class="feature__lede">The five steps above as one working competitive-intelligence dashboard: a sign-off hub, a store journey that localises breaks, a detector that picks the right rule for each series, an alert monitor and a root-cause path. Every number is invented; the method is real.</p>
-              </div>
-              <p class="project__tools">JavaScript, SVG · modelled on Python, SQL and Flask tooling</p>
-            </div>
-
-            <dialog class="sample__dialog" aria-labelledby="sample-title-validation">
-              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
-              <p class="eyebrow">Metric validation workbench</p>
-              <h3 class="sample__q" id="sample-title-validation">What would you like to see?</h3>
-              <div class="sample__options">
-                <a class="sample__opt" href="validation-demo/index.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
-                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
-                  <span class="sample__opt-text">The interactive workbench, opened in a new tab. Sign off a market, run the detector, follow an alert to its cause.</span>
-                </a>
-                <a class="sample__opt" href="#metric-flow" data-sample-repo>
-                  <span class="sample__opt-title">See the method <span aria-hidden="true">&#8599;</span></span>
-                  <span class="sample__opt-text">The five-step flow above, with a small demo for each step. The real work is internal, so this shows the method.</span>
-                </a>
-              </div>
-            </dialog>
-          </article>
-
-        <div class="cases__layout pillars">
-          <div class="case-tabs" role="tablist" aria-label="Capabilities">
-            <button class="case-tab" role="tab" type="button" id="pl-tab-0" aria-controls="pl-0" aria-selected="true"><span>Business &amp; competitive intelligence</span></button>
-            <button class="case-tab" role="tab" type="button" id="pl-tab-1" aria-controls="pl-1" aria-selected="false"><span>Data engineering &amp; pipelines</span></button>
-            <button class="case-tab" role="tab" type="button" id="pl-tab-2" aria-controls="pl-2" aria-selected="false"><span>Data quality &amp; reliability</span></button>
-            <button class="case-tab" role="tab" type="button" id="pl-tab-3" aria-controls="pl-3" aria-selected="false"><span>Analytics engineering &amp; visualisation</span></button>
-            <button class="case-tab" role="tab" type="button" id="pl-tab-4" aria-controls="pl-4" aria-selected="false"><span>AI &amp; intelligent automation</span></button>
-            <button class="case-tab" role="tab" type="button" id="pl-tab-5" aria-controls="pl-5" aria-selected="false"><span>Business problem solving</span></button>
-          </div>
-
-          <div class="case-panels">
-            <article class="case pillar" id="pl-0" role="tabpanel" aria-labelledby="pl-tab-0">
-              <h3 class="case__title">Business and competitive intelligence</h3>
-              <p class="case__outcome">Turning competitor, marketplace and operational data into strategic intelligence.</p>
-              <ul class="pillar__areas"><li>Competitive merchandise analysis</li><li>Merchant and store intelligence</li><li>Coverage and assortment framing</li><li>Orders and performance trends</li><li>Pricing and parity</li><li>Churn and new-store analysis</li><li>KPI development</li></ul>
-              <p class="pillar__line"><span>Scorecard journeys</span>Scan the market, diagnose what moved, drill to the cause. Method only; no confidential outputs.</p>
-              <p class="pillar__line"><span>Evidence</span>Uber Eats CMI, ZF commercial analytics, Tata catalogue and KPI work.</p>
-              <p class="case__tools">Presto, Python, Tableau, Flask</p>
-            </article>
-            <article class="case pillar" id="pl-1" role="tabpanel" aria-labelledby="pl-tab-1">
-              <h3 class="case__title">Data engineering and analytics pipelines</h3>
-              <p class="case__outcome">Reliable workflows from fragmented inputs to analysis-ready data.</p>
-              <ul class="pillar__areas"><li>Advanced SQL and transforms</li><li>Ingestion and enrichment</li><li>Deduplication</li><li>Entity matching and mapping</li><li>Warehouse reconciliation</li><li>Scheduled extracts</li><li>Automation</li></ul>
-              <p class="pillar__line"><span>Evidence</span>13 scheduled Presto extracts, the largest 4.6M rows. Pipeline observability across 213 tables. SQL Server and SSIS integration at Tesla.</p>
-              <p class="case__tools">Presto, Trino, Hive, SQL Server, Python, pandas</p>
-            </article>
-            <article class="case pillar" id="pl-2" role="tabpanel" aria-labelledby="pl-tab-2">
-              <h3 class="case__title">Data quality and reliability engineering</h3>
-              <p class="case__outcome">Identify, validate, monitor, prevent.</p>
-              <ul class="pillar__areas"><li>Completeness and uniqueness</li><li>Reconciliation</li><li>Statistical anomaly detection</li><li>Time-series validation</li><li>Outlier handling</li><li>Pipeline monitoring</li><li>Root-cause analysis</li><li>Automated alerts</li></ul>
-              <p class="pillar__line"><span>Evidence</span>ADF-routed anomaly flags, same-day alerts on 15+ ingestion tables, 14 data-quality checks, 27 unit tests.</p>
-              <p class="case__tools">Python, pandas, NumPy, statsmodels, SQL, pytest, Slack API</p>
-            </article>
-            <article class="case pillar" id="pl-3" role="tabpanel" aria-labelledby="pl-tab-3">
-              <h3 class="case__title">Analytics engineering and visualisation</h3>
-              <p class="case__outcome">Turning analytical logic into interactive apps and decision-support systems.</p>
-              <ul class="pillar__areas"><li>Tableau and Power BI</li><li>Python and Flask apps</li><li>Plotly</li><li>Reusable metrics layers</li><li>Performance optimisation</li><li>Self-serve analytics</li><li>Analyst sign-off workflows</li></ul>
-              <p class="pillar__line"><span>Evidence</span>9 Tableau dashboards and 55 calculated fields rebuilt in Flask, about 65% faster on the heaviest pages, with 8 sign-off states. 15+ Tableau dashboards at Tesla.</p>
-              <p class="case__tools">Tableau, Power BI, Flask, Plotly, Python, pandas, Excel (Macros/VBA), SQLite</p>
-            </article>
-            <article class="case pillar" id="pl-4" role="tabpanel" aria-labelledby="pl-tab-4">
-              <h3 class="case__title">AI and intelligent automation</h3>
-              <p class="case__outcome">AI speeds the work up. It does not do the thinking.</p>
-              <ul class="labels">
-                <li><span class="talk__badge talk__badge--done">Production</span>Cursor and Claude draft SQL and pandas from a written spec and speed up root-cause work. Specs, a decision log and unit tests govern what ships, across about 20k lines.</li>
-                <li><span class="talk__badge talk__badge--quiet">Independent</span>CaneIQ: a five-agent NotebookLM decision system for a business go/no-go.</li>
-                <li><span class="talk__badge talk__badge--wip">Exploring</span>LLM-API features and retrieval. Not shipped, and not claimed as production.</li>
-              </ul>
-              <p class="case__tools">Cursor, Claude, NotebookLM</p>
-            </article>
-            <article class="case pillar" id="pl-5" role="tabpanel" aria-labelledby="pl-tab-5">
-              <h3 class="case__title">Business problem solving</h3>
-              <p class="case__outcome">Start from the decision, not the tool.</p>
-              <ul class="pillar__areas"><li>Requirements</li><li>Metric definition</li><li>Commercial analysis</li><li>Demand and pricing analysis</li><li>Root-cause analysis</li><li>Stakeholder communication</li><li>Recommendations in business language</li></ul>
-              <p class="pillar__line"><span>Evidence</span>ZF: pricing work that helped improve sales. Tata: 24% better product metadata and 90% better e-brochure data quality.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Chapter 1: the journey. A sticky route map draws in as the chapters scroll past. -->
     <section class="section journey" id="journey" aria-labelledby="journey-title" data-journey>
       <div class="wrap">
@@ -336,7 +122,70 @@
 
         <div class="journey__layout">
           <aside class="journey__panel" aria-hidden="true">
-            <svg class="route" viewBox="0 0 520 175">
+            <div class="journey__now">
+              <p class="journey__place" data-journey-place>Bangalore, India · 2024</p>
+              <p class="journey__question" data-journey-question>“Can 24 countries trust this metric?”</p>
+            </div>
+              <div class="tk-wrap">
+                <p class="tk-title">Toolkit</p>
+                <ol class="tk">
+
+                <li class="tk__row" style="--i:0">
+                  <div class="tk__bowl"><span>AI-assisted analytics</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/ai.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">AI basics</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/cursor.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Cursor</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/claude.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Claude</span></li><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><span class="tk__name">Prompt engineering</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:1">
+                  <div class="tk__bowl"><span>AI agents &amp; chatbots</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span><span class="tk__name">Chatbot creation</span></li><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="tk__name">AI agents</span></li><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg></span><span class="tk__name">Agent skills</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:2">
+                  <div class="tk__bowl"><span>Data processing & transformation</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/pandas.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">pandas</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">Beam</span></span><span class="tk__name">Apache Beam</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">dbt</span></span><span class="tk__name">dbt</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/databricks.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Databricks</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apachespark.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Spark</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:3">
+                  <div class="tk__bowl"><span>Data analysis & modeling</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">σ</span></span><span class="tk__name">statsmodels</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/scikitlearn.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">scikit-learn</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/python.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Python</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/jupyter.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Jupyter Notebook</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/r.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">R</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:4">
+                  <div class="tk__bowl"><span>Data visualization & BI</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/microsoftexcel.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Excel / Sheets</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apachesuperset.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Superset</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/powerbi.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Power BI</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/tableau.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Tableau</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/html5.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">HTML & CSS</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:5">
+                  <div class="tk__bowl"><span>Deployment & sharing</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/github.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">GitHub Pages</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/fastapi.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">FastAPI</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/streamlit.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Streamlit</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/flask.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Flask</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:6">
+                  <div class="tk__bowl"><span>Data quality, orchestration & monitoring</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/grafana.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Grafana</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apacheairflow.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Airflow</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:7">
+                  <div class="tk__bowl"><span>Data ingestion</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apachekafka.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Kafka</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/airbyte.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Airbyte</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:8">
+                  <div class="tk__bowl"><span>Data storage & warehousing</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">S3</span></span><span class="tk__name">Amazon S3</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/googlecloudstorage.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Cloud Storage</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/snowflake.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Snowflake</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/googlebigquery.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">BigQuery</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">Syn</span></span><span class="tk__name">Azure Synapse</span></li></ul>
+                </li>
+<li class="tk__row" style="--i:9">
+                  <div class="tk__bowl"><span>Data sources</span></div>
+                  <i class="tk__arrow" aria-hidden="true"></i>
+                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">SQL</span></span><span class="tk__name">SQL databases</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/microsoftexcel.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">CSV / Excel</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/googlesheets.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Google Sheets</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">API</span></span><span class="tk__name">APIs</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">www</span></span><span class="tk__name">Web & apps</span></li></ul>
+                </li>
+                </ol>
+              </div>
+          </aside>
+
+          <div class="journey__track">
+            <svg class="vroad" aria-hidden="true" focusable="false">
               <defs>
                 <!-- Badges the walker carries between stops. Flags are exact; ZF and SRH are simplified marks. -->
                 <g id="badge-de"><rect x="-17" y="-12" width="34" height="8" fill="#000"/><rect x="-17" y="-4" width="34" height="8" fill="#DD0000"/><rect x="-17" y="4" width="34" height="8" fill="#FFCE00"/></g>
@@ -347,19 +196,12 @@
                 <g id="badge-tesla"><rect x="-17" y="-12" width="34" height="24" rx="3" fill="#fff"/><path transform="translate(-9.5,-9.5) scale(.8)" fill="#E82127" d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></g>
                 <g id="badge-ubereats"><rect x="-17" y="-12" width="34" height="24" rx="3" fill="#fff"/><path transform="translate(-11,-11) scale(.92)" fill="#06C167" d="M0 2.8645v4.9972c0 1.8834 1.3315 3.1297 3.0835 3.1297a2.9652 2.9652 0 0 0 2.1502-.876v.7425H6.445V2.8645H5.223v4.9339c0 1.2642-.8696 2.1198-1.9954 2.122-1.1386-.0023-1.997-.834-1.997-2.122V2.8645zm7.3625 0v7.9934h1.163v-.7318a2.9915 2.9915 0 0 0 2.1177.876c1.714.048 3.1295-1.3283 3.1295-3.0429s-1.4155-3.091-3.1295-3.0429a2.9674 2.9674 0 0 0-2.107.876V2.8645zm9.8857 2.0561c-1.6752-.0074-3.0369 1.3492-3.0356 3.0245 0 1.7366 1.3732 3.0373 3.1537 3.0373a3.123 3.123 0 0 0 2.5578-1.2438l-.8495-.6177a2.0498 2.0498 0 0 1-1.7083.8585c-.9763.0126-1.8147-.6915-1.971-1.6553h4.818v-.379c0-1.734-1.254-3.0238-2.9638-3.0245zm6.1632.0667a1.5943 1.5943 0 0 0-1.376.7657v-.7186h-1.163v5.8235h1.1741V7.5465c0-.9023.5581-1.4847 1.3268-1.4847h.4949V4.9886c-.1576.0013-.3186-.0009-.4568-.0013zm-6.2034.944a1.844 1.844 0 0 1 1.8337 1.486H15.424a1.844 1.844 0 0 1 1.784-1.486zm-6.6589.0056c1.1223-.0084 2.0365.8992 2.0364 2.0215-.0026 1.1203-.914 2.0258-2.0343 2.021a2.0151 2.0151 0 0 1-1.4159-.5987A2.0152 2.0152 0 0 1 8.55 7.9592a2.0152 2.0152 0 0 1 .5838-1.422 2.0152 2.0152 0 0 1 1.4153-.6003zM0 12.9864v7.9716h5.7222v-1.3666H1.5458v-1.971h4.0647v-1.314H1.5458v-1.9556h4.1764v-1.3644zm14.5608.4097v1.6861h-1.1519v1.338h1.1545v3.143c0 .7927.5712 1.4209 1.6005 1.4209h1.6425L17.8 19.646h-1.1412c-.3482 0-.5714-.1509-.5714-.464v-2.7683H17.8v-1.3316h-1.7062v-1.686zm-5.2974 1.5275c-1.7348-.0103-3.141 1.4035-3.1214 3.1382.0196 1.7346 1.4575 3.1163 3.1915 3.0668a2.9915 2.9915 0 0 0 1.912-.6655v.532h1.5175v-5.9129h-1.509v.5257a3.0047 3.0047 0 0 0-1.9205-.6835c-.0244-.0007-.0492-.0006-.0701-.0008zm11.771.0077c-1.5855 0-2.7002.6437-2.7002 1.8854 0 .8607.6132 1.4213 1.936 1.695l1.4478.3286c.5694.1095.7224.2585.7224.4906 0 .3701-.438.6022-1.1279.6022-.876 0-1.3774-.1907-1.5723-.8477h-1.533c.219 1.2307 1.1563 2.05 3.0484 2.05h.0022c1.752 0 2.7422-.819 2.7422-1.9534 0-.8059-.5847-1.4084-1.8089-1.6668l-1.2943-.2605c-.7511-.1358-.988-.2738-.988-.5454 0-.357.3616-.5757 1.0295-.5757.7227 0 1.2527.1925 1.406.8473h1.5175c-.0854-1.2286-.9899-2.0497-2.8273-2.0497zM9.467 16.1815c1.0092.0096 1.8188.8369 1.8067 1.8461.0014 1.0046-.8198 1.816-1.8243 1.8025-1.0075-.0048-1.8203-.8256-1.8155-1.833.0048-1.0076.8255-1.8204 1.833-1.8156z"/></g>
               </defs>
-              <path class="road__edge" d="M40.0,92 C76.7,92 76.7,135 113.3,135 C150.0,135 150.0,92 186.7,92 C223.3,92 223.3,135 260.0,135 C296.7,135 296.7,92 333.3,92 C370.0,92 370.0,135 406.7,135 C443.3,135 443.3,92 480.0,92"/>
-              <path class="road__asphalt" d="M40.0,92 C76.7,92 76.7,135 113.3,135 C150.0,135 150.0,92 186.7,92 C223.3,92 223.3,135 260.0,135 C296.7,135 296.7,92 333.3,92 C370.0,92 370.0,135 406.7,135 C443.3,135 443.3,92 480.0,92"/>
-              <path class="road__centre" d="M40.0,92 C76.7,92 76.7,135 113.3,135 C150.0,135 150.0,92 186.7,92 C223.3,92 223.3,135 260.0,135 C296.7,135 296.7,92 333.3,92 C370.0,92 370.0,135 406.7,135 C443.3,135 443.3,92 480.0,92"/>
-              <circle class="road__stop" cx="40.0" cy="92" r="5" data-name="2019 · Tata Motors"/>
-              <circle class="road__stop" cx="113.3" cy="135" r="5" data-name="2020 · Berlin"/>
-              <circle class="road__stop" cx="186.7" cy="92" r="5" data-name="2022 · ZF Group"/>
-              <circle class="road__stop" cx="260.0" cy="135" r="5" data-name="2023 · SRH"/>
-              <circle class="road__stop" cx="333.3" cy="92" r="5" data-name="2023 · Tesla"/>
-              <circle class="road__stop" cx="406.7" cy="135" r="5" data-name="2024 · Uber Eats"/>
-              <circle class="road__stop road__stop--next" cx="480.0" cy="92" r="5" data-name="Next · your team?"/>
+              <path class="road__edge" data-road-edge/>
+              <path class="road__asphalt" data-road/>
+              <path class="road__centre" data-road-centre/>
               <g class="walker" data-walker>
                 <ellipse class="walker__shadow" rx="13" ry="3"/>
-                <g class="walker__placard" data-placard opacity="0" transform="translate(0,-52) scale(1.15)"><line class="walker__pole" x1="0" y1="22" x2="0" y2="-2"/><g data-placard-items transform="translate(0,-14)"></g></g>
+                <g class="walker__placard" data-placard opacity="0" transform="translate(0,-48) scale(.85)"><line class="walker__pole" x1="0" y1="22" x2="0" y2="-2"/><g data-placard-items transform="translate(0,-14)"></g></g>
                 <g data-walker-flip>
                   <line class="walker__limb walker__limb--back" data-w="legB"/>
                   <line class="walker__limb walker__limb--back" data-w="armB"/>
@@ -367,71 +209,12 @@
                   <line class="walker__limb" data-w="body"/>
                   <circle class="walker__head" r="6" data-w="head"/>
                   <line class="walker__limb" data-w="armF"/>
+                  <g class="walker__gear" data-w="cap" opacity="0"><path d="M-5,-1 v4 q5,3 10,0 v-4z" fill="#14233f"/><polygon points="-11,-2 0,-7 11,-2 0,3" fill="#0b1426" stroke="#2a3f66" stroke-width=".6"/><circle cx="0" cy="-2.2" r="1" fill="#f3d36b"/><path d="M0,-2.2 L9,-1.2 V5" fill="none" stroke="#f3d36b" stroke-width="1"/><rect x="7.8" y="4.6" width="2.4" height="3" rx=".8" fill="#f3d36b"/></g>
+                  <g class="walker__gear" data-w="tie" opacity="0"><path d="M-3.4,-1 L0,2 L3.4,-1 L0,-3z" fill="#e8f0ff"/><path d="M0,1 L-1.7,3 L0,10 L1.7,3z" fill="#19e3c1"/></g>
+                  <g class="walker__gear" data-w="case" opacity="0"><path d="M-2.5,0 v-3 h5 v3" fill="none" stroke="#c9a15c" stroke-width="1"/><rect x="-6" y="0" width="12" height="9" rx="1.5" fill="#6b4423" stroke="#c9a15c" stroke-width=".6"/><rect x="-1" y="3.5" width="2" height="2" fill="#f3d36b"/></g>
                 </g>
               </g>
-              <text class="road__label" data-road-label></text>
             </svg>
-            <div class="journey__now">
-              <p class="journey__place" data-journey-place>Bangalore, India · 2024</p>
-              <p class="journey__question" data-journey-question>“Can 24 countries trust this metric?”</p>
-            </div>
-              <div class="tk-wrap">
-                <p class="tk-title">Toolkit</p>
-                <ol class="tk">
-                <li class="tk__row" style="--i:0">
-                  <div class="tk__bowl"><span>AI-assisted analytics</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/ai.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">AI basics</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/cursor.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Cursor</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/claude.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Claude</span></li><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><span class="tk__name">Prompt engineering</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:1">
-                  <div class="tk__bowl"><span>AI agents &amp; chatbots</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span><span class="tk__name">Chatbot creation</span></li><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="tk__name">AI agents</span></li><li class="tk__tool"><span class="tk__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a3f77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg></span><span class="tk__name">Agent skills</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:2">
-                  <div class="tk__bowl"><span>Data sources</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">SQL</span></span><span class="tk__name">SQL databases</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/microsoftexcel.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">CSV / Excel</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/googlesheets.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Google Sheets</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">API</span></span><span class="tk__name">APIs</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">www</span></span><span class="tk__name">Web & apps</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:3">
-                  <div class="tk__bowl"><span>Data ingestion</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apachekafka.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Kafka</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/airbyte.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Airbyte</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:4">
-                  <div class="tk__bowl"><span>Data storage & warehousing</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">S3</span></span><span class="tk__name">Amazon S3</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/googlecloudstorage.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Cloud Storage</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/snowflake.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Snowflake</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/googlebigquery.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">BigQuery</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">Syn</span></span><span class="tk__name">Azure Synapse</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:5">
-                  <div class="tk__bowl"><span>Data processing & transformation</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/pandas.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">pandas</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">Beam</span></span><span class="tk__name">Apache Beam</span></li><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">dbt</span></span><span class="tk__name">dbt</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/databricks.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Databricks</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apachespark.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Spark</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:6">
-                  <div class="tk__bowl"><span>Data analysis & modeling</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><span class="tk__mono" aria-hidden="true">σ</span></span><span class="tk__name">statsmodels</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/scikitlearn.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">scikit-learn</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/python.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Python</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/jupyter.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Jupyter Notebook</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/r.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">R</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:7">
-                  <div class="tk__bowl"><span>Data visualization & BI</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/microsoftexcel.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Excel / Sheets</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apachesuperset.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Superset</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/powerbi.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Power BI</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/tableau.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Tableau</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/html5.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">HTML & CSS</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:8">
-                  <div class="tk__bowl"><span>Deployment & sharing</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/github.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">GitHub Pages</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/fastapi.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">FastAPI</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/streamlit.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Streamlit</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/flask.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Flask</span></li></ul>
-                </li>
-                <li class="tk__row" style="--i:9">
-                  <div class="tk__bowl"><span>Data quality, orchestration & monitoring</span></div>
-                  <i class="tk__arrow" aria-hidden="true"></i>
-                  <ul class="tk__card"><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/grafana.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Grafana</span></li><li class="tk__tool"><span class="tk__icon"><img src="assets/logos/apacheairflow.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tk__name">Apache Airflow</span></li></ul>
-                </li>
-                </ol>
-              </div>
-          </aside>
-
           <ol class="timeline">
             <li class="chapter" data-place="KR Nagar, India · 2019" data-question="Is this catalogue actually correct?" data-tools="Excel, KPI definition, Data-quality monitoring">
               <p class="chapter__when"><time datetime="2019-07">2019</time></p>
@@ -525,7 +308,90 @@
               </div>
             </li>
           </ol>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- What I do: six capabilities, each tied to evidence on this page -->
+    <section class="section what" id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <p class="eyebrow">What I do</p>
+        <h2 class="section__title" id="what-title">From warehouse to decision, with every number defended</h2>
+        <p class="section__lede">Five steps take a metric from raw data to a decision: track it, validate it, alert on it, diagnose it, sign it off. The whole method runs as one working dashboard, shown below.</p>
+
+        <div class="what__solved">
+          <h3 class="subsection__title" id="solve-title">What gets solved</h3>
+          <ol class="rx-fixes rx-fixes--hero" aria-labelledby="solve-title">
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>A metric drifts and nobody can say whether it is real.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Statistical validation that routes each series to the right test and writes the reason in plain English.</p>
+            <p class="rx-fix__proof">ADF test <i>&rarr;</i> z-score, MAD or % change</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>Data breaks are found at month-end, after they have distorted reports.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Same-day alerts against a rolling six-month baseline, each with trend context and a root-cause link.</p>
+            <p class="rx-fix__proof">15+ ingestion tables</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>When a number moves, nobody knows which pipeline stage caused it.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Observability that follows store counts through every stage and pinpoints the hop where it broke.</p>
+            <p class="rx-fix__proof">213 tables <i>&middot;</i> 27 unit tests</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>Dashboards are slow, hard to extend and have no place for sign-off.</p>
+            <p class="rx-fix__solution"><span>Fix</span>A tested pandas metrics layer behind a Flask app, with an analyst sign-off workflow built in.</p>
+            <p class="rx-fix__proof">~65% faster <i>&middot;</i> 9 dashboards, 55 fields</p>
+          </li>
+          <li class="rx-fix">
+            <p class="rx-fix__problem"><span>Problem</span>A root-cause question costs an analyst a day of ad-hoc SQL.</p>
+            <p class="rx-fix__solution"><span>Fix</span>Parameterised drill-downs, built with AI coding agents under specs, a decision log and unit tests.</p>
+            <p class="rx-fix__proof">~20,000 lines <i>&middot;</i> one analyst</p>
+          </li>
+        </ol>
+        </div>
+
+        <h3 class="subsection__title">The same method as a dashboard</h3>
+        <!-- Illustrative dashboard on synthetic data, served from /validation-demo/. The second option points at the approach section, because the original work is internal. -->
+        <article class="sample" id="validation-demo" data-sample
+            data-dashboard-url="validation-demo/index.html"
+            data-repo-url="#method">
+            <a class="sample__shot" href="validation-demo/index.html" target="_blank" rel="noopener" data-sample-open aria-label="Metric validation workbench: open the dashboard or read the method">
+              <span class="laptop" aria-hidden="true">
+                <span class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="assets/validation-demo-preview.webp">
+                    <img src="assets/validation-demo-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </span>
+                <span class="laptop__base"></span>
+              </span>
+              <span class="sample__chip"><span class="sample__dot"></span>Interactive dashboard<span class="sample__go">Click to open</span></span>
+            </a>
+            <p class="visually-hidden">Preview of the dashboard: a sign-off grid, a store-journey flow diagram, a detector that routes each series to the right rule, and an alert monitor with a message preview.</p>
+            <div class="sample__copy">
+              <div>
+                <p class="talk__meta"><span class="talk__badge talk__badge--done">Dashboard</span> Illustrative project · synthetic data · modelled on my day job</p>
+              </div>
+            </div>
+
+            <dialog class="sample__dialog" aria-labelledby="sample-title-validation">
+              <button class="sample__close" type="button" aria-label="Close" data-sample-close>&times;</button>
+              <p class="eyebrow">Metric validation workbench</p>
+              <h3 class="sample__q" id="sample-title-validation">What would you like to see?</h3>
+              <div class="sample__options">
+                <a class="sample__opt" href="validation-demo/index.html" target="_blank" rel="noopener" autofocus data-sample-dashboard>
+                  <span class="sample__opt-title">View dashboard <span aria-hidden="true">&#8599;</span></span>
+                  <span class="sample__opt-text">The interactive workbench, opened in a new tab. Sign off a market, run the detector, follow an alert to its cause.</span>
+                </a>
+                <a class="sample__opt" href="#method" data-sample-repo>
+                  <span class="sample__opt-title">See the approach <span aria-hidden="true">&darr;</span></span>
+                  <span class="sample__opt-text">How I solve a problem, step by step, with real questions applied. The real work is internal, so this shows the method.</span>
+                </a>
+              </div>
+            </dialog>
+          </article>
+
       </div>
     </section>
 
@@ -534,7 +400,7 @@
       <div class="wrap">
         <p class="eyebrow">Approach</p>
         <h2 class="section__title" id="method-title">How I solve a problem</h2>
-        <p class="section__lede">The same five steps whether it’s a one-off question or a production system. Pick a question to see them applied.</p>
+        <p class="section__lede">AI does the typing. I own the question, the definition and the answer. Pick a question and walk through the five steps to see who does what, and what has to pass before I move on.</p>
 
         <div class="method__questions" role="group" aria-label="Example questions">
           <button class="chip-button is-selected" type="button" aria-pressed="true" data-q="0">In general</button>
@@ -543,39 +409,55 @@
           <button class="chip-button" type="button" aria-pressed="false" data-q="3">“Can I trust the number on this dashboard?”</button>
         </div>
 
-        <ol class="steps" aria-live="polite">
-          <li class="step">
-            <h3 class="step__title">Pin down the question</h3>
-            <p>What decision will this number change, and for whom?</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Define the metric</h3>
-            <p>Write down exactly what counts, what doesn’t, and why, before any SQL.</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Build it</h3>
-            <p>SQL and Python, drafted with AI coding agents from a written spec.</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Prove it</h3>
-            <p>Reconcile against sources, test edge cases, and log every decision.</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Watch it</h3>
-            <p>Ship it with its own checks and alerts, so I hear about problems first.</p>
-          </li>
-        </ol>
+        <div class="bench">
+          <ol class="steps" aria-live="polite">
+            <li class="step">
+              <h3 class="step__title">Pin down the question</h3>
+              <p>What decision will this number change, and for whom?</p>
+            </li>
+            <li class="step">
+              <h3 class="step__title">Define the metric</h3>
+              <p>Write down exactly what counts, what doesn’t, and why, before any SQL.</p>
+            </li>
+            <li class="step">
+              <h3 class="step__title">Build it</h3>
+              <p>SQL and Python, drafted with AI coding agents from a written spec.</p>
+            </li>
+            <li class="step">
+              <h3 class="step__title">Prove it</h3>
+              <p>Reconcile against sources, test edge cases, and log every decision.</p>
+            </li>
+            <li class="step">
+              <h3 class="step__title">Watch it</h3>
+              <p>Ship it with its own checks and alerts, so I hear about problems first.</p>
+            </li>
+          </ol>
+          <div class="bench__panel" data-bench-panel aria-live="polite" hidden></div>
+        </div>
 
-        <p class="method__communicate"><strong>Communicate.</strong> Proving a number includes making it understood: stakeholder-ready dashboards and plain-English callouts, not only a passing test.</p>
 
         <blockquote class="method__signature">I don’t consider an analytical solution complete when the query runs or the dashboard loads. It is complete when the numbers are validated, the business understands them, and the process can be trusted repeatedly.</blockquote>
 
-        <div class="ai-note">
-          <h3 class="ai-note__title">Where AI fits</h3>
-          <p>I use Cursor and Claude every day to write first drafts of SQL and pandas from a written spec, and to speed up root-cause digging. A spec document, a dated decision log and unit tests decide what actually ships. That’s how one analyst can run about 20,000 lines of production analytics code.</p>
-          <ol class="govern" aria-label="How AI-assisted work ships">
-            <li>Spec</li><li>Draft</li><li>Review</li><li>Validate against sources</li><li>Tests and decision log</li><li>Ship</li>
+        <div class="ai-note aiw" data-ai-note>
+          <div class="aiw__head">
+            <div>
+              <p class="eyebrow ai-note__eyebrow">Where AI fits</p>
+              <h3 class="ai-note__title">Not a chatbot tab. A stage in the pipeline.</h3>
+            </div>
+            <div class="aiw__vs">
+              <p class="aiw__no"><span>Chatbot use</span>Paste a question, copy an answer, hope it is right.</p>
+              <p class="aiw__yes"><span>How I work</span>A written spec goes in, an agent drafts inside the codebase, and checks decide what ships.</p>
+            </div>
+          </div>
+          <ol class="aiw__flow" aria-label="How AI-assisted work ships">
+            <li class="aiw__node is-me"><span class="aiw__who">Me</span><b>Spec</b><small>The question and the metric definition, written down first</small></li>
+            <li class="aiw__node is-ai"><span class="aiw__who">AI agent</span><b>Draft</b><small>Cursor and Claude write SQL and pandas from the spec, and dig for root causes</small></li>
+            <li class="aiw__node is-me"><span class="aiw__who">Me</span><b>Review</b><small>Every line, against the spec</small></li>
+            <li class="aiw__node is-me is-gate"><span class="aiw__who">Me</span><b>Validate</b><small>Reconciled to the source tables</small></li>
+            <li class="aiw__node is-me is-gate"><span class="aiw__who">Me</span><b>Tests and log</b><small>Checks pass, decisions dated</small></li>
+            <li class="aiw__node is-me"><span class="aiw__who">Me</span><b>Ship</b><small>My call, not the model&rsquo;s</small></li>
           </ol>
+          <p class="ai-note__proof"><strong>About 20,000 lines</strong> of production analytics code run by one analyst this way, because the spec, the tests and the log decide what ships, not the model.</p>
           <p class="govern__note">Production use is Cursor and Claude. NotebookLM powers my independent CaneIQ case. My Prompt Engineering certification supports the workflow, not a claim that I ship LLM products.</p>
         </div>
 
@@ -595,8 +477,8 @@
     <section class="section speaking" id="speaking" aria-labelledby="speaking-title">
       <div class="wrap">
         <p class="eyebrow">Beyond the day job</p>
-        <h2 class="section__title" id="speaking-title">Speaking and learning</h2>
-        <p class="section__lede">Where I share what I’ve learned about data, and keep learning, outside my day job.</p>
+        <h2 class="section__title" id="speaking-title">Speaking, learning and independent projects</h2>
+        <p class="section__lede">Where I share what I’ve learned about data, keep learning, and build my own projects outside my day job.</p>
 
         <h3 class="subsection__title">Talks</h3>
 
@@ -630,7 +512,6 @@
             <p>A three-credit course from JAIN (Deemed-to-be University), Bengaluru, with IIM Bangalore as national coordinator. I passed the proctored exam in June 2026 with a consolidated score of <strong>86.5%</strong>. It sits behind how I work with AI coding agents every day.</p>
             <div class="cert__actions">
               <a class="button button--solid" href="assets/Adarsh_SWAYAM_Prompt_Engineering_Certificate.pdf">View certificate (PDF)</a>
-              <a class="button" href="https://swayam.gov.in/" rel="noopener">Verify on SWAYAM</a>
             </div>
           </div>
         </article>
@@ -644,16 +525,56 @@
             <li>Business Forecasting and Predictive Modelling</li>
           </ul>
         </div>
-      </div>
-    </section>
 
-    <!-- Chapter 5: projects in progress. Add a link and drop the "In progress" tag as each one ships. -->
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <p class="eyebrow">Independent work</p>
-        <h2 class="section__title" id="projects-title">Independent projects</h2>
-        <p class="section__lede">Work I do on my own time, start to finish. The dashboards and CaneIQ are complete; the rest are in progress, built on public or simulated data as practice rather than as work for any employer, and links go up as each one ships.</p>
+        <!-- Feedback on my work. Colleagues appear by first name only; surnames are hidden in the screenshots. -->
+        <div class="recognition" id="recognition">
+          <h3 class="subsection__title">Feedback on my work</h3>
+          <div class="recognition__grid">
+            <figure class="award">
+              <picture>
+                <source srcset="assets/indium-customer-champion.webp" type="image/webp">
+                <img src="assets/indium-customer-champion.jpg" width="960" height="540" loading="lazy" alt="Indium certificate of recognition, Monthly Awards: Customer Champion, presented to Adarsh Chikkaswamygowda for best performance and commitment in his current assignment">
+              </picture>
+              <figcaption>
+                <span class="talk__badge">Customer Champion</span>
+                <strong>Customer Champion monthly award</strong>
+                For best performance and commitment on the Uber Eats work.
+              </figcaption>
+            </figure>
+            <div class="notes">
+              <figure class="note note--left">
+                <a href="assets/recognition-shining-star.jpg" aria-label="Open the Shining Star Award recognition full size">
+                  <picture>
+                    <source srcset="assets/recognition-shining-star.webp" type="image/webp">
+                    <img src="assets/recognition-shining-star.jpg" width="900" height="1282" loading="lazy" alt="Shining Star Award recognition from Potla N. at Uber Eats, praising Adarsh for leading the migration of CMI dashboards from Tableau to Flask and setting up the DQ Monitor dashboard">
+                  </picture>
+                </a>
+                <figcaption>
+                  <strong>Shining Star Award</strong>
+                  “You led the migration of CMI dashboards from Tableau to Flask with remarkable care.”
+                  <span>Potla N., Uber Eats · September 2026</span>
+                </figcaption>
+              </figure>
+              <figure class="note note--right">
+                <a href="assets/recognition-appreciation.jpg" aria-label="Open the appreciation badge recognition full size">
+                  <picture>
+                    <source srcset="assets/recognition-appreciation.webp" type="image/webp">
+                    <img src="assets/recognition-appreciation.jpg" width="900" height="1060" loading="lazy" alt="Appreciation badge from Aswath A. at Uber Eats, praising Adarsh's problem-solving skills and proactive help">
+                  </picture>
+                </a>
+                <figcaption>
+                  <strong>Appreciation badge</strong>
+                  “Exceptional problem-solving skills and a proactive approach.”
+                  <span>Aswath A., Uber Eats · October 2025</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
 
+        <div class="projects" id="projects">
+        <h3 class="subsection__title" id="projects-title">Independent projects</h3>
+        <p class="section__lede">Work I do on my own time, start to finish: two dashboards and the CaneIQ business case. They use public or simulated data and are practice, not work for any employer.</p>
         <h3 class="subsection__title">See it in action</h3>
         <div class="samples">
           <!-- Dashboard sample, shown under Independent projects. The dashboard is served from /food-delivery/ in this repo. Only data-repo-url is a placeholder, until the project repo exists on GitHub. -->
@@ -679,7 +600,6 @@
                 <h3 class="feature__title">Food delivery intelligence</h3>
                 <p class="feature__lede">Messy public delivery data, cleaned with an audit trail, then explored as one story: the daily pulse, where it happens, why orders run late, and whether the data can be trusted. Six interactive views, each linking to the deeper analysis behind it.</p>
               </div>
-              <p class="project__tools">SQL, Python, SQLite, JavaScript, SVG</p>
             </div>
 
             <dialog class="sample__dialog" aria-labelledby="sample-title">
@@ -722,7 +642,6 @@
                 <h3 class="feature__title">Customer retention and lifetime value</h3>
                 <p class="feature__lede">Two years of real orders from a UK online retailer, cleaned with an audit trail, then explored page by page: who comes back, how groups of customers behave over time, which segments predict what happens next, and what a new customer is likely to be worth. Seven pages, including a builder to test your own customer group.</p>
               </div>
-              <p class="project__tools">SQL, Python, SQLite, JavaScript, SVG</p>
             </div>
 
             <dialog class="sample__dialog" aria-labelledby="sample-title-retention">
@@ -741,201 +660,32 @@
               </div>
             </dialog>
           </article>
+
+          <!-- CaneIQ business case. The case study lives on LinkedIn; the preview is an infographic of its inputs and outputs. -->
+          <article class="sample" id="caneiq">
+            <a class="sample__shot" href="https://www.linkedin.com/posts/adarshcgowda_ai-notebooklm-promptengineering-ugcPost-7472488367759179776-IYKC/" target="_blank" rel="noopener" aria-label="CaneIQ: read the full case study on LinkedIn">
+              <span class="laptop" aria-hidden="true">
+                <span class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="assets/caneiq-preview.webp">
+                    <img src="assets/caneiq-preview.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+                  </picture>
+                </span>
+                <span class="laptop__base"></span>
+              </span>
+              <span class="sample__chip"><span class="sample__dot"></span>Business case<span class="sample__go">Read on LinkedIn</span></span>
+            </a>
+            <p class="visually-hidden">Infographic: what went in (3 competitor shops, supplier quotes, machine prices, 50 to 250 customers a day, rent), five AI agents in NotebookLM, and what came out (a 30-day go/no-go launch blueprint with opportunities, risks and one thing to validate).</p>
+            <div class="sample__copy">
+              <div>
+                <p class="talk__meta"><span class="talk__badge talk__badge--done">Completed</span> Independent business case · Mysore · June 2026</p>
+                <h3 class="feature__title">CaneIQ: an AI co-founder for a ₹2 lakh decision</h3>
+                <p class="feature__lede">Five AI agents challenged every assumption before I put ₹2 lakh into a premium sugarcane juice shop.</p>
+              </div>
+            </div>
+          </article>
         </div>
-
-        <article class="feature" id="caneiq" data-views>
-          <div class="feature__head">
-            <div>
-              <p class="talk__meta"><span class="talk__badge talk__badge--done">Completed</span> Independent business case · Mysore · June 2026</p>
-              <h3 class="feature__title">CaneIQ: an AI co-founder for a ₹2 lakh decision</h3>
-              <p class="feature__lede">Before putting ₹2 lakh into a premium sugarcane juice shop, I built a NotebookLM decision system where five AI agents challenged every assumption.</p>
-            </div>
-            <div class="feature__links">
-              <a class="button button--solid" href="https://www.linkedin.com/posts/adarshcgowda_ai-notebooklm-promptengineering-ugcPost-7472488367759179776-IYKC/" rel="noopener">Full case study on LinkedIn</a>
-              <a class="button" href="https://www.linkedin.com/posts/adarshcgowda_aicofounderbusinesscasestudy-ugcPost-7470877928835420161-_79m/" rel="noopener">See the carousel</a>
-            </div>
-          </div>
-
-          <div class="views" role="tablist" aria-label="CaneIQ views">
-            <button class="views__tab" role="tab" type="button" id="cq-tab-info" aria-controls="cq-info" aria-selected="true">Infographic</button>
-            <button class="views__tab" role="tab" type="button" id="cq-tab-map" aria-controls="cq-map" aria-selected="false">Mind map</button>
-            <button class="views__tab" role="tab" type="button" id="cq-tab-agents" aria-controls="cq-agents" aria-selected="false">AI agents</button>
-            <button class="views__tab" role="tab" type="button" id="cq-tab-flips" aria-controls="cq-flips" aria-selected="false">Assumptions</button>
-          </div>
-
-          <div class="views__stage">
-            <!-- Infographic: what went in, how it was tested, what came out -->
-            <section class="view info" id="cq-info" role="tabpanel" aria-labelledby="cq-tab-info">
-              <h4 class="view__title">Infographic</h4>
-              <div class="info__col">
-                <p class="info__head">What went in</p>
-                <ul class="info__inputs">
-                  <li><strong>3</strong> competitor shops visited and photographed</li>
-                  <li><strong>₹550–700</strong> per quintal of cane, from supplier quotes</li>
-                  <li><strong>₹55–90k</strong> machine price range from vendor research</li>
-                  <li><strong>50–250</strong> customers a day, across four demand scenarios</li>
-                  <li><strong>₹20–30k</strong> monthly rent estimates</li>
-                  <li>Founder notes and questions, each tagged by confidence</li>
-                </ul>
-              </div>
-              <div class="info__core" aria-hidden="false">
-                <div class="info__engine">
-                  <span class="info__big">5</span>
-                  <span>AI agents in NotebookLM</span>
-                </div>
-                <ol class="info__steps">
-                  <li>Load</li><li>Pressure-test</li><li>Audit</li><li>Decide</li>
-                </ol>
-              </div>
-              <div class="info__col">
-                <p class="info__head">What came out</p>
-                <p class="info__result"><span class="info__big info__big--small">30-day</span> go/no-go launch blueprint</p>
-                <ul class="info__findings">
-                  <li><span class="info__tag info__tag--up">Opportunity</span>Visible hygiene earns a price premium</li>
-                  <li><span class="info__tag info__tag--up">Opportunity</span>Rivals struggle in the lunch rush</li>
-                  <li><span class="info__tag">Risk</span>Monsoon could stretch the payback</li>
-                  <li><span class="info__tag">Risk</span>Herb-heavy menus put customers off</li>
-                  <li><span class="info__tag info__tag--next">Validate</span>Count footfall 12 h a day for 3 days</li>
-                </ul>
-              </div>
-            </section>
-
-            <!-- Mind map: the decision and its five branches -->
-            <section class="view mind" id="cq-map" role="tabpanel" aria-labelledby="cq-tab-map">
-              <h4 class="view__title">Mind map</h4>
-              <svg class="mind__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M50,50 L17,18"/><path d="M50,50 L83,18"/><path d="M50,50 L17,60"/><path d="M50,50 L83,60"/><path d="M50,50 L50,86"/>
-              </svg>
-              <div class="mind__center"><span>CaneIQ</span>₹2 lakh go/no-go</div>
-              <div class="mind__branch mind__branch--market">
-                <p class="mind__node">Market</p>
-                <ul><li>Office and tech professionals</li><li>50 to 250 customers a day, by scenario</li><li>Lunch rush, 11 AM to 3 PM</li></ul>
-              </div>
-              <div class="mind__branch mind__branch--money">
-                <p class="mind__node">Money</p>
-                <ul><li>Machine ₹55k to ₹90k</li><li>Rent ₹20k to ₹30k a month</li><li>Payback at risk in the monsoon</li></ul>
-              </div>
-              <div class="mind__branch mind__branch--comp">
-                <p class="mind__node">Competition</p>
-                <ul><li>3 premium shops visited</li><li>Herb-heavy menus put people off</li><li>Service gaps at peak</li></ul>
-              </div>
-              <div class="mind__branch mind__branch--ops">
-                <p class="mind__node">Operations</p>
-                <ul><li>Cane ₹550 to ₹700 a quintal, daily</li><li>First-in, first-out stock</li><li>Hygiene routine and waste removal</li></ul>
-              </div>
-              <div class="mind__branch mind__branch--agents">
-                <p class="mind__node">AI agents</p>
-                <ul><li>Investor · Competitor · CFO</li><li>Consultant · Founder advisor</li><li>Facts kept apart from assumptions</li></ul>
-              </div>
-            </section>
-
-            <!-- AI agents: the five roles and what each pushed on -->
-            <section class="view" id="cq-agents" role="tabpanel" aria-labelledby="cq-tab-agents">
-              <h4 class="view__title">AI agents</h4>
-              <ul class="agents">
-              <li class="agent">
-                <span class="agent__mark" aria-hidden="true">IN</span>
-                <h4 class="agent__role">Investor</h4>
-                <p class="agent__ask"><span>Asked</span>Is ₹2 lakh worth the risk, and what has to be true first?</p>
-                <p class="agent__raise"><span>Raised</span>Don’t buy equipment until a 12-hour, 3-day footfall count backs the location.</p>
-              </li>
-              <li class="agent">
-                <span class="agent__mark" aria-hidden="true">CO</span>
-                <h4 class="agent__role">Competitor</h4>
-                <p class="agent__ask"><span>Asked</span>Why would anyone switch from the shops already there?</p>
-                <p class="agent__raise"><span>Raised</span>Rivals’ medicinal-herb menus backfire, and their service breaks in the 11 AM to 3 PM rush.</p>
-              </li>
-              <li class="agent">
-                <span class="agent__mark" aria-hidden="true">CF</span>
-                <h4 class="agent__role">CFO</h4>
-                <p class="agent__ask"><span>Asked</span>Do the costs, break-even and payback hold up?</p>
-                <p class="agent__raise"><span>Raised</span>Flat 100-a-day demand ignores the monsoon, and juicer power costs were never benchmarked.</p>
-              </li>
-              <li class="agent">
-                <span class="agent__mark" aria-hidden="true">BC</span>
-                <h4 class="agent__role">Business consultant</h4>
-                <p class="agent__ask"><span>Asked</span>Can a 10×10 ft shop run cleanly every single day?</p>
-                <p class="agent__raise"><span>Raised</span>First-in, first-out cane stock, a hygiene routine, daily waste removal and an FSSAI licence first.</p>
-              </li>
-              <li class="agent">
-                <span class="agent__mark" aria-hidden="true">FA</span>
-                <h4 class="agent__role">Founder advisor</h4>
-                <p class="agent__ask"><span>Asked</span>What can’t an analyst with no food-business background see?</p>
-                <p class="agent__raise"><span>Raised</span>Hidden commercial-kitchen risks. Make hygiene visible; it’s what lets you charge more.</p>
-              </li>
-              </ul>
-            </section>
-
-            <!-- Assumptions: tap a card to swap the assumption for the evidence -->
-            <section class="view" id="cq-flips" role="tabpanel" aria-labelledby="cq-tab-flips">
-              <h4 class="view__title">Assumption versus evidence</h4>
-              <p class="feature__hint">Tap a card to see what the analysis found.</p>
-              <ul class="flip-list">
-                <li>
-                  <button class="flip" type="button" aria-expanded="false" data-flip>
-                    <span class="flip__side flip__side--front"><span class="flip__label">I assumed</span>A prime location will pull health-conscious professionals away from their usual juice spots.</span>
-                    <span class="flip__side flip__side--back"><span class="flip__label">The evidence said</span>Location alone proves nothing. Before buying equipment, count footfall at the site for 12 hours a day over 3 days.</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="flip" type="button" aria-expanded="false" data-flip>
-                    <span class="flip__side flip__side--front"><span class="flip__label">I assumed</span>A steady 100 customers a day, every day of the year.</span>
-                    <span class="flip__side flip__side--back"><span class="flip__label">The evidence said</span>Demand follows the weather. The model ignored seasonality, and a heavy monsoon could stretch the payback period a long way.</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="flip" type="button" aria-expanded="false" data-flip>
-                    <span class="flip__side flip__side--front"><span class="flip__label">I assumed</span>Wellness-style flavours will justify premium prices.</span>
-                    <span class="flip__side flip__side--back"><span class="flip__label">The evidence said</span>A competitor’s medicinal-herb menu put customers off on taste and price. Keep fruit infusions such as apple and beetroot, and keep sugarcane the star.</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="flip" type="button" aria-expanded="false" data-flip>
-                    <span class="flip__side flip__side--front"><span class="flip__label">I assumed</span>Electricity and water: to be decided later.</span>
-                    <span class="flip__side flip__side--back"><span class="flip__label">The evidence said</span>The cheap commercial juicer’s power use was never benchmarked, and crushed-cane waste needs a daily removal deal or it brings pests.</span>
-                  </button>
-                </li>
-              </ul>
-            </section>
-          </div>
-
-          <p class="case__tools">NotebookLM, multi-agent prompting, spreadsheets, field observation</p>
-        </article>
-
-        <h3 class="subsection__title">In progress</h3>
-        <ul class="project-list project-list--tight">
-          <li class="project">
-            <svg class="project__glyph" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="14" cy="16" r="6" class="glyph-band"/>
-              <circle cx="32" cy="14" r="9" class="glyph-band"/>
-              <circle cx="22" cy="32" r="4" class="glyph-band"/>
-              <circle cx="36" cy="34" r="3" class="glyph-flag"/>
-            </svg>
-            <p class="project__status">In progress</p>
-            <h3 class="project__title">Bangalore food delivery landscape</h3>
-            <p>Which neighbourhoods are over- or under-served, and how price relates to rating, using public restaurant listings.</p>
-            <p class="project__tools">SQL, dbt, DuckDB, Python</p>
-          </li>
-          <li class="project">
-            <svg class="project__glyph" viewBox="0 0 48 48" aria-hidden="true">
-              <rect x="8" y="18" width="12" height="22" rx="1" class="glyph-bar glyph-bar--muted"/>
-              <rect x="28" y="10" width="12" height="30" rx="1" class="glyph-bar"/>
-            </svg>
-            <p class="project__status">In progress</p>
-            <h3 class="project__title">Free-delivery threshold experiment</h3>
-            <p>Designing and reading an A/B test on simulated orders: sample size, guardrail metrics, and a clear ship-or-don’t call.</p>
-            <p class="project__tools">Python, statsmodels, SQL</p>
-          </li>
-          <li class="project">
-            <svg class="project__glyph" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M10,25 L20,34 L38,14" class="glyph-line glyph-line--thick"/>
-            </svg>
-            <p class="project__status">In progress</p>
-            <h3 class="project__title">Data checks before you trust a table</h3>
-            <p>A small open-source Python toolkit for the checks I run first: duplicates, gaps, drift and reconciliation.</p>
-            <p class="project__tools">Python, pandas, pytest</p>
-          </li>
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -947,81 +697,85 @@
         <h2 class="section__title" id="offclock-title">Outside work</h2>
         <p class="section__lede">Not a bookworm. Away from the screen I’m usually travelling, in the water or covered in mud, and that is how I keep the balance.</p>
 
-        <ul class="gallery">
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/01-merlion-full.jpg" data-full-webp="assets/gallery/01-merlion-full.webp">
-              <picture>
-                <source srcset="assets/gallery/01-merlion-800.webp" type="image/webp">
-                <img src="assets/gallery/01-merlion-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh in a light blue shirt and sunglasses in front of the Merlion fountain in Singapore">
-              </picture>
-              <span class="gallery__cap">Singapore, the Merlion</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/02-whale-shark-full.jpg" data-full-webp="assets/gallery/02-whale-shark-full.webp">
-              <picture>
-                <source srcset="assets/gallery/02-whale-shark-800.webp" type="image/webp">
-                <img src="assets/gallery/02-whale-shark-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh snorkelling in open blue water with a whale shark swimming behind him">
-              </picture>
-              <span class="gallery__cap">Swimming with a whale shark · Oslob, Philippines</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/03-atv-full.jpg" data-full-webp="assets/gallery/03-atv-full.webp">
-              <picture>
-                <source srcset="assets/gallery/03-atv-800.webp" type="image/webp">
-                <img src="assets/gallery/03-atv-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh in a helmet riding an ATV through a muddy puddle, mud spraying behind the wheel, with jungle behind">
-              </picture>
-              <span class="gallery__cap">ATV through the mud · Vietnam</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/04-bungee-full.jpg" data-full-webp="assets/gallery/04-bungee-full.webp">
-              <picture>
-                <source srcset="assets/gallery/04-bungee-800.webp" type="image/webp">
-                <img src="assets/gallery/04-bungee-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh hanging upside down on a bungee cord, the valley a blur of speed behind him">
-              </picture>
-              <span class="gallery__cap">Bungee, upside down · Rishikesh</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/05-scuba-full.jpg" data-full-webp="assets/gallery/05-scuba-full.webp">
-              <picture>
-                <source srcset="assets/gallery/05-scuba-800.webp" type="image/webp">
-                <img src="assets/gallery/05-scuba-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh scuba diving over a coral reef, one arm stretched out toward a school of fish">
-              </picture>
-              <span class="gallery__cap">Scuba diving · Thailand</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/06-river-full.jpg" data-full-webp="assets/gallery/06-river-full.webp">
-              <picture>
-                <source srcset="assets/gallery/06-river-800.webp" type="image/webp">
-                <img src="assets/gallery/06-river-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh mid-flip jumping from a raft into a green river, with kayaks and forested hills behind">
-              </picture>
-              <span class="gallery__cap">River jump · Lonavala</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/07-jetski-full.jpg" data-full-webp="assets/gallery/07-jetski-full.webp">
-              <picture>
-                <source srcset="assets/gallery/07-jetski-800.webp" type="image/webp">
-                <img src="assets/gallery/07-jetski-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh in an orange life jacket riding a jet ski, a white wake behind him and a pier in the distance">
-              </picture>
-              <span class="gallery__cap">Jet ski · Bangkok</span>
-            </a>
-          </li>
-          <li class="gallery__item">
-            <a class="gallery__link" href="assets/gallery/08-bungee-dive-full.jpg" data-full-webp="assets/gallery/08-bungee-dive-full.webp">
-              <picture>
-                <source srcset="assets/gallery/08-bungee-dive-800.webp" type="image/webp">
-                <img src="assets/gallery/08-bungee-dive-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh diving forward off a bungee platform, arms out, the cord trailing behind him">
-              </picture>
-              <span class="gallery__cap">Bungee, the leap · Rishikesh</span>
-            </a>
-          </li>
-        </ul>
-        <p class="gallery__note">That’s me in every frame. Tap a photo to see it whole.</p>
+        <div class="offpin" data-offpin>
+          <div class="offpin__stick">
+          <ul class="gallery">
+            <li class="gallery__item" data-stop="Singapore">
+              <a class="gallery__link" href="assets/gallery/01-merlion-full.jpg" data-full-webp="assets/gallery/01-merlion-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/01-merlion-800.webp" type="image/webp">
+                  <img src="assets/gallery/01-merlion-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh in a light blue shirt and sunglasses in front of the Merlion fountain in Singapore">
+                </picture>
+                <span class="gallery__cap">Singapore, the Merlion</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Oslob">
+              <a class="gallery__link" href="assets/gallery/02-whale-shark-full.jpg" data-full-webp="assets/gallery/02-whale-shark-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/02-whale-shark-800.webp" type="image/webp">
+                  <img src="assets/gallery/02-whale-shark-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh snorkelling in open blue water with a whale shark swimming behind him">
+                </picture>
+                <span class="gallery__cap">Swimming with a whale shark · Oslob, Philippines</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Vietnam">
+              <a class="gallery__link" href="assets/gallery/03-atv-full.jpg" data-full-webp="assets/gallery/03-atv-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/03-atv-800.webp" type="image/webp">
+                  <img src="assets/gallery/03-atv-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh in a helmet riding an ATV through a muddy puddle, mud spraying behind the wheel, with jungle behind">
+                </picture>
+                <span class="gallery__cap">ATV through the mud · Vietnam</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Rishikesh">
+              <a class="gallery__link" href="assets/gallery/04-bungee-full.jpg" data-full-webp="assets/gallery/04-bungee-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/04-bungee-800.webp" type="image/webp">
+                  <img src="assets/gallery/04-bungee-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh hanging upside down on a bungee cord, the valley a blur of speed behind him">
+                </picture>
+                <span class="gallery__cap">Bungee, upside down · Rishikesh</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Thailand">
+              <a class="gallery__link" href="assets/gallery/05-scuba-full.jpg" data-full-webp="assets/gallery/05-scuba-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/05-scuba-800.webp" type="image/webp">
+                  <img src="assets/gallery/05-scuba-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh scuba diving over a coral reef, one arm stretched out toward a school of fish">
+                </picture>
+                <span class="gallery__cap">Scuba diving · Thailand</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Lonavala">
+              <a class="gallery__link" href="assets/gallery/06-river-full.jpg" data-full-webp="assets/gallery/06-river-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/06-river-800.webp" type="image/webp">
+                  <img src="assets/gallery/06-river-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh mid-flip jumping from a raft into a green river, with kayaks and forested hills behind">
+                </picture>
+                <span class="gallery__cap">River jump · Lonavala</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Bangkok">
+              <a class="gallery__link" href="assets/gallery/07-jetski-full.jpg" data-full-webp="assets/gallery/07-jetski-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/07-jetski-800.webp" type="image/webp">
+                  <img src="assets/gallery/07-jetski-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh in an orange life jacket riding a jet ski, a white wake behind him and a pier in the distance">
+                </picture>
+                <span class="gallery__cap">Jet ski · Bangkok</span>
+              </a>
+            </li>
+            <li class="gallery__item" data-stop="Rishikesh">
+              <a class="gallery__link" href="assets/gallery/08-bungee-dive-full.jpg" data-full-webp="assets/gallery/08-bungee-dive-full.webp">
+                <picture>
+                  <source srcset="assets/gallery/08-bungee-dive-800.webp" type="image/webp">
+                  <img src="assets/gallery/08-bungee-dive-800.jpg" width="800" height="800" loading="lazy" alt="Adarsh diving forward off a bungee platform, arms out, the cord trailing behind him">
+                </picture>
+                <span class="gallery__cap">Bungee, the leap · Rishikesh</span>
+              </a>
+            </li>
+          </ul>
+          <p class="gallery__note">That’s me in every frame. Tap a photo to see it whole.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1046,7 +800,7 @@
     <div class="wrap rx-footer__inner">
       <p class="rx-footer__brand">Adarsh Chikkaswamygowda <span>Senior Data Analyst &middot; Bangalore</span></p>
       <ul class="rx-footer__nav">
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#speaking">Projects</a></li>
         <li><a href="#journey">Journey</a></li>
         <li><a href="#off-the-clock">Beyond work</a></li>
         <li><a href="#top">Back to top &uarr;</a></li>

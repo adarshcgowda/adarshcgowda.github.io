@@ -37,7 +37,7 @@
       const x = cols.length === 1 ? left : left + ((W - left - right - nw) * ci) / (cols.length - 1);
       c.forEach((n, k) => { const node = { id: n.id, col: ci, k, value: n.value, x, y, h: n.value * ky, src: [], dst: [], so: 0, to: 0 }; y += node.h + pad; byId.set(n.id, node); nodes.push(node); });
     });
-    const L = links.filter((l) => l.value > 0 && byId.has(l.s) && byId.has(l.t)).map((l) => ({ s: byId.get(l.s), t: byId.get(l.t), value: l.value, w: l.value * ky }));
+    const L = links.filter((l) => l.value > 0 && byId.has(l.s) && byId.has(l.t)).map((l) => ({ s: byId.get(l.s), t: byId.get(l.t), value: l.value, w: l.value * ky, c: l.c }));
     L.forEach((l) => { l.s.dst.push(l); l.t.src.push(l); });
     nodes.forEach((n) => {
       n.dst.sort((a, b) => a.t.k - b.t.k); n.src.sort((a, b) => a.s.k - b.s.k);
@@ -107,19 +107,40 @@
     return s + "</svg>";
   }
 
-  /** layout from sankeyLayout. o: {nodeColor(n), linkColor(l), nodeLabel(n), nodeAttrs(n), linkTip(l), left, right} */
+  /** layout from sankeyLayout. o: {nodeColor(n), linkColor(l), nodeLabel(n), nodeLines(n) -> [title, sub], linkLabel(l) -> {t, bad} | null,
+      nodeAttrs(n), linkTip(l), nodeTip(n)}. Ribbons are filled shapes with a gradient from source to target colour, a reveal wipe and moving
+      flow dots; the classes sk-node / sk-link / data-s / data-t / data-n let the page highlight a whole path on hover. */
+  let skCount = 0;
   function sankey(L, W, H, o) {
-    let s = `<svg viewBox="0 0 ${W} ${H + 8}" class="chart" role="img" aria-label="${esc(o.label || "flow diagram")}">`;
-    L.links.forEach((l) => {
-      const x0 = l.s.x + L.nodeW, x1 = l.t.x, xm = (x0 + x1) / 2;
-      s += `<path d="M${rnd(x0)},${rnd(l.sy)}C${rnd(xm)},${rnd(l.sy)} ${rnd(xm)},${rnd(l.ty)} ${rnd(x1)},${rnd(l.ty)}" fill="none" stroke="${o.linkColor(l)}" stroke-opacity=".5" stroke-width="${Math.max(1, rnd(l.w))}"><title>${esc(o.linkTip(l))}</title></path>`;
+    const id = "sk" + ++skCount, lastCol = Math.max(...L.nodes.map((m) => m.col)), cw = (t, px) => t.length * px + 14;
+    let defs = "", ribbons = "", dots = "", pills = "", nodes = "";
+    L.links.forEach((l, i) => {
+      const x0 = l.s.x + L.nodeW, x1 = l.t.x, xm = (x0 + x1) / 2, hw = Math.max(0.75, l.w / 2);
+      defs += `<linearGradient id="${id}g${i}" gradientUnits="userSpaceOnUse" x1="${rnd(x0)}" x2="${rnd(x1)}" y1="0" y2="0"><stop offset="0" stop-color="${o.linkFrom ? o.linkFrom(l) : o.nodeColor(l.s)}"/><stop offset="1" stop-color="${o.linkColor(l)}"/></linearGradient>`;
+      const t0 = rnd(l.sy - hw), t1 = rnd(l.ty - hw), b0 = rnd(l.sy + hw), b1 = rnd(l.ty + hw);
+      ribbons += `<path class="sk-link" data-s="${l.s.id}" data-t="${l.t.id}"${l.c != null ? ` data-c="${l.c}"` : ""} fill="url(#${id}g${i})" d="M${rnd(x0)},${t0}C${rnd(xm)},${t0} ${rnd(xm)},${t1} ${rnd(x1)},${t1}L${rnd(x1)},${b1}C${rnd(xm)},${b1} ${rnd(xm)},${b0} ${rnd(x0)},${b0}Z"><title>${esc(o.linkTip(l))}</title></path>`;
+      dots += `<path class="sk-flow" fill="none" stroke-width="${rnd(Math.min(3, Math.max(1.4, l.w / 7)))}" d="M${rnd(x0)},${rnd(l.sy)}C${rnd(xm)},${rnd(l.sy)} ${rnd(xm)},${rnd(l.ty)} ${rnd(x1)},${rnd(l.ty)}"/>`;
+      const lab = o.linkLabel && o.linkLabel(l);
+      if (lab) {
+        const w = cw(lab.t, 6.1), cx = xm, cy = (l.sy + l.ty) / 2 - (l.w > 44 ? l.w / 2 - 20 : 0); // near the ribbon's top edge, clear of the stage labels
+        pills += `<g class="sk-pill${lab.bad ? " bad" : ""}" pointer-events="none"><rect x="${rnd(cx - w / 2)}" y="${rnd(cy - 9)}" width="${rnd(w)}" height="18" rx="9" fill="${K.bg}" fill-opacity=".92" stroke="${lab.bad ? K.red : K.grid}"/><text x="${rnd(cx)}" y="${rnd(cy + 4)}" text-anchor="middle" font-size="11" font-weight="${lab.bad ? 700 : 500}" fill="${lab.bad ? K.red : K.ink}">${esc(lab.t)}</text></g>`;
+      }
     });
     L.nodes.forEach((n) => {
-      const last = n.col === Math.max(...L.nodes.map((m) => m.col)), lx = last ? n.x + L.nodeW + 8 : n.x - 8, anchor = last ? "start" : "end";
-      s += `<g ${o.nodeAttrs(n)} style="cursor:pointer"><rect x="${rnd(n.x)}" y="${rnd(n.y)}" width="${L.nodeW}" height="${Math.max(2, rnd(n.h))}" rx="3" fill="${o.nodeColor(n)}"><title>${esc(o.nodeTip ? o.nodeTip(n) : "")}</title></rect>` +
-        (n.h > 12 ? `<text x="${lx}" y="${rnd(n.y + n.h / 2) + 4}" text-anchor="${anchor}" fill="${K.ink}" font-size="12" pointer-events="none" style="paint-order:stroke;stroke:#0b1220;stroke-width:3px">${esc(o.nodeLabel(n))}</text>` : "") + "</g>";
+      const col = o.nodeColor(n), last = n.col === lastCol, lx = last ? n.x + L.nodeW + 8 : n.x - 8, anchor = last ? "start" : "end", cy = n.y + n.h / 2;
+      let lab = "";
+      if (n.h > 12) {
+        const lines = o.nodeLines ? o.nodeLines(n) : [o.nodeLabel(n)], two = lines.length > 1 && n.h > 26, w = Math.max(...lines.map((t) => cw(t, 6.6))), px = last ? lx - 6 : lx - w + 6;
+        const ph = two ? 36 : 22, py = cy - ph / 2;
+        lab = `<g pointer-events="none"><rect x="${rnd(px)}" y="${rnd(py)}" width="${rnd(w)}" height="${ph}" rx="6" fill="${K.bg}" fill-opacity=".72"/>` +
+          (two
+            ? `<text x="${lx}" y="${rnd(cy - 3)}" text-anchor="${anchor}" fill="${K.ink}" font-size="12" font-weight="700">${esc(lines[0])}</text><text x="${lx}" y="${rnd(cy + 12)}" text-anchor="${anchor}" fill="${K.soft}" font-size="11">${esc(lines[1])}</text>`
+            : `<text x="${lx}" y="${rnd(cy + 4)}" text-anchor="${anchor}" fill="${K.ink}" font-size="12" font-weight="600">${esc(lines.join(" · "))}</text>`) + "</g>";
+      }
+      nodes += `<g class="sk-node${col === K.red ? " bad" : ""}" data-n="${n.id}" ${o.nodeAttrs(n)}><rect x="${rnd(n.x)}" y="${rnd(n.y)}" width="${L.nodeW}" height="${Math.max(2, rnd(n.h))}" rx="3" fill="${col}"><title>${esc(o.nodeTip ? o.nodeTip(n) : "")}</title></rect>${lab}</g>`;
     });
-    return s + "</svg>";
+    return `<svg viewBox="0 0 ${W} ${H + 8}" class="chart sk" role="img" aria-label="${esc(o.label || "flow diagram")}"><defs>${defs}<clipPath id="${id}c"><rect class="sk-reveal" x="0" y="-6" width="${W}" height="${H + 20}"/></clipPath></defs>` +
+      `<g clip-path="url(#${id}c)">${ribbons}${dots}</g>${pills}${nodes}</svg>`;
   }
 
   /** arcs from partition(). o: {size, ringW, color(node), tip(node), attrs(node), center:[lines], centerAttrs} */

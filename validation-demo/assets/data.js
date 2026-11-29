@@ -68,6 +68,37 @@
     return { inc, ing, ded, mat, rejected: inc - ing, dupes: ing - ded, unmatched: ded - mat, hops };
   }
 
+  const SEGMENTS = ["Independent", "Small chain", "Large chain", "Enterprise"], VERTICALS = ["Restaurants", "Grocery", "Convenience"];
+  const USUAL = [0.94, 0.904, 0.82];
+
+  /** Largest-remainder rounding: integers that sum exactly to `total`, in proportion to `raw`. */
+  function apportion(raw, total) {
+    const sum = raw.reduce((a, x) => a + x, 0) || 1, exact = raw.map((x) => (x * total) / sum), out = exact.map(Math.floor);
+    let left = total - out.reduce((a, x) => a + x, 0);
+    exact.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left-- > 0) out[i]++; });
+    return out;
+  }
+
+  /** The same store journey, split into cohorts (dim: "competitor" | "segment" | "vertical"). Built from 48 competitor x segment x vertical cells,
+      so every split adds up to the market totals in journey(m). In Market 3 the matching break sits in Competitor C, in every segment and vertical. */
+  function journeyCohorts(m, dim) {
+    const j = journey(m), r = rng(800 + m), cells = [];
+    PLATFORMS.forEach((_, p) => SEGMENTS.forEach((_, s) => VERTICALS.forEach((_, v) => cells.push({ p, s, v, w: 0.4 + r(), n: [(r() - 0.5) * 0.04, (r() - 0.5) * 0.04, (r() - 0.5) * 0.04] }))));
+    const inc = apportion(cells.map((c) => c.w), j.inc);
+    const ing = apportion(cells.map((c, i) => inc[i] * (USUAL[0] + c.n[0])), j.ing);
+    const ded = apportion(cells.map((c, i) => ing[i] * (USUAL[1] + c.n[1])), j.ded);
+    const mat = apportion(cells.map((c, i) => ded[i] * (m === 2 && c.p === 2 ? 0.1 : USUAL[2] + c.n[2])), j.mat);
+    const names = dim === "segment" ? SEGMENTS : dim === "vertical" ? VERTICALS : PLATFORMS, key = dim === "segment" ? "s" : dim === "vertical" ? "v" : "p";
+    const cohorts = names.map((name, id) => {
+      const idx = cells.map((c, i) => (c[key] === id ? i : -1)).filter((i) => i >= 0), sum = (a) => idx.reduce((t, i) => t + a[i], 0);
+      const c = { id, name, inc: sum(inc), ing: sum(ing), ded: sum(ded), mat: sum(mat) };
+      c.rej = c.inc - c.ing; c.dup = c.ing - c.ded; c.unm = c.ded - c.mat;
+      c.hops = [[c.inc, c.ing], [c.ing, c.ded], [c.ded, c.mat]].map(([a, b], i) => { const got = b / a; return { got, usual: USUAL[i], bad: Math.abs(got - USUAL[i]) > 0.04 }; });
+      return c;
+    });
+    return { journey: j, cohorts };
+  }
+
   /** Review-drop alerts: stores with a review drop this month against a rolling baseline plus one standard deviation. */
   function alerts() {
     const rows = [];
@@ -98,5 +129,5 @@
     return { all0, all1, cov0, cov1, shift: cov1 - cov0, comps, stores0, stores1, rows };
   }
 
-  return { MARKETS, PLATFORMS, METRICS, LABELS, T, rng, mean, sd, median, series, classify, check, allSeries, journey, alerts, rootCause };
+  return { MARKETS, PLATFORMS, METRICS, LABELS, T, rng, mean, sd, median, series, classify, check, allSeries, journey, journeyCohorts, SEGMENTS, VERTICALS, alerts, rootCause };
 });
